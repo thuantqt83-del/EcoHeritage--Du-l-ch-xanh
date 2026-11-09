@@ -59,6 +59,29 @@
       '</div>';
   }
 
+  /* ---------- Eco Score: 5 tiêu chí, mỗi tiêu chí cần minh chứng (dữ liệu ở eco-score-data.js) ---------- */
+  function ecoScore(t) {
+    const E = window.ECO_SCORE;
+    if (!E) return '';
+    const design = E.tour[t.id] || {}, proof = (E.minhChung || {})[t.id] || {};
+    const rows = E.tieuChi.map((c) => {
+      const p = proof[c.id] && proof[c.id].ghi ? proof[c.id] : null, d = design[c.id];
+      const cls = p ? 'ok' : d ? 'plan' : 'no';
+      const tag = p ? 'Đã có minh chứng' : d ? 'Có trong thiết kế, chờ minh chứng' : 'Chưa có trong thiết kế';
+      return '<li class="' + cls + '"><i aria-hidden="true">' + (p ? '✓' : d ? '◐' : '○') + '</i><div><b>' + esc(c.ten) + '</b><small>' + tag + '</small>' +
+        '<span>' + esc(p ? p.ghi : d || 'Cần thêm hoạt động này vào tour.') + '</span></div></li>';
+    }).join('');
+    const nDesign = E.tieuChi.filter((c) => design[c.id]).length;
+    const nProof = E.tieuChi.filter((c) => proof[c.id] && proof[c.id].ghi).length;
+    return '<div class="tv-eco" aria-label="Eco Score của tour">' +
+      '<h4>Eco Score <small>5 tiêu chí, cần minh chứng</small></h4>' +
+      '<p class="te-sum"><b>' + nDesign + '/5</b> có trong thiết kế · <b>' + nProof + '/5</b> đã có minh chứng' +
+      (nProof === 5 ? ' · <strong>Đạt Eco Score</strong>' : ' · <strong>chưa đạt Eco Score</strong>') + '</p>' +
+      '<ul>' + rows + '</ul>' +
+      '<details><summary>Minh chứng cần có</summary><ul class="te-need">' + E.tieuChi.map((c) => '<li><b>' + esc(c.ten) + ':</b> ' + esc(c.can) + '</li>').join('') + '</ul>' +
+      '<p>Tour chỉ được gắn nhãn «đạt» khi cả 5 tiêu chí có minh chứng thật. Hiện bản demo chưa có minh chứng nào.</p></details></div>';
+  }
+
   function select(tourId, autoplay) {
     if (Eco.tourById[tourId]) state.tour = tourId;
     renderTours();
@@ -74,7 +97,7 @@
         '</b><span>' + vnd(x.perPerson) + '/người</span></button>').join('') + '</div>' +
       '<table>' + q.lines.map((l) => '<tr><td>' + esc(l.label) + '</td><td>' + vnd(l.amount) + '</td></tr>').join('') +
       '<tr class="sum"><td>Tổng ' + state.people + ' người</td><td>' + vnd(q.total) + '</td></tr></table>' +
-      impact(q) +
+      impact(q) + ecoScore(t) +
       '<p class="note">Giá minh hoạ của bản demo; khi vận hành lấy theo bảng giá của đối tác.</p>';
     if (window.TourVideo) window.TourVideo.load(t, Eco.quote(t.id, state.plan, state.people, state.from), autoplay);
   }
@@ -137,14 +160,28 @@
     const sel = $('#p-region');
     if (!sel) return;
     sel.innerHTML = Object.entries(window.REGIONS).map(([k, v]) => '<option value="' + k + '">' + esc(v) + '</option>').join('');
-    $('#partner-form').addEventListener('submit', (e) => {
+    $('#partner-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = $('#p-name').value.trim(), contact = $('#p-contact').value.trim(), ok = $('#p-ok');
-      if (!name || !contact) { ok.hidden = false; ok.style.background = '#fbe3da'; ok.style.color = '#7a2d12'; ok.textContent = 'Vui lòng nhập tên cơ sở và số liên hệ.'; return; }
-      const n = store('eco_partners', { at: new Date().toISOString(), name, type: $('#p-type').value, region: $('#p-region').value, service: $('#p-service').value.trim(), contact,
-        green: ['p-c1', 'p-c2', 'p-c3'].filter((id) => $('#' + id).checked).length });
-      ok.hidden = false; ok.style.background = ''; ok.style.color = '';
-      ok.textContent = 'Đã ghi nhận “' + name + '” (bản demo, lưu trên máy này, hiện có ' + (n || count('eco_partners')) + ' đăng ký). Khi vận hành, đội thi sẽ liên hệ xác minh và khảo sát thực tế.';
+      const say = (msg, bad) => { ok.hidden = false; ok.style.background = bad ? '#fbe3da' : ''; ok.style.color = bad ? '#7a2d12' : ''; ok.textContent = msg; };
+      if (!name || !contact) { say('Vui lòng nhập tên cơ sở và số liên hệ.', true); return; }
+      const rec = { name, type: $('#p-type').value, region: $('#p-region').value, service: $('#p-service').value.trim(), contact,
+        c1: $('#p-c1').checked, c2: $('#p-c2').checked, c3: $('#p-c3').checked, website: ($('#p-web') || {}).value || '' };
+      let sent = false;
+      if (API()) {
+        try {
+          const r = await fetch(API(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'doitac' }, rec)) });
+          sent = !!(await r.json()).ok;
+        } catch (err) { sent = false; }
+        if (!sent) { say('Chưa gửi được, bạn thử lại sau ít phút.', true); return; }
+      } else {
+        const n = store('eco_partners', { at: new Date().toISOString(), name, type: rec.type, region: rec.region, service: rec.service, contact, green: [rec.c1, rec.c2, rec.c3].filter(Boolean).length });
+        say('Đã ghi nhận “' + name + '” (bản demo, lưu trên máy này, hiện có ' + (n || count('eco_partners')) + ' đăng ký).');
+        $('#partner-form').reset();
+        return;
+      }
+      document.dispatchEvent(new CustomEvent('eco:partner'));
+      say('Đã gửi đăng ký của “' + name + '” đến đội thi. Đội sẽ liên hệ xác minh và khảo sát thực tế trước khi đưa cơ sở lên ứng dụng.');
       $('#partner-form').reset();
     });
   }

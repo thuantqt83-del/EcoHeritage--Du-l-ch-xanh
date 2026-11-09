@@ -2,6 +2,8 @@
  * Hiện là DỮ LIỆU MẪU: tên cơ sở, giá và số lượng chỉ để minh hoạ, chưa phải báo giá của người bán.
  *
  * ban[]  : id, ten (tên cơ sở), dia (địa danh), vung ('ha-nam' | 'nam-dinh' | 'ninh-binh'), zalo (số Zalo, để '' nếu chưa có)
+ *          trangThai (tuỳ chọn): 'mau' (mặc định, chưa liên hệ) | 'da-lien-he' | 'da-xac-nhan' (chỉ khi có thư xác nhận của chính cơ sở)
+ *          hoSo (tuỳ chọn): { thongTin, xacNhan, anh, bangGia } đặt true khi đã có đủ giấy tờ tương ứng; ngayXacNhan: 'YYYY-MM-DD'
  * sp[]   : id, ten, nhom ('dac-san' | 'thu-cong' | 'trai-nghiem'), ban (id người bán), gia (đ), dv (đơn vị bán), mo_ta,
  *          anh (đường dẫn ảnh, bỏ trống thì hiện biểu tượng), bieu_tuong (emoji khi chưa có ảnh), anh_that (true nếu là ảnh chụp thật),
  *          giao (cách nhận: 'tan-noi' | 'chuyen-phat' | 'tai-co-so' | 'tai-diem'), mua (ghi chú mùa vụ, tuỳ chọn)

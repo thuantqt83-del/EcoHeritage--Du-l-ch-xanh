@@ -122,7 +122,7 @@
   const maskName = (n) => String(n || '').trim().split(/\s+/).filter(Boolean).map((w) => w[0].toUpperCase() + '.').join(' ') || '—';
   const maskContact = (c) => { const s = String(c || '').replace(/\s+/g, ''); return s.length <= 2 ? '••' : '•'.repeat(Math.min(8, s.length - 2)) + s.slice(-2); };
 
-  let unlocked = false, showContact = false, secret = '', rows = [];
+  let unlocked = false, showContact = false, secret = '', rows = [], tong = null;
 
   async function server(action, matkhau) {
     const r = await fetch(API(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, matkhau }) });
@@ -140,6 +140,37 @@
     return Array.from(m.entries()).sort((a, b) => b[1] - a[1]);
   }
 
+  /* ---------- Bảng chỉ số tác động (A5), theo mẫu chỉ số trong đề án ---------- */
+  function renderImpact(list, sum) {
+    const box = $('#ql-impact');
+    if (!box) return;
+    const E = window.ECO_SCORE, D = window.CHO_XANH;
+    const tours = Eco.TOURS || [];
+    const proofOk = (t) => E && E.tieuChi.every((c) => ((E.minhChung || {})[t.id] || {})[c.id] && E.minhChung[t.id][c.id].ghi);
+    const nGreen = tours.filter(proofOk).length;
+    const confirmed = D ? D.ban.filter((b) => b.trangThai === 'da-xac-nhan').length : 0;
+    const local = { reviews: read('eco_reviews', []), partners: read('eco_partners', []) };
+    const dgThat = local.reviews.filter((r) => r.thatSu === 'da-di');
+    const T = tong || {
+      danhGia: local.reviews.length, danhGiaThat: dgThat.length,
+      saoTB: dgThat.length ? Math.round(10 * dgThat.reduce((a, r) => a + r.sao, 0) / dgThat.length) / 10 : 0,
+      haiLong: dgThat.length ? Math.round(100 * dgThat.filter((r) => r.sao >= 4).length / dgThat.length) : 0,
+      doiTac: local.partners.length
+    };
+    const rowsHtml = [
+      ['Tour đã thiết kế', tours.length + ' tour', '3–5 tour', 'Số tour đã tổ chức thật: đội ghi vào hồ sơ, ứng dụng chưa đếm.'],
+      ['Đối tác địa phương', confirmed + ' đã xác nhận · ' + T.doiTac + ' đăng ký qua ứng dụng', '10–15 đối tác', 'Chỉ tính «đã xác nhận» khi có thư xác nhận của cơ sở.'],
+      ['Khách (theo yêu cầu đặt)', sum.people.toLocaleString('vi-VN') + ' khách', '50–100 khách', 'Là số khách trong yêu cầu đặt, chưa phải số khách đã đi thật.'],
+      ['Mức hài lòng', T.danhGiaThat ? T.saoTB + '/5 sao · ' + T.haiLong + '% từ 4 sao trở lên (' + T.danhGiaThat + ' người đã đi thật)' : 'Chưa có đánh giá của người đã đi thật (' + T.danhGia + ' đánh giá dùng thử)', 'Từ 85%', 'Chỉ tính đánh giá của người chọn «Đã đi tour thật».'],
+      ['Thu nhập cộng đồng (dự kiến)', vnd(sum.local), 'Công khai, đo lường', 'Dự kiến theo yêu cầu đặt, chưa phải tiền đã chuyển. Tiền thực nhận cần sổ ghi chép của đối tác.'],
+      ['Du lịch xanh (Eco Score)', nGreen + '/' + tours.length + ' tour đạt', 'Theo dõi', 'Đạt khi cả 5 tiêu chí có minh chứng.'],
+      ['Môi trường', sum.co2.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg CO₂ tiết kiệm (ước tính)', 'Có số đo thật', 'Lượng rác giảm: chưa có số đo, cần đội đo tại điểm đến.'],
+      ['Bảo tồn di sản', (window.HERITAGE || []).length + ' điểm có nội dung số hóa', 'Có xác minh', 'Chưa được cơ quan quản lí điểm đến kiểm tra nội dung.']
+    ];
+    box.innerHTML = '<h4>Chỉ số tác động <small>(mục tiêu là đề xuất thử nghiệm, chưa phải kết quả đã đạt)</small></h4><div class="tbl-wrap"><table><thead><tr><th>Chỉ số</th><th>Hiện tại</th><th>Mục tiêu</th><th>Ghi chú</th></tr></thead><tbody>' +
+      rowsHtml.map((r) => '<tr><td>' + esc(r[0]) + '</td><td><b>' + esc(r[1]) + '</b></td><td class="goal">' + esc(r[2]) + '</td><td class="na">' + esc(r[3]) + '</td></tr>').join('') + '</tbody></table></div>';
+  }
+
   function renderDash() {
     const list = rows;
     const people = list.reduce((s, b) => s + (Number(b.people) || 0), 0);
@@ -154,6 +185,7 @@
       ['Về cơ sở địa phương', vnd(local)],
       ['CO₂ tiết kiệm', co2.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg']
     ].map(([k, v]) => '<div><small>' + k + '</small><b>' + v + '</b></div>').join('');
+    renderImpact(list, { people, local, co2 });
     $('#ql-by-tour').innerHTML = bars(group(list, (b) => b.tourName || b.tourId));
     $('#ql-by-people').innerHTML = bars(group(list, (b) => b.tourName || b.tourId, (b) => Number(b.people) || 0), (v) => v + ' khách');
     $('#ql-by-plan').innerHTML = bars(group(list, (b) => b.plan || '—'));
@@ -183,10 +215,10 @@
     if (API()) {
       const j = await server(withContact ? 'lienhe' : 'thongke', pass);
       if (!j.ok) return j.loi || 'Mật khẩu chưa đúng.';
-      rows = j.rows || [];
+      rows = j.rows || []; tong = j.tong || null;
     } else {
       if (hashPin(pass) !== pinBam()) return 'Mật khẩu chưa đúng.';
-      rows = read(KEY_BOOK, []);
+      rows = read(KEY_BOOK, []); tong = null;
     }
     return '';
   }
@@ -230,7 +262,7 @@
       try { [KEY_BOOK, KEY_PIN, KEY_SALT, 'eco_requests'].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
       lock();
     });
-    document.addEventListener('eco:booking', () => { if (unlocked && !API()) { rows = read(KEY_BOOK, []); renderDash(); } });
+    ['eco:booking', 'eco:review', 'eco:partner'].forEach((ev) => document.addEventListener(ev, () => { if (unlocked && !API()) { rows = read(KEY_BOOK, []); renderDash(); } }));
     document.addEventListener('eco:page', (e) => { if (e.detail !== 'du-lieu' && unlocked) lock(); });   // rời trang là khoá lại
   }
 

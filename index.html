@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="css/home.css?v=20261031e">
   <link rel="stylesheet" href="css/trang.css?v=20261102b">
   <link rel="stylesheet" href="css/cho-xanh.css?v=20261102b">
+  <link rel="stylesheet" href="css/cam-ket.css?v=20261109a">
 </head>
 <body>
   <a class="skip" href="#di-san">Bỏ qua, đến mục Di sản</a>
@@ -46,6 +47,7 @@
         <a href="#ket-noi">Kết nối cộng đồng</a>
         <a href="#trai-nghiem">Trải nghiệm</a>
         <a href="#cho-xanh">Chợ xanh</a>
+        <a href="#cam-ket">Đối tác &amp; cam kết</a>
         <a href="#tro-ly">Trợ lí Heri</a>
         <a href="#truong-hoc">Trường học</a>
         <a href="#ban-do">Bản đồ</a>
@@ -195,7 +197,7 @@
             <div class="benefit reveal"><i>4</i><div><b>Thu nhập minh bạch</b><span>Nền tảng chỉ lấy hoa hồng trên giao dịch; phần còn lại về cơ sở.</span></div></div>
           </div>
           <form class="form-card reveal" id="partner-form" novalidate>
-            <h3>Đăng ký làm đối tác (bản demo)</h3>
+            <h3>Đăng ký làm đối tác</h3>
             <label class="field">Tên cơ sở *<input type="text" id="p-name" required maxlength="120"></label>
             <div class="row">
               <label class="field">Loại hình<select id="p-type"><option>Làng nghề / xưởng</option><option>Homestay</option><option>Nhà hàng, ẩm thực</option><option>Nhà xe, thuyền</option><option>Điểm tham quan</option></select></label>
@@ -208,6 +210,7 @@
               <label><input type="checkbox" id="p-c2"> Có biện pháp xử lý khói, nước thải, rác</label>
               <label><input type="checkbox" id="p-c3"> Hạn chế đồ nhựa dùng một lần</label>
             </div>
+            <input type="text" id="p-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
             <button class="btn btn-primary" type="submit">Gửi đăng ký</button>
             <div class="form-ok" id="p-ok" hidden role="status"></div>
           </form>
@@ -349,6 +352,62 @@
       </div>
     </section>
 
+    <!-- ===== Đối tác, cam kết, đánh giá (A2, A3, A4) ===== -->
+    <section data-page="cam-ket" class="bh-sec" id="cam-ket" aria-labelledby="ck-title">
+      <div class="container">
+        <h2 class="bh-title" id="ck-title">Đối tác và cam kết</h2>
+        <p class="bh-lead">Ai cung cấp dịch vụ, EcoHeritage cam kết gì với khách và đối tác, và bạn đánh giá trải nghiệm ở đâu.</p>
+        <nav class="ck-jump" aria-label="Trong trang này"><a href="#ck-doi-tac">Đối tác</a><a href="#ck-chinh-sach">Cam kết và chính sách</a><a href="#ck-danh-gia">Đánh giá</a></nav>
+
+        <h3 class="ck-h" id="ck-doi-tac">Đối tác địa phương</h3>
+        <p class="cx-note"><b>Bản demo:</b> các cơ sở dưới đây là <b>dữ liệu mẫu</b>, chưa liên hệ. Một cơ sở chỉ được ghi «Đã xác nhận hợp tác» khi đội thi có thư xác nhận của chính cơ sở đó.</p>
+        <div class="ck-kpi" id="ck-kpi"></div>
+        <div class="cx-chips" id="ck-tt" role="group" aria-label="Lọc theo trạng thái"></div>
+        <div class="ck-grid" id="ck-list"></div>
+        <p class="ck-more">Là hộ, nghệ nhân hoặc cơ sở địa phương? <a href="#doi-tac">Đăng ký làm đối tác</a>.</p>
+
+        <h3 class="ck-h" id="ck-chinh-sach">Cam kết và chính sách</h3>
+        <p class="cx-note"><b>Bản đề xuất của đội thi.</b> Các điều khoản về hủy, đổi và hoàn tiền sẽ được chốt cùng từng đối tác trước khi bán thật. Chưa phải văn bản pháp lí.</p>
+        <div class="ck-pol" id="ck-pol">
+          <details open><summary>Vai trò của EcoHeritage</summary>
+            <p>EcoHeritage là nền tảng giới thiệu và kết nối: khách xem thông tin, gửi yêu cầu đặt, đối tác địa phương xác nhận và phục vụ. Ứng dụng <b>chưa thu tiền thay</b> đối tác; khách trả trực tiếp cho đối tác. Dịch vụ do đối tác cung cấp và chịu trách nhiệm.</p>
+            <p>Nếu sau này đội trực tiếp tổ chức hoặc bán chương trình du lịch, đội sẽ làm đúng điều kiện kinh doanh lữ hành theo quy định của cơ quan quản lí du lịch của tỉnh trước khi bán.</p></details>
+          <details><summary>Giá và phí nền tảng</summary>
+            <p>Giá trong bản demo là giá minh họa. Khi vận hành, giá lấy theo bảng giá của từng đối tác và được công khai trước khi khách đặt.</p>
+            <p>Phí hoa hồng nền tảng dự kiến: <b id="ck-fee">6%</b> giá trị đơn, phần còn lại về đối tác. Mức này đội sẽ chốt và công khai cùng đối tác.</p></details>
+          <details><summary>Đặt, đổi và hủy</summary>
+            <ul><li>Yêu cầu đặt chỉ có hiệu lực khi đối tác xác nhận lại với khách.</li>
+              <li>Đề xuất: hủy hoặc đổi ngày trước 48 giờ thì không mất phí; trong 48 giờ theo thỏa thuận của từng đối tác.</li>
+              <li>Nếu đối tác phải hủy (thời tiết, bất khả kháng): đổi ngày hoặc hoàn lại phần khách đã trả cho đối tác.</li></ul></details>
+          <details><summary>Hoàn tiền và khiếu nại</summary>
+            <p>Khoản khách đã trả cho đối tác do đối tác hoàn lại; đội hỗ trợ làm cầu nối. Khiếu nại gửi qua mục Đánh giá bên dưới hoặc số liên hệ của đội. Đề xuất: phản hồi trong 3 ngày làm việc. Đội ghi nhận mọi phản hồi và không xóa đánh giá thấp.</p></details>
+          <details><summary>Dữ liệu cá nhân của khách</summary>
+            <p>Ứng dụng chỉ hỏi họ tên, cách liên hệ và ngày đi để xác nhận đặt chỗ. Thông tin này chỉ người quản lí xem được, không bán và không chia sẻ cho bên thứ ba. Khách có thể nhờ đội xóa thông tin của mình.</p></details>
+          <details><summary>Cam kết «xanh» có minh chứng</summary>
+            <p>Mỗi tour có Eco Score gồm 5 tiêu chí. Chỉ khi cả 5 tiêu chí có minh chứng thật, tour mới được ghi «đạt Eco Score». Chưa có minh chứng thì ghi rõ là chưa đạt, không dùng khẩu hiệu thay cho số liệu.</p></details>
+          <details><summary>Hình ảnh và nội dung</summary>
+            <p>Ảnh do AI hoặc vẽ minh họa được gắn nhãn «Ảnh minh họa». Video làng nghề do học sinh quay; nội dung nghề được đối chiếu với người trong nghề trước khi công bố. Hình ảnh người, cơ sở chỉ dùng khi có đồng ý.</p></details>
+          <details><summary>An toàn khi đi tour</summary>
+            <p>Nhóm học sinh đi cùng giáo viên. Đội làm việc với đối tác về áo phao, bảo hiểm và hướng dẫn an toàn trước khi bán tour thật.</p></details>
+        </div>
+
+        <h3 class="ck-h" id="ck-danh-gia">Đánh giá sau trải nghiệm</h3>
+        <form class="form-card ck-form" id="ck-form" novalidate>
+          <label class="field">Tour bạn đã trải nghiệm<select id="ck-tour"></select></label>
+          <label class="field">Bạn đang…<select id="ck-that"><option value="da-di">Đã đi tour thật</option><option value="thu">Đang dùng thử ứng dụng</option></select></label>
+          <fieldset class="ck-stars"><legend>Hài lòng chung *</legend><div id="ck-sao" role="radiogroup" aria-label="Số sao"></div></fieldset>
+          <div class="ck-q" id="ck-q"></div>
+          <label class="field">Nhận xét ngắn<textarea id="ck-note" rows="3" maxlength="400" placeholder="Điều bạn thích, điều cần cải thiện"></textarea></label>
+          <label class="field">Tên hiển thị (có thể bỏ trống)<input type="text" id="ck-ten" maxlength="40" autocomplete="off"></label>
+          <input type="text" id="ck-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+          <p class="ck-err" id="ck-err" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit">Gửi đánh giá</button>
+          <div class="form-ok" id="ck-ok" hidden role="status"></div>
+          <p class="ck-priv">Không cần số điện thoại. Chỉ đánh giá của người «đã đi tour thật» được tính vào mức hài lòng báo cáo.</p>
+        </form>
+      </div>
+    </section>
+
     <!-- ===== Dữ liệu quản lí (khách không xem được) ===== -->
     <section data-page="du-lieu" class="bh-sec" id="du-lieu" aria-labelledby="dl2-title">
       <div class="container">
@@ -376,6 +435,7 @@
           <div><h4>Theo phương án</h4><div id="ql-by-plan"></div></div>
           <div><h4>Theo tháng đi</h4><div id="ql-by-month"></div></div>
         </div>
+        <div class="ql-impact" id="ql-impact"></div>
         <h4>Lượt đặt gần nhất <small>(thông tin khách được che)</small></h4>
         <div class="tbl-wrap"><table class="ql-table"><thead><tr><th>Lúc đặt</th><th>Tour</th><th>Phương án</th><th class="r">Khách</th><th class="r">Giá trị</th><th>Ngày đi</th><th>Khách</th><th>Liên hệ</th></tr></thead><tbody id="ql-rows"></tbody></table></div>
         <div class="ql-actions">
@@ -512,15 +572,17 @@
   <script src="js/ban-do-nen.js?v=20261031f"></script>
   <script src="js/app.js?v=20261031f"></script>
   <script src="js/tour-video.js?v=20261031e"></script>
-  <script src="js/tour-ui.js?v=20261102c"></script>
+  <script src="js/eco-score-data.js?v=20261109a"></script>
+  <script src="js/tour-ui.js?v=20261109a"></script>
   <script src="js/cho-xanh-data.js?v=20261102a"></script>
   <script src="js/cho-xanh.js?v=20261102a"></script>
+  <script src="js/cam-ket.js?v=20261109a"></script>
   <script src="js/assistant.js?v=20261031e"></script>
   <script src="js/lang-nghe.js?v=20261031e"></script>
-  <script src="js/eco-home.js?v=20261031e"></script>
+  <script src="js/eco-home.js?v=20261109a"></script>
   <script src="js/ban-do-so.js?v=20261031e"></script>
   <script src="js/dai-anh-trang.js?v=20261102a"></script>
-  <script src="js/eco-pages.js?v=20261102a"></script>
+  <script src="js/eco-pages.js?v=20261109a"></script>
   <script src="js/loi-binh.js?v=20261031e"></script>
   <script src="js/nhac-nen.js?v=20261031f"></script>
   <script src="js/ma-qr.js?v=20261031g"></script>

@@ -1,0 +1,77 @@
+/* Trang «Đối tác và cam kết», khối Eco Score trong báo giá, bảng chỉ số tác động ở trang quản lí. Dùng màu và chữ của style.css. */
+
+/* ---- Eco Score trong khung báo giá ---- */
+.tv-eco { display: grid; gap: 8px; margin-top: 4px; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+.tv-eco h4 { margin: 0; font: 800 13px var(--font); color: var(--navy); }
+.tv-eco h4 small { font: 600 11.5px var(--font); color: var(--ink-2); }
+.te-sum { margin: 0; font-size: 12px; color: var(--ink-2); }
+.te-sum strong { color: #a2560e; }
+.tv-eco ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.tv-eco li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
+.tv-eco li i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 12px var(--font); font-style: normal; background: #eceff0; color: #6c7f86; }
+.tv-eco li.ok i { background: var(--green); color: #fff; }
+.tv-eco li.plan i { background: #ffe9b8; color: #8a5a00; }
+.tv-eco li b { display: block; font: 800 12.5px var(--font); color: var(--navy); }
+.tv-eco li small { display: block; font: 700 11px var(--font); color: #8a5a00; }
+.tv-eco li.ok small { color: var(--green-d); }
+.tv-eco li.no small { color: #6c7f86; }
+.tv-eco li span { display: block; font-size: 11.5px; line-height: 1.35; color: var(--ink-2); }
+.tv-eco details { font-size: 11.5px; color: var(--ink-2); }
+.tv-eco summary { cursor: pointer; font-weight: 700; color: var(--teal); }
+.tv-eco .te-need { margin-top: 4px; gap: 4px; }
+.tv-eco .te-need li { display: block; line-height: 1.4; }
+.tv-eco details p { margin: 4px 0 0; line-height: 1.45; }
+
+/* ---- trang Đối tác và cam kết ---- */
+.ck-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.ck-jump a { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); font: 700 13px var(--font); color: var(--navy); text-decoration: none; }
+.ck-jump a:hover { background: var(--mint); }
+.ck-h { margin: 28px 0 10px; font: 800 20px var(--font); color: var(--navy); scroll-margin-top: 90px; }
+.ck-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.ck-kpi div { background: #fff; border-radius: 14px; padding: 10px 14px; border: 1px solid var(--line); }
+.ck-kpi small { display: block; font: 600 12px var(--font); color: var(--ink-2); }
+.ck-kpi b { font: 800 24px var(--font); color: var(--navy); }
+.ck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
+.ck-card { position: relative; display: grid; gap: 5px; align-content: start; padding: 14px; background: #fff; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(4, 79, 93, .07); }
+.ck-card h4 { margin: 4px 0 0; font: 800 15px/1.3 var(--font); color: var(--navy); }
+.ck-card p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.ck-loc { font-weight: 700; }
+.ck-badge { justify-self: start; font: 800 11px var(--font); padding: 3px 9px; border-radius: 999px; background: #eceff0; color: #52646b; }
+.ck-badge.lh { background: #ffe9b8; color: #8a5a00; }
+.ck-badge.xn { background: var(--green); color: #fff; }
+.ck-doc { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 12px; }
+.ck-doc li.y { color: var(--green-d); font-weight: 700; }
+.ck-doc li.n { color: #6c7f86; }
+.ck-card small { color: var(--ink-2); font-size: 11.5px; }
+.ck-more { margin: 14px 0 0; font-size: 13.5px; }
+.ck-pol { display: grid; gap: 8px; }
+.ck-pol details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.ck-pol summary { cursor: pointer; font: 800 14px var(--font); color: var(--navy); }
+.ck-pol p, .ck-pol li { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.ck-pol ul { margin: 6px 0 0; padding-left: 20px; }
+.ck-form { display: grid; gap: 12px; max-width: 640px; position: relative; }
+.ck-stars { border: 0; padding: 0; margin: 0; }
+.ck-stars legend { font: 700 12px var(--font); color: var(--ink-2); padding: 0; margin-bottom: 4px; }
+#ck-sao, .ck-stars-s { display: inline-flex; flex-direction: row; direction: rtl; }
+.ck-star { position: relative; cursor: pointer; }
+.ck-star input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ck-star span[aria-hidden] { display: block; font-size: 30px; line-height: 1; color: #cfd8db; padding: 0 2px; direction: ltr; }
+.ck-stars-s .ck-star span[aria-hidden] { font-size: 22px; }
+.ck-star:has(input:checked) span[aria-hidden], .ck-star:has(input:checked) ~ .ck-star span[aria-hidden], .ck-star:hover span[aria-hidden], .ck-star:hover ~ .ck-star span[aria-hidden] { color: #f2a100; }
+.ck-star:has(input:focus-visible) { outline: 3px solid rgba(31, 143, 155, .4); border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ck-q { display: grid; gap: 6px; }
+.ck-qrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.ck-err { margin: 0; color: #b3401c; font-weight: 700; font-size: 13px; }
+.ck-priv { margin: 0; font-size: 12px; color: var(--ink-2); }
+
+/* ---- bảng chỉ số tác động (trang quản lí) ---- */
+.ql-impact { margin: 18px 0; }
+.ql-impact h4 { margin: 0 0 8px; }
+.ql-impact table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ql-impact th, .ql-impact td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.ql-impact th { font: 800 12px var(--font); color: var(--ink-2); }
+.ql-impact td b { font: 800 14px var(--font); color: var(--navy); }
+.ql-impact .goal { color: var(--ink-2); font-size: 12px; }
+.ql-impact .na { color: #8a5a00; font-size: 12px; }
+@media (max-width: 560px) { .ck-doc { grid-template-columns: 1fr; } }
