@@ -54,8 +54,13 @@
 
   /* ---------- A4: phí nền tảng lấy từ cùng nguồn với báo giá ---------- */
   function fee() {
-    const el = $('#ck-fee');
-    if (el && Eco && Eco.ASSUMPTIONS) el.textContent = Math.round(Eco.ASSUMPTIONS.FEE * 100) + '%';
+    const A = Eco && Eco.ASSUMPTIONS;
+    if (!A) return;
+    const el = $('#ck-fee'), sv = $('#ck-svc');
+    if (el) el.textContent = Math.round(A.COMMISSION * 100) + '%';   // hoa hồng thu từ đối tác
+    if (sv) sv.textContent = Math.round(A.FEE * 100) + '%';          // phí dịch vụ: nay do đối tác trả (chốt 07/12/2026), không cộng vào giá khách
+    const tt = $('#ck-total');
+    if (tt) tt.textContent = Math.round((A.COMMISSION + A.FEE) * 100) + '%';
   }
 
   /* ---------- A3: đánh giá sau trải nghiệm ---------- */

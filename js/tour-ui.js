@@ -1,5 +1,7 @@
-/* Mục Trải nghiệm thực: tour thiết kế sẵn → «video hành trình» → đặt tour. Trường học, đối tác.
- * Công thức giá, CO₂ nằm trong tours.js (số minh hoạ). Báo giá tham khảo hiện cạnh video: 3 phương án, chi tiết từng khoản (ghi rõ giá minh hoạ).
+/* Trang «Eco Score tour», mục 1: chọn tour thiết kế sẵn → bấm một tour thì ngay dưới hiện kết quả (Eco Score, video hành trình, báo giá) → đặt tour. Thanh mục của trang (chỉ hiện một mục một lúc), trường học, đối tác.
+ * Một trạng thái dùng chung (tour, phương án, quãng đường): đổi ở đâu thì thẻ tour, giá, video và Eco Score đổi theo.
+ * Trong ứng dụng KHÔNG nêu cách tính Eco Score và KHÔNG có bảng so sánh 7 tour: cả hai nằm ở tệp riêng tai-lieu/Cach-tinh-Eco-Score.docx (sếp chốt 05/12/2026).
+ * Công thức giá, CO₂ nằm trong tours.js (số minh hoạ); Eco Score hợp nhất nằm trong eco-score.js. Báo giá tham khảo hiện cạnh video: 3 phương án, chi tiết từng khoản (ghi rõ giá minh hoạ).
  * Lượt đặt: có ECO_CONFIG.apiUrl (Apps Script) thì gửi lên bảng tính của người quản lí; chưa có thì lưu ở trình duyệt (bản demo).
  */
 (function () {
@@ -15,7 +17,7 @@
   const byId = Object.fromEntries(SITES.map((s) => [s.id, s]));
   const API = () => ((window.ECO_CONFIG || {}).apiUrl || '').trim();
 
-  const state = { tour: Eco.TOURS[0].id, plan: 'xanh-nhat', people: 4, from: 'stop' };
+  const state = { tour: Eco.TOURS[0].id, plan: 'xanh-nhat', people: 4, from: 'stop', picked: false };   // picked: đã bấm một tour (chưa bấm thì chưa hiện kết quả)
 
   function store(key, item) {
     try {
@@ -32,58 +34,64 @@
     const box = $('#tour-cards');
     if (!box) return;
     box.innerHTML = Eco.TOURS.map((t) =>
-      '<button type="button" class="tc' + (t.id === state.tour ? ' on' : '') + '" data-tour="' + t.id + '" aria-pressed="' + (t.id === state.tour) + '">' +
+      '<button type="button" class="tc' + (state.picked && t.id === state.tour ? ' on' : '') + '" data-tour="' + t.id + '" aria-pressed="' + (state.picked && t.id === state.tour) + '">' +
         '<span class="tc-days">' + t.days + ' ngày</span><b>' + esc(t.name) + '</b>' +
         '<span class="tc-route">' + t.stops.map((id) => esc((byId[id] || {}).short || id)).join(' → ') + '</span>' +
         '<span class="tc-gia">từ ' + vnd(Eco.quote(t.id, 'tiet-kiem', 4, 'stop').perPerson) + '/người</span>' +
-        '<span class="tc-play">▶ Xem video hành trình</span></button>').join('');
+        '<span class="tc-eco">Eco Score <b>' + Eco.quote(t.id, state.plan, 1, state.from).eco.score + '</b>/100 · ' + esc(Eco.PLANS[state.plan].label) + '</span>' +
+        '<span class="tc-play">Xem Eco Score, video và báo giá →</span></button>').join('');
   }
 
-  /* ---------- bảng tác động xanh của phương án đang chọn (số ước tính, công thức ở tours.js) ---------- */
-  const TREE_KG = 21; // một cây xanh hấp thụ khoảng 21 kg CO₂ mỗi năm (số ước tính thường dùng)
-  const num = (n, d) => n.toLocaleString('vi-VN', { maximumFractionDigits: d || 0 });
-  function impact(q) {
-    const co2All = q.co2Saved * q.people, share = q.total ? Math.round(100 * q.localMoney / q.total) : 0;
-    const trees = co2All / TREE_KG;
-    return '<div class="tv-impact" aria-label="Tác động xanh của phương án đã chọn">' +
-      '<h4>Tác động xanh <small>(' + esc(q.plan.label) + ', ' + q.people + ' người)</small></h4>' +
-      '<div class="ti-score"><b>' + q.score + '</b><span>/100 điểm xanh</span><i style="--w:' + q.score + '%"></i></div>' +
-      '<ul>' +
-        '<li><b>' + num(co2All, 1) + ' kg</b><span>CO₂ tiết kiệm' + (q.co2SavedPct ? ' (−' + q.co2SavedPct + '% so với đi ô tô riêng)' : '') + '</span></li>' +
-        (trees >= 1 ? '<li><b>≈ ' + num(trees, 1) + ' cây</b><span>xanh hấp thụ CO₂ trong một năm</span></li>'
-          : '<li><b>≈ ' + num(Math.max(1, trees * 365)) + ' ngày</b><span>hấp thụ CO₂ của một cây xanh</span></li>') +
-        '<li><b>' + vnd(q.localMoney) + '</b><span>về hộ và cơ sở địa phương (≈ ' + share + '% giá tour)</span></li>' +
-      '</ul>' +
-      '<details><summary>Cách tính</summary><p>CO₂ = số km từng chặng × hệ số phát thải của phương tiện, so với đi ô tô riêng cùng quãng đường (0,085 kg/người/km). ' +
-      'Phần về địa phương = ' + Math.round(Eco.ASSUMPTIONS.LOCAL_SHARE * 100) + '% chi phí vé, ăn, nghỉ. 1 cây ≈ ' + TREE_KG + ' kg CO₂/năm. Đây là số ước tính của bản demo, chưa phải kiểm toán carbon.</p></details>' +
-      '</div>';
+  /* ---------- Eco Score hợp nhất (N2): điểm, mức tin cậy từng tiêu chí, CO₂ ước tính, so sánh 2 mốc, % chi tại làng nghề ----------
+   * Công thức ở eco-score.js, dữ liệu ở eco-score-data.js, cách tính chi tiết ở tai-lieu/Cach-tinh-Eco-Score.docx (không hiện trong ứng dụng).
+   * CO₂ là số ước tính theo hệ số DESNZ (Anh) 2026 cộng giả định số khách trên xe, chưa đo thực tế: không viết «đã giảm phát thải».
+   * Hiện ngay dưới các thẻ tour khi bấm một tour (#est-eco trong #est-result), phía trên video và báo giá. */
+  const ICON = { 'co-minh-chung': '✓', 'theo-thiet-ke': '◐', 'uoc-tinh': '≈' };
+  const CLS = { 'co-minh-chung': 'ok', 'theo-thiet-ke': 'plan', 'uoc-tinh': 'est' };
+  // hai nhóm nút chọn: phương án (data-plan) và quãng đường tính CO₂ (data-from)
+  function controls() {
+    const grp = (label, attr, cur, opts) => '<div class="te-from" role="group" aria-label="' + label + '"><span>' + label + ':</span>' +
+      opts.map((o) => '<button type="button" data-' + attr + '="' + o[0] + '" class="' + (cur === o[0] ? 'on' : '') + '" aria-pressed="' + (cur === o[0]) + '">' + esc(o[1]) + '</button>').join('') + '</div>';
+    return grp('Phương án', 'plan', state.plan, Object.values(Eco.PLANS).map((p) => [p.id, p.label])) +
+      grp('Quãng đường tính CO₂', 'from', state.from, [['stop', 'Trong tour'], ['hn', 'Cả đi và về từ Hà Nội']]);
   }
-
-  /* ---------- Eco Score: 5 tiêu chí, mỗi tiêu chí cần minh chứng (dữ liệu ở eco-score-data.js) ---------- */
-  function ecoScore(t) {
-    const E = window.ECO_SCORE;
-    if (!E) return '';
-    const design = E.tour[t.id] || {}, proof = (E.minhChung || {})[t.id] || {};
-    const rows = E.tieuChi.map((c) => {
-      const p = proof[c.id] && proof[c.id].ghi ? proof[c.id] : null, d = design[c.id];
-      const cls = p ? 'ok' : d ? 'plan' : 'no';
-      const tag = p ? 'Đã có minh chứng' : d ? 'Có trong thiết kế, chờ minh chứng' : 'Chưa có trong thiết kế';
-      return '<li class="' + cls + '"><i aria-hidden="true">' + (p ? '✓' : d ? '◐' : '○') + '</i><div><b>' + esc(c.ten) + '</b><small>' + tag + '</small>' +
-        '<span>' + esc(p ? p.ghi : d || 'Cần thêm hoạt động này vào tour.') + '</span></div></li>';
-    }).join('');
-    const nDesign = E.tieuChi.filter((c) => design[c.id]).length;
-    const nProof = E.tieuChi.filter((c) => proof[c.id] && proof[c.id].ghi).length;
+  function ecoPanel(q) {
+    const eco = q.eco, S = window.ECO_SCORE, F = Eco.fmt;
+    if (!eco || !S) return '';
+    const c = eco.co2, lang = eco.lang;
+    const rows = eco.tieuChi.map((k) => k.apDung
+      ? '<li class="' + CLS[k.muc] + '"><i aria-hidden="true">' + ICON[k.muc] + '</i><div><b>' + esc(k.ten) + ' <em>' + k.trongSo + '%</em></b>' +
+        '<small>' + esc(S.mucTinCay[k.muc].ten) + ' · ' + k.diem + '/100</small>' +
+        '<span>' + esc(k.chiTiet) + (k.ghiChu ? ' Hoạt động: ' + esc(k.ghiChu) + '.' : '') + '</span>' +
+        (k.minhChung ? '<span class="te-proof">Nguồn: ' + esc(k.minhChung.ghi) + ' (' + esc(k.minhChung.nguoi) + ', ' + esc(k.minhChung.ngay) + ')</span>' : '') + '</div></li>'
+      : '<li class="na"><i aria-hidden="true">–</i><div><b>' + esc(k.ten) + ' <em>' + k.trongSo + '%</em></b><small>Không áp dụng</small><span>' + esc(k.chiTiet) + '</span></div></li>').join('');
+    const diff = (label, ref, d) => '<li><b>' + F.kg(ref) + ' kg</b><span>' + label + ': phương án này ' +
+      (d >= 0.005 ? 'thấp hơn ≈ ' + F.kg(d) + ' kg' : d <= -0.005 ? 'cao hơn ≈ ' + F.kg(-d) + ' kg' : 'tương đương') + '</span></li>';
+    const pct = (x) => Math.round(100 * x);
     return '<div class="tv-eco" aria-label="Eco Score của tour">' +
-      '<h4>Eco Score <small>5 tiêu chí, cần minh chứng</small></h4>' +
-      '<p class="te-sum"><b>' + nDesign + '/5</b> có trong thiết kế · <b>' + nProof + '/5</b> đã có minh chứng' +
-      (nProof === 5 ? ' · <strong>Đạt Eco Score</strong>' : ' · <strong>chưa đạt Eco Score</strong>') + '</p>' +
-      '<ul>' + rows + '</ul>' +
-      '<details><summary>Minh chứng cần có</summary><ul class="te-need">' + E.tieuChi.map((c) => '<li><b>' + esc(c.ten) + ':</b> ' + esc(c.can) + '</li>').join('') + '</ul>' +
-      '<p>Tour chỉ được gắn nhãn «đạt» khi cả 5 tiêu chí có minh chứng thật. Hiện bản demo chưa có minh chứng nào.</p></details></div>';
+      '<h4>' + esc(q.tour.name) + ' <small>· ' + esc(q.plan.label) + ', ' + q.people + ' người · điểm ước tính</small></h4>' +
+      '<div class="ti-score"><b>' + eco.score + '</b><span>/100 · theo thiết kế và ước tính</span><i style="--w:' + eco.score + '%"></i></div>' +
+      '<p class="te-sum">' +
+      (eco.dat ? '<strong class="dat">Đạt Eco Score</strong>'
+        : eco.datGoiY ? '<strong class="dat">' + esc(eco.nhanGoiY) + '</strong> (theo thiết kế)'
+        : eco.tourGoiY ? '<strong>Chưa đạt Eco Score</strong>: chọn phương án «' + esc(eco.phuongAnGoiY) + '» để đi theo tour gợi ý'
+        : '<strong>Chưa đạt Eco Score</strong>') + '</p>' +
+      '<div class="te-cols"><ul class="te-list">' + rows + '</ul>' +
+      '<div class="te-side">' + controls() +
+      '<ul class="te-co2" aria-label="CO₂ ước tính và so sánh">' +
+        '<li><b>' + F.kg(c.perPerson) + ' kg</b><span>CO₂ ước tính của phương án này, mỗi người (' + F.kg(c.perPerson * q.people) + ' kg cho ' + q.people + ' người, ' + eco.km + ' km)</span></li>' +
+        diff('Đi ô tô riêng cùng quãng đường', c.car, c.vsCar) + diff('Đi xe khách cùng quãng đường', c.coach, c.vsCoach) +
+        '<li><b>' + pct(lang.tiLeThietKe) + '%</b><span>chi phí tour dành cho điểm làng nghề (theo thiết kế, giá minh họa)</span></li>' +
+        '<li><b>' + pct(lang.tiLeXacNhan) + '%</b><span>chi tại làng nghề có xác nhận' + (lang.soTienXacNhan ? '' : ' · chưa có thư xác nhận nào') + '</span></li>' +
+      '</ul></div></div>' +
+      '<p class="te-note">Đây là điểm ước tính của đội thi, không phải chứng nhận; CO₂ là số ước tính theo hệ số DESNZ (Anh) 2026, chưa đo thực tế.</p></div>';
   }
 
   function select(tourId, autoplay) {
     if (Eco.tourById[tourId]) state.tour = tourId;
+    state.picked = true;
+    const res = $('#est-result');
+    if (res) res.hidden = false;                                  // kết quả chỉ hiện sau khi bấm một tour
     renderTours();
     const t = Eco.tourById[state.tour];
     $('#tv-name').textContent = t.name;
@@ -97,8 +105,9 @@
         '</b><span>' + vnd(x.perPerson) + '/người</span></button>').join('') + '</div>' +
       '<table>' + q.lines.map((l) => '<tr><td>' + esc(l.label) + '</td><td>' + vnd(l.amount) + '</td></tr>').join('') +
       '<tr class="sum"><td>Tổng ' + state.people + ' người</td><td>' + vnd(q.total) + '</td></tr></table>' +
-      impact(q) + ecoScore(t) +
       '<p class="note">Giá minh hoạ của bản demo; khi vận hành lấy theo bảng giá của đối tác.</p>';
+    const eco = $('#est-eco');
+    if (eco) eco.innerHTML = ecoPanel(q);
     if (window.TourVideo) window.TourVideo.load(t, Eco.quote(t.id, state.plan, state.people, state.from), autoplay);
   }
 
@@ -191,19 +200,53 @@
     if (Eco.PLANS[planId]) state.plan = planId;
     if (people) state.people = Math.max(1, Math.min(200, Math.round(people)));
     if (from) state.from = from;
-    if (window.EcoPages) window.EcoPages.go('trai-nghiem');
+    if (window.EcoPages && window.EcoPages.current() !== 'eco-score-tour') window.EcoPages.go('eco-score-tour');
+    showTab('est-chon');                                          // đang ở mục Làng nghề hay Homestay thì về «Chọn tour»
     select(tourId, true);
     const v = $('#tour-video');
     if (v) v.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   window.EcoUI = { showQuote: show, select };
 
+  /* bấm một thẻ tour: hiện kết quả ngay dưới các thẻ (Eco Score, video, báo giá) và cuộn tới đó; video không tự chạy */
+  function choose(tourId) {
+    select(tourId, false);
+    const r = $('#est-result');
+    if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- thanh mục của trang: mỗi lúc chỉ hiện MỘT mục (Chọn tour | Làng nghề | Homestay) ---------- */
+  const TABS = ['est-chon', 'est-lang-nghe', 'est-homestay'];
+  function showTab(id) {
+    if (TABS.indexOf(id) < 0) id = TABS[0];
+    TABS.forEach((x) => { const pn = document.getElementById(x); if (pn) pn.hidden = x !== id; });
+    document.querySelectorAll('#est-nav a').forEach((a) => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    document.dispatchEvent(new CustomEvent('eco:tab', { detail: id }));   // video tự dừng; bản đồ homestay nạp khi mở mục Homestay
+  }
+  window.EcoTabs = {
+    show: showTab,
+    reset: () => showTab(TABS[0]),
+    reveal: (el) => { const pn = el && el.closest && el.closest('.est-panel'); if (!pn) return null; showTab(pn.id); return $('#est-nav'); }   // trả về thanh mục để trang cuộn tới đó
+  };
+  const nav = $('#est-nav');
+  if (nav) nav.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#est-"]');
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();                      // không để bộ chuyển trang cuộn đi nơi khác
+    showTab(a.getAttribute('href').slice(1));
+  });
+
   renderTours(); initBooking(); initSchool(); initPartners();
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('#tv-gia [data-plan]');
-    if (b) { state.plan = b.dataset.plan; select(state.tour, false); }
+    const b = e.target.closest('#eco-score-tour [data-plan]');
+    if (b) { state.plan = b.dataset.plan; select(state.tour, false); return; }
+    const f = e.target.closest('#eco-score-tour [data-from]');
+    if (f) { state.from = f.dataset.from; select(state.tour, false); }
   });
   const cards = $('#tour-cards');
-  if (cards) cards.addEventListener('click', (e) => { const b = e.target.closest('.tc'); if (b) show(b.dataset.tour); });
-  document.addEventListener('DOMContentLoaded', () => select(state.tour, false));
+  if (cards) cards.addEventListener('click', (e) => { const b = e.target.closest('.tc'); if (b) choose(b.dataset.tour); });
 })();

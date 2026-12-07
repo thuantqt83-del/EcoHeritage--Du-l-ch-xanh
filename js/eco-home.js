@@ -1,4 +1,4 @@
-/* Trang chủ một trang (30/10/2026): mục Di sản, mục Kết nối cộng đồng, trang Dữ liệu quản lí (có mật khẩu).
+/* Trang chủ một trang (30/10/2026): mục Di sản, phần làng nghề và homestay của trang Eco Score tour (gộp ngày 05/12/2026), trang Dữ liệu quản lí (có mật khẩu).
  * Dữ liệu di sản: data.js · tour: tours.js · làng nghề Hải Hậu: lang-nghe.js
  * Lượt đặt tour: máy chủ Apps Script (ECO_CONFIG.apiUrl) hoặc trình duyệt (bản demo, khoá eco_bookings).
  */
@@ -38,30 +38,23 @@
     });
   }
 
-  /* ---------- Kết nối cộng đồng ---------- */
-  const LN_DA_CO_VIDEO = ['xe-day', 'det-chieu', 'duc-nhom', 'lam-muoi', 'say-cau', 'ken-dong'];   // đã có ở mục Trải nghiệm thực
+  /* ---------- Làng nghề và homestay (mục 2 và 3 của trang Eco Score tour) ----------
+   * Danh sách tour không còn ở đây: 7 tour chỉ liệt kê một lần, ở mục 1 (tour-ui.js). */
+  const LN_DA_CO_VIDEO = ['xe-day', 'det-chieu', 'duc-nhom', 'lam-muoi', 'say-cau', 'ken-dong'];   // đã có thẻ video ngay phía trên (lang-nghe.js)
   function renderLivelihood() {
-    const tours = $('#sk-tours');
-    if (!tours) return;
-    const byId = Object.fromEntries(SITES.map((s) => [s.id, s]));
-    tours.innerHTML = (Eco.TOURS || []).map((t) =>
-      '<li><button type="button" data-tour="' + t.id + '"><b>' + esc(t.name) + '</b><small>' + t.days + ' ngày · ' +
-      esc(t.stops.map((id) => (byId[id] || {}).short || id).join(' → ')) + '</small></button></li>').join('');
+    const list = $('#sk-crafts');
+    if (!list) return;
     const addr = (s) => ((s.facts || []).find((f) => f[0] === 'Địa chỉ') || [])[1] || REGIONS[s.region] || '';
     const crafts = SITES.filter((s) => s.themes.includes('lang-nghe'))
       .map((s) => '<li><a href="#/' + s.id + '"><b>' + esc(s.short) + '</b><small>' + esc(addr(s)) + ' · xem 360°</small></a></li>');
     const haiHau = (window.LANG_NGHE || []).filter((n) => !LN_DA_CO_VIDEO.includes(n.ma)).map((n) =>
       '<li><a href="https://www.youtube.com/watch?v=' + n.video.id + '" target="_blank" rel="noopener"><b>' + esc(n.ten) + '</b><small>' + esc(n.dia_danh) + ' · video học sinh</small></a></li>');
-    $('#sk-crafts').innerHTML = crafts.concat(haiHau).join('');
+    list.innerHTML = crafts.concat(haiHau).join('');
 
-    tours.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-tour]');
-      if (b && window.EcoUI) window.EcoUI.showQuote(b.dataset.tour);
-    });
-    // bản đồ homestay của Google Maps: chỉ nạp khi trang Kết nối cộng đồng được mở (cần mạng)
-    document.addEventListener('eco:page', (e) => {
+    // bản đồ homestay của Google Maps: chỉ nạp khi bấm vào mục Homestay (cần mạng)
+    document.addEventListener('eco:tab', (e) => {
       const box = $('#sk-map');
-      if (e.detail !== 'ket-noi' || !box || box.dataset.loaded) return;
+      if (e.detail !== 'est-homestay' || !box || box.dataset.loaded) return;
       box.dataset.loaded = '1';
       const f = document.createElement('iframe');
       f.src = box.dataset.src; f.title = 'Bản đồ homestay ở Ninh Bình (Google Maps)'; f.loading = 'lazy';
@@ -146,8 +139,9 @@
     if (!box) return;
     const E = window.ECO_SCORE, D = window.CHO_XANH;
     const tours = Eco.TOURS || [];
-    const proofOk = (t) => E && E.tieuChi.every((c) => ((E.minhChung || {})[t.id] || {})[c.id] && E.minhChung[t.id][c.id].ghi);
+    const proofOk = (t) => E && window.Eco && Eco.ecoCert ? Eco.ecoCert(t.id) : false;   // mọi tiêu chí áp dụng có minh chứng đủ ghi, người xác nhận, ngày
     const nGreen = tours.filter(proofOk).length;
+    const nGoiY = tours.filter((t) => window.Eco && Eco.ecoGoiY ? Eco.ecoGoiY(t.id) : false).length;   // «Đạt Eco Score khi đi theo tour gợi ý»
     const confirmed = D ? D.ban.filter((b) => b.trangThai === 'da-xac-nhan').length : 0;
     const local = { reviews: read('eco_reviews', []), partners: read('eco_partners', []) };
     const dgThat = local.reviews.filter((r) => r.thatSu === 'da-di');
@@ -163,8 +157,8 @@
       ['Khách (theo yêu cầu đặt)', sum.people.toLocaleString('vi-VN') + ' khách', '50–100 khách', 'Là số khách trong yêu cầu đặt, chưa phải số khách đã đi thật.'],
       ['Mức hài lòng', T.danhGiaThat ? T.saoTB + '/5 sao · ' + T.haiLong + '% từ 4 sao trở lên (' + T.danhGiaThat + ' người đã đi thật)' : 'Chưa có đánh giá của người đã đi thật (' + T.danhGia + ' đánh giá dùng thử)', 'Từ 85%', 'Chỉ tính đánh giá của người chọn «Đã đi tour thật».'],
       ['Thu nhập cộng đồng (dự kiến)', vnd(sum.local), 'Công khai, đo lường', 'Dự kiến theo yêu cầu đặt, chưa phải tiền đã chuyển. Tiền thực nhận cần sổ ghi chép của đối tác.'],
-      ['Du lịch xanh (Eco Score)', nGreen + '/' + tours.length + ' tour đạt', 'Theo dõi', 'Đạt khi cả 5 tiêu chí có minh chứng.'],
-      ['Môi trường', sum.co2.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg CO₂ tiết kiệm (ước tính)', 'Có số đo thật', 'Lượng rác giảm: chưa có số đo, cần đội đo tại điểm đến.'],
+      ['Du lịch xanh (Eco Score)', nGoiY + '/' + tours.length + ' tour đạt khi đi theo tour gợi ý', 'Theo dõi', 'Đạt theo thiết kế của tour gợi ý (phương án Xanh nhất). Đã kiểm chứng ngoài thực địa cho mọi tiêu chí (tour 1 ngày: 4, tour nhiều ngày: 5): ' + nGreen + '/' + tours.length + ' tour.'],
+      ['Môi trường', sum.co2.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg CO₂ ước tính thấp hơn đi ô tô riêng', 'Có số đo thật', 'CO₂ tính theo hệ số DESNZ (Anh) 2026, chưa đo thực tế. Lượng rác giảm: chưa có số đo, cần đội đo tại điểm đến.'],
       ['Bảo tồn di sản', (window.HERITAGE || []).length + ' điểm có nội dung số hóa', 'Có xác minh', 'Chưa được cơ quan quản lí điểm đến kiểm tra nội dung.']
     ];
     box.innerHTML = '<h4>Chỉ số tác động <small>(mục tiêu là đề xuất thử nghiệm, chưa phải kết quả đã đạt)</small></h4><div class="tbl-wrap"><table><thead><tr><th>Chỉ số</th><th>Hiện tại</th><th>Mục tiêu</th><th>Ghi chú</th></tr></thead><tbody>' +
@@ -183,7 +177,7 @@
       ['Tổng số khách', people.toLocaleString('vi-VN')],
       ['Giá trị đơn (dự kiến)', vnd(total)],
       ['Về cơ sở địa phương', vnd(local)],
-      ['CO₂ tiết kiệm', co2.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg']
+      ['CO₂ ước tính thấp hơn ô tô riêng', co2.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg']
     ].map(([k, v]) => '<div><small>' + k + '</small><b>' + v + '</b></div>').join('');
     renderImpact(list, { people, local, co2 });
     $('#ql-by-tour').innerHTML = bars(group(list, (b) => b.tourName || b.tourId));

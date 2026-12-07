@@ -6,7 +6,9 @@
 (function () {
   'use strict';
 
-  const IDS = ['trang-chu', 'di-san', 'du-lich-xanh', 'ket-noi', 'trai-nghiem', 'cho-xanh', 'cam-ket', 'tro-ly', 'truong-hoc', 'ban-do', 'du-lieu'];   // hồ sơ dự án không đưa lên trang: lưu ở «EcoHeritage - Ho so du thi» (31/10/2026)
+  const IDS = ['trang-chu', 'di-san', 'du-lich-xanh', 'eco-score-tour', 'cho-xanh', 'cam-ket', 'tro-ly', 'truong-hoc', 'ban-do', 'du-lieu', 'nguoi-ban'];   // hồ sơ dự án không đưa lên trang: lưu ở «EcoHeritage - Ho so du thi» (31/10/2026)
+  // 05/12/2026: ba mục «Kết nối cộng đồng», «Trải nghiệm», «Eco Score» gộp thành «Eco Score tour»; địa chỉ cũ (mã QR, liên kết đã in) vẫn mở đúng trang
+  const CU = { 'ket-noi': 'eco-score-tour', 'trai-nghiem': 'eco-score-tour', 'eco-score': 'eco-score-tour' };
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   let cur = '';
@@ -14,7 +16,9 @@
   const pageOf = (el) => { const sec = el && el.closest('[data-page]'); return sec ? sec.dataset.page : null; };
 
   function go(id, target) {
+    id = CU[id] || id;
     if (!IDS.includes(id)) return;
+    const vao = id !== cur;                                      // mới vào trang (không phải bấm lại mục đang xem)
     const dir = cur && id !== cur ? (IDS.indexOf(id) > IDS.indexOf(cur) ? 'phai' : 'trai') : '';
     cur = id;
     $$('main [data-page]').forEach((s) => { s.hidden = s.dataset.page !== id; });
@@ -33,6 +37,8 @@
       main.classList.add('vao-' + dir);
     }
     history.replaceState(null, '', '#trang-' + id);
+    // Eco Score tour có ba mục, mỗi lúc chỉ hiện một: có đích thì mở mục chứa đích (rồi cuộn tới thanh mục), mới vào thì về «Chọn tour»
+    if (window.EcoTabs && id === 'eco-score-tour') { if (target) target = window.EcoTabs.reveal(target) || target; else if (vao) window.EcoTabs.reset(); }
     if (target) target.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
     window.dispatchEvent(new Event('resize'));   // bản đồ Leaflet đo lại khung khi trang hiện ra
     document.dispatchEvent(new CustomEvent('eco:page', { detail: id }));
@@ -48,11 +54,14 @@
       if (h.startsWith('#/')) return;                               // #/ma-diem: trình xem 360°
       if (h === '#top' || h === '#') { e.preventDefault(); go('trang-chu'); return; }
       if (h.startsWith('#trang-')) { e.preventDefault(); go(h.slice(7)); return; }
+      if (CU[h.slice(1)]) { e.preventDefault(); go(h.slice(1)); return; }
       const el = document.getElementById(h.slice(1));
       const p = pageOf(el);
       if (!p) return;
       e.preventDefault();
-      go(p, el.dataset.page ? null : el);
+      // mục đầu của trang (nhãn ở nav, thẻ ở Trang chủ) → lên đầu trang để thấy dải ảnh; mục con và mục phụ như #doi-tac → cuộn tới đúng chỗ
+      const dauTrang = !!el.dataset.page && (el === $('main [data-page="' + p + '"]') || el.classList.contains('sau-dai-anh'));
+      go(p, dauTrang ? null : el);
     });
     $('main').addEventListener('animationend', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('vao-phai', 'vao-trai'); });
 
@@ -78,6 +87,7 @@
     }, { passive: true });
 
     const m = location.hash.match(/^#trang-([a-z-]+)$/);
-    go(m && IDS.includes(m[1]) ? m[1] : 'trang-chu');
+    const first = m && (CU[m[1]] || m[1]);
+    go(first && IDS.includes(first) ? first : 'trang-chu');
   });
 })();

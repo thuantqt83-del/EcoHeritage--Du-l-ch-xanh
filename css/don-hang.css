@@ -1,0 +1,61 @@
+/* Đơn hàng Chợ xanh: khách theo dõi đơn, trang «Dành cho người bán». Dùng biến màu của style.css. */
+.dh-box { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 16px; display: grid; gap: 12px; }
+.dh-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+.dh-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+.dh-chips[hidden] { display: none; }
+.dh-link { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); }
+.dh-link a, .dh-hint a { color: var(--navy); font-weight: 700; }
+.dh-hint { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.ql-err[hidden] { display: none; }
+
+.dh-card { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-top: 10px; background: #fff; display: grid; gap: 8px; }
+.dh-card header { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.dh-card header b { font: 800 15px var(--font); color: var(--navy); }
+.dh-sp { margin: 0; font-weight: 700; color: var(--ink); }
+.dh-meta { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.dh-msg { margin: 0; font-size: 13.5px; color: var(--ink); }
+.dh-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.dh-act:empty { display: none; }
+.dh-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font: 800 11.5px var(--font); background: #f2e2dd; color: #8a3a22; }
+.dh-badge.moi { background: #fff0cc; color: #7a5200; }
+.dh-badge.nhan { background: #dff1f3; color: #07606c; }
+.dh-badge.cho { background: #ebe7fb; color: #44389a; }
+.dh-badge.xong { background: #e2f3da; color: #25501f; }
+
+.dh-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; margin: 2px 0; padding: 0; counter-reset: b; }
+.dh-steps li { counter-increment: b; font-size: 11.5px; color: var(--ink-2); text-align: center; padding-top: 22px; position: relative; }
+.dh-steps li::before { content: counter(b); position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; background: #e4ecea; color: var(--ink-2); font: 800 11px/18px var(--font); }
+.dh-steps li.on { color: var(--green-d); font-weight: 700; }
+.dh-steps li.on::before { background: var(--green); color: #fff; }
+
+.dh-kn { display: grid; gap: 8px; max-width: 460px; }
+.dh-kn[hidden], .nb-tc[hidden], .nb-tc-khac[hidden] { display: none; }
+
+.dh-money { margin: 0; display: grid; gap: 2px; background: #f4f9f2; border-radius: 12px; padding: 8px 12px; font-size: 13px; }
+.dh-money div { display: flex; justify-content: space-between; gap: 12px; }
+.dh-money dt, .dh-money dd { margin: 0; }
+.dh-money dd { font-weight: 700; white-space: nowrap; }
+.dh-money .tot { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 4px; font-size: 14.5px; color: var(--green-d); }
+
+.nb-main { padding: 18px; display: grid; gap: 12px; }
+.nb-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.nb-top h3 { margin: 0; font: 800 18px var(--font); color: var(--navy); }
+.nb-top-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.nb-bao { border: 0; cursor: pointer; text-align: left; background: #fff0cc; color: #7a5200; font: 800 14px var(--font); border-radius: 12px; padding: 10px 14px; }
+.nb-bao[hidden] { display: none; }
+.nb-card.moi { border-color: rgba(251, 182, 58, .8); box-shadow: 0 0 0 3px rgba(251, 182, 58, .18); }
+.nb-han { font: 700 12px var(--font); color: var(--ink-2); }
+.nb-han.gap { color: #b3401c; }
+.nb-kh { margin: 0; font-size: 13.5px; line-height: 1.55; }
+.nb-kh small { color: var(--ink-2); }
+.nb-kh a { color: var(--navy); font-weight: 700; }
+.nb-tc { display: grid; gap: 8px; max-width: 420px; }
+
+.cx-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--ink); margin: 2px 0; }
+.cx-consent input { margin-top: 3px; flex: none; }
+
+@media (max-width: 640px) {
+  .dh-row { grid-template-columns: 1fr; }
+  .dh-steps li { font-size: 10.5px; }
+  .nb-main { padding: 14px; }
+}

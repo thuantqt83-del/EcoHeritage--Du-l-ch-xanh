@@ -103,11 +103,11 @@
       const q = s.q, share = q.total ? Math.round(100 * q.localMoney / q.total) : 0;
       frame.innerHTML = '<div class="tv-end"><h3>Kết thúc hành trình «' + esc(tour.name) + '»</h3>' +
         '<ul><li><b>' + q.km.toLocaleString('vi-VN') + ' km</b><span>quãng đường</span></li>' +
-        '<li><b>≈ ' + q.co2Saved.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg</b><span>CO₂ tiết kiệm mỗi người</span></li>' +
+        '<li><b>≈ ' + q.co2Saved.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg</b><span>CO₂ ước tính thấp hơn đi ô tô riêng, mỗi người</span></li>' +
         '<li><b>≈ ' + share + '%</b><span>tiền về cơ sở địa phương</span></li></ul>' +
-        '<p class="tv-note">Số ước tính theo phương án Xanh nhất (số minh hoạ của bản demo).</p>' +
+        '<p class="tv-note">Số ước tính theo phương án Xanh nhất, hệ số DESNZ (Anh) 2026; quãng đường và giá là số minh hoạ của bản demo.</p>' +
         '<button class="btn btn-primary" type="button" data-book>Đặt tour này</button></div>' + routeStrip(scenes.length);
-      text = 'Kết thúc hành trình. Mỗi người tiết kiệm khoảng ' + Math.round(q.co2Saved) + ' ki lô gam CO2.';
+      text = 'Kết thúc hành trình. Theo ước tính, phát thải CO2 mỗi người thấp hơn đi ô tô riêng khoảng ' + Math.round(q.co2Saved) + ' ki lô gam.';
     }
     stage.appendChild(frame);
     requestAnimationFrame(() => frame.classList.add('in'));
@@ -183,6 +183,7 @@
       if (e.target.closest('[data-book], #tv-big')) return;
       if (playing) pause(); else play();
     });
-    document.addEventListener('eco:page', (e) => { if (e.detail !== 'trai-nghiem') pause(); });
+    document.addEventListener('eco:page', (e) => { if (e.detail !== 'eco-score-tour') pause(); });
+    document.addEventListener('eco:tab', (e) => { if (e.detail !== 'est-chon') pause(); });   // sang mục Làng nghề hoặc Homestay: dừng video và lời bình
   });
 })();

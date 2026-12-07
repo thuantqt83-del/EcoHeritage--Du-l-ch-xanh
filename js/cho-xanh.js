@@ -2,6 +2,7 @@
  * Dữ liệu sản phẩm: js/cho-xanh-data.js. App KHÔNG thu tiền: khách trả trực tiếp cho người bán (tiền mặt khi nhận hoặc chuyển khoản).
  * Đơn gửi theo từng người bán (một giỏ nhiều người bán thì tách nhiều đơn). Có ECO_CONFIG.apiUrl thì ghi vào trang «DonHang»
  * của bảng tính Google; chưa có thì lưu ở trình duyệt (khoá eco_orders, bản demo).
+ * Người bán nhận và xác nhận đơn ngay trong app, khách theo dõi đơn: xem js/don-hang.js. Khách phải tick đồng ý chia sẻ liên hệ cho cơ sở.
  */
 (function () {
   'use strict';
@@ -24,6 +25,7 @@
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 
+  let lastOrder = null;
   const state = { nhom: 'all', vung: 'all', q: '', cart: load(KEY_CART, []).filter((i) => spBy[i.id]) };
   const regions = () => window.REGIONS || { 'ha-nam': 'Hà Nam', 'nam-dinh': 'Nam Định', 'ninh-binh': 'Ninh Bình' };
 
@@ -127,6 +129,7 @@
     if (!name || !contact) return fail('Vui lòng nhập họ tên và số điện thoại hoặc Zalo.');
     if (!/^[+0-9 .-]{8,15}$/.test(contact) && !/zalo/i.test(contact)) return fail('Số điện thoại chưa đúng, bạn kiểm tra lại giúp.');
     if (!$('#cx-addr-wrap').hidden && !addr) return fail('Bạn chọn giao tận nơi hoặc gửi chuyển phát nên cần nhập địa chỉ nhận hàng.');
+    if (!$('#cx-agree').checked) return fail('Bạn tick đồng ý chia sẻ họ tên, số liên hệ cho cơ sở bán để họ xác nhận đơn nhé.');
     const pay = ($('input[name="cx-pay"]:checked') || {}).value || 'khi-nhan';
     const gs = groups();
     if (!gs.length) return fail('Giỏ hàng đang trống.');
@@ -138,17 +141,16 @@
         id: base + '-' + (n + 1), at: new Date().toISOString(), banId: g.ban.id, ban: g.ban.ten + ' · ' + g.ban.dia,
         items: g.items.map((x) => x.p.ten + ' ×' + x.qty + ' ' + x.p.dv).join('; '), soLuong: g.items.reduce((s, x) => s + x.qty, 0), tienHang: g.total,
         giao: D.giao[giao], thanhToan: D.thanhToan[pay], name, contact, address: giao === 'tan-noi' || giao === 'chuyen-phat' ? addr : '',
-        date: $('#cx-date-wrap').hidden ? '' : $('#cx-date').value || '', note: $('#cx-note').value.trim()
+        date: $('#cx-date-wrap').hidden ? '' : $('#cx-date').value || '', note: $('#cx-note').value.trim(), dongY: true
       };
     });
-    let ok = 0, where = 'trên máy này (bản demo)';
+    let ok = 0, msg = '';
     if (API()) {
-      where = 'đến người quản lí EcoHeritage để chuyển cho người bán';
       for (const r of recs) {
         try {
           const res = await fetch(API(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'dathang' }, r)) });
           const j = await res.json();
-          if (j.ok) { ok++; state.cart = state.cart.filter((i) => spBy[i.id].ban !== r.banId); } else break;
+          if (j.ok) { ok++; state.cart = state.cart.filter((i) => spBy[i.id].ban !== r.banId); } else { msg = j.loi || ''; break; }
         } catch (e) { break; }
       }
     } else {
@@ -157,12 +159,18 @@
     btn.disabled = false; persist();
     if (ok < recs.length) {
       renderCart();
-      return fail(ok ? 'Đã gửi ' + ok + '/' + recs.length + ' đơn. Phần còn lại chưa gửi được, bạn bấm gửi lại sau ít phút.' : 'Chưa gửi được, bạn thử lại sau ít phút.');
+      return fail(ok ? 'Đã gửi ' + ok + '/' + recs.length + ' đơn. Phần còn lại chưa gửi được, bạn bấm gửi lại sau ít phút.' : (msg || 'Chưa gửi được, bạn thử lại sau ít phút.'));
     }
-    $('#cx-done-text').innerHTML = 'Đã gửi <b>' + recs.length + ' đơn</b> ' + esc(where) + '. Mã đơn: <b>' + esc(base) + '</b>.<br>Người bán sẽ liên hệ xác nhận theo số bạn để lại' +
-      (pay === 'chuyen-khoan' ? ' và nhắn số tài khoản để bạn chuyển khoản.' : '. Bạn trả tiền khi nhận hàng hoặc khi đến trải nghiệm.') +
-      '<br><small>EcoHeritage không thu tiền thay người bán.</small>';
+    const s4 = contact.toLowerCase().replace(/[^a-z0-9]/g, '').slice(-4);
+    lastOrder = API() ? { ma: base, s4 } : null;
+    if (lastOrder && window.EcoDon) window.EcoDon.nho(lastOrder);
+    $('#cx-track').hidden = !lastOrder;
+    $('#cx-done-text').innerHTML = API()
+      ? 'Đã gửi <b>' + recs.length + ' đơn</b> đến cơ sở bán. Mã đơn: <b>' + esc(base) + '</b> (kèm 4 số cuối điện thoại bạn vừa để lại để tra cứu).<br>Cơ sở nhận hoặc từ chối đơn ngay trong ứng dụng; bạn xem kết quả ở mục «Theo dõi đơn» (bấm nút bên dưới).' +
+        (pay === 'chuyen-khoan' ? ' Nếu chọn chuyển khoản, cơ sở sẽ nhắn số tài khoản sau khi nhận đơn.' : ' Bạn trả tiền khi nhận hàng hoặc khi đến trải nghiệm.') + '<br><small>EcoHeritage không thu tiền thay người bán.</small>'
+      : 'Đã lưu <b>' + recs.length + ' đơn</b> trên máy này (bản demo, chưa nối máy chủ nên chưa gửi tới cơ sở). Mã đơn: <b>' + esc(base) + '</b>.<br><small>EcoHeritage không thu tiền thay người bán.</small>';
     ['cx-name', 'cx-contact', 'cx-addr', 'cx-note', 'cx-date'].forEach((id) => { $('#' + id).value = ''; });
+    $('#cx-agree').checked = false;
     $('#cx-main').hidden = true; $('#cx-done').hidden = false;
     document.dispatchEvent(new CustomEvent('eco:order'));
   }
@@ -186,5 +194,6 @@
     $('#cx-close2').addEventListener('click', () => $('#cx-dialog').close());
     $('#cx-keep').addEventListener('click', () => $('#cx-dialog').close());
     $('#cx-send').addEventListener('click', send);
+    $('#cx-track').addEventListener('click', () => { $('#cx-dialog').close(); document.dispatchEvent(new CustomEvent('eco:theo-doi', { detail: lastOrder || {} })); });
   });
 })();

@@ -75,3 +75,51 @@
 .ql-impact .goal { color: var(--ink-2); font-size: 12px; }
 .ql-impact .na { color: #8a5a00; font-size: 12px; }
 @media (max-width: 560px) { .ck-doc { grid-template-columns: 1fr; } }
+
+/* ---- Eco Score hợp nhất (N2): mức tin cậy, CO₂ và so sánh 2 mốc ---- */
+.tv-eco li.est i { background: #e3eef2; color: #3b6573; }
+.tv-eco li.est small { color: #3b6573; }
+.tv-eco li.na i { background: transparent; border: 1.5px dashed #b6c4c9; color: #8a9aa0; }
+.tv-eco li.na small { color: #6c7f86; }
+.tv-eco li b em { font: 700 11px var(--font); font-style: normal; color: var(--ink-2); background: #eef3f4; border-radius: 6px; padding: 1px 6px; margin-left: 4px; }
+.tv-eco li span.te-proof { color: var(--green-d); font-weight: 700; }
+.te-sum strong.dat { color: var(--green-d); }
+.te-from { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 700 11.5px var(--font); color: var(--ink-2); }
+.te-from button { padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font: 700 11.5px var(--font); color: var(--navy); cursor: pointer; }
+.te-from button.on { background: var(--green); border-color: var(--green); color: #fff; }
+.tv-eco ul.te-co2 { padding-top: 7px; border-top: 1px dashed var(--line); }
+.tv-eco ul.te-co2 li { grid-template-columns: minmax(78px, auto) 1fr; align-items: baseline; font-size: 12px; line-height: 1.35; color: var(--ink-2); }
+.tv-eco ul.te-co2 li b { font: 800 13px var(--font); color: var(--green-d); }
+.te-note { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-2); }
+.te-note a { color: var(--teal); font-weight: 700; }
+
+/* ---- trang «Eco Score tour» (gộp ba mục ngày 05/12/2026): thanh mục, kết quả khi bấm một tour, làng nghề ---- */
+#eco-score-tour .ck-h, #cam-ket .ck-h { scroll-margin-top: 14px; }   /* html đã chừa 78px cho thanh menu */
+.est-hint { margin: 0 0 12px; max-width: 78ch; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.est-sub { margin: 22px 0 8px; font: 800 15px var(--font); color: var(--navy); }
+.tc-eco { font: 700 12px var(--font); color: var(--green-d); }
+.tc-eco b { font: 800 14px var(--font); }
+/* thanh mục: chỉ hiện một mục một lúc */
+#est-nav a.on { background: var(--green); border-color: var(--green); color: #fff; }
+.est-panel[hidden], .est-result[hidden] { display: none; }
+/* kết quả hiện ngay dưới các thẻ tour khi bấm một tour: Eco Score (hai cột: tiêu chí | chọn phương án và CO₂), rồi video và báo giá */
+#est-result { scroll-margin-top: 14px; padding-top: 2px; }
+#est-eco { margin-bottom: 18px; }
+#est-result .tv-wrap { margin-bottom: 6px; }
+#est-eco .tv-eco { padding: 16px 18px; gap: 12px; box-shadow: var(--shadow); }
+#est-eco .tv-eco h4 { font-size: 16px; }
+#est-eco .te-sum { font-size: 13px; }
+#est-eco .te-cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px 26px; align-items: start; }
+#est-eco .te-side { display: grid; gap: 12px; align-content: start; }
+#est-eco .tv-eco li span, #est-eco .tv-eco ul.te-co2 li { font-size: 12.5px; }
+/* mục 2: các làng nghề còn lại (cảnh 360° và video) */
+.est-crafts { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.est-crafts li a { display: block; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: #f7fbf5; color: var(--ink); text-decoration: none; }
+.est-crafts li a:hover { border-color: var(--bh-leaf); background: #eef6ea; }
+.est-crafts b { display: block; font-size: 13.5px; color: var(--bh-ink); }
+.est-crafts small { display: block; font-size: 12px; color: var(--ink-2); }
+@media (max-width: 760px) {
+  #est-eco .te-cols { grid-template-columns: minmax(0, 1fr); }
+  #est-eco .te-side { display: contents; }   /* điện thoại: chọn phương án trước, rồi tiêu chí, rồi CO₂ */
+  #est-eco .te-side .te-from { order: -1; }
+}

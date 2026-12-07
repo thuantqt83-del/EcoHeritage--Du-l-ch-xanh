@@ -1,6 +1,6 @@
 /* Chạy ngoại tuyến: trang và tệp đã mở một lần thì lần sau mở được khi mất mạng.
  * Đổi số phiên bản VERSION khi cập nhật lớn để xoá bộ nhớ cũ. */
-const VERSION = 'eco-v1';
+const VERSION = 'eco-v10';
 const CORE = ['./', 'index.html', 'css/style.css', 'css/home.css', 'css/lang-nghe.css', 'css/trang.css', 'thu-vien/phong-chu/phong-chu.css',
   'thu-vien/leaflet/leaflet.css', 'thu-vien/leaflet/leaflet.js', 'assets/thuong-hieu/logo.png', 'assets/thuong-hieu/logo-96.png'];
 

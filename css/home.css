@@ -120,10 +120,10 @@
 .sk-home { margin: 0; font-weight: 700; color: var(--bh-ink); }
 .sk-note { margin: 0; font-size: 13px; }
 
-/* ---------- trải nghiệm thực: 6 video ---------- */
-#trai-nghiem .ln-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-#trai-nghiem .ln-count { margin: 0 0 16px; }
-#trai-nghiem .ln-channel { margin-top: 20px; display: inline-flex; }
+/* ---------- Eco Score tour, mục 5: video làng nghề ---------- */
+#est-cong-dong .ln-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#est-cong-dong .ln-count { margin: 0 0 16px; }
+#est-cong-dong .ln-channel { margin-top: 20px; display: inline-flex; }
 
 /* ---------- khu quản lí ---------- */
 .ft-admin { margin: 10px 0 0; font-size: 12px; }
@@ -179,7 +179,7 @@
   .bh-feat { background: linear-gradient(180deg, #1c5a35, #2d7a41 70%, #6fae63); }
   .bh-phones { max-width: 520px; margin: 0 auto; }
   .sk-grid { grid-template-columns: 1fr; }
-  #trai-nghiem .ln-grid { grid-template-columns: 1fr 1fr; }
+  #est-cong-dong .ln-grid { grid-template-columns: 1fr 1fr; }
   .ql-charts { grid-template-columns: 1fr; }
   .bh-logo-full { border-right: 0; padding-right: 0; }
 }
@@ -189,7 +189,7 @@
   .bh-region { letter-spacing: .18em; }
   .bh-app { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .bh-fgrid { grid-template-columns: 1fr; }
-  #trai-nghiem .ln-grid { grid-template-columns: 1fr; }
+  #est-cong-dong .ln-grid { grid-template-columns: 1fr; }
   .ql-kpi { grid-template-columns: 1fr 1fr; }
   .bh-brand-items { justify-content: center; }
 }

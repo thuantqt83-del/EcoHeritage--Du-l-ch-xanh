@@ -92,7 +92,7 @@ window.HAI_HAU_THEM = [
     </article>`;
   }
 
-  /* thứ tự 6 video ở mục «Trải nghiệm thực» (sếp chọn 30/10/2026) */
+  /* thứ tự 6 video ở mục 3 «Làng nghề» của trang Eco Score tour (sếp chọn 30/10/2026) */
   const HIEN = ['xe-day', 'det-chieu', 'duc-nhom', 'lam-muoi', 'say-cau', 'ken-dong'];
   const shown = () => HIEN.map((m) => window.LANG_NGHE.find((n) => n.ma === m)).filter(Boolean);
 

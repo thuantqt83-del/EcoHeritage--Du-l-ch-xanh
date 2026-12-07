@@ -26,10 +26,11 @@
   <link rel="stylesheet" href="thu-vien/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/style.css?v=20261031e">
   <link rel="stylesheet" href="css/lang-nghe.css?v=20261031e">
-  <link rel="stylesheet" href="css/home.css?v=20261031e">
-  <link rel="stylesheet" href="css/trang.css?v=20261102b">
+  <link rel="stylesheet" href="css/home.css?v=20261205d">
+  <link rel="stylesheet" href="css/trang.css?v=20261205d">
   <link rel="stylesheet" href="css/cho-xanh.css?v=20261102b">
-  <link rel="stylesheet" href="css/cam-ket.css?v=20261109a">
+  <link rel="stylesheet" href="css/cam-ket.css?v=20261205i">
+  <link rel="stylesheet" href="css/don-hang.css?v=20261207a">
 </head>
 <body>
   <a class="skip" href="#di-san">Bỏ qua, đến mục Di sản</a>
@@ -44,8 +45,7 @@
         <a href="#top">Trang chủ</a>
         <a href="#di-san">Di sản</a>
         <a href="#du-lich-xanh">Du lịch xanh</a>
-        <a href="#ket-noi">Kết nối cộng đồng</a>
-        <a href="#trai-nghiem">Trải nghiệm</a>
+        <a href="#eco-score-tour">Eco Score tour</a>
         <a href="#cho-xanh">Chợ xanh</a>
         <a href="#cam-ket">Đối tác &amp; cam kết</a>
         <a href="#tro-ly">Trợ lí Heri</a>
@@ -80,9 +80,9 @@
           <div class="bh-vgrid">
             <a class="bh-v" href="#di-san"><span class="bh-vi g"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V11h14v10M3 11l9-6 9 6M9 21v-5h6v5M7 11V8M17 11V8"/></svg></span><b>Di sản</b><span>Bảo tồn và phát huy giá trị văn hóa, lịch sử của Hà Nam, Nam Định và Ninh Bình.</span></a>
             <a class="bh-v" href="#du-lich-xanh"><span class="bh-vi t"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14 0 9-5 14-13 14l-2 2M9 15c2-3 4-5 7-7"/></svg></span><b>Du lịch xanh</b><span>Lan tỏa lối sống xanh, giảm tác động môi trường, phát triển bền vững.</span></a>
-            <a class="bh-v" href="#ket-noi"><span class="bh-vi y"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.6-6 5.5-6s5.5 2.4 5.5 6M14 14.6c3.2-.4 6.5 1.6 6.5 5.4"/></svg></span><b>Kết nối cộng đồng</b><span>Kết nối du khách với người dân địa phương, thúc đẩy kinh tế bản địa.</span></a>
-            <a class="bh-v" href="#trai-nghiem"><span class="bh-vi n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></span><b>Trải nghiệm thực</b><span>Những hành trình ý nghĩa, chạm đến cảm xúc, kiến tạo giá trị lâu dài.</span></a>
-            <a class="bh-v" href="#trai-nghiem"><span class="bh-vi g"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3"/></svg></span><b>Tour &amp; báo giá</b><span>Chọn tour xanh thiết kế sẵn, xem video hành trình rồi đặt tour.</span></a>
+            <a class="bh-v" href="#est-lang-nghe"><span class="bh-vi y"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.6-6 5.5-6s5.5 2.4 5.5 6M14 14.6c3.2-.4 6.5 1.6 6.5 5.4"/></svg></span><b>Kết nối cộng đồng</b><span>Kết nối du khách với người dân địa phương, thúc đẩy kinh tế bản địa.</span></a>
+            <a class="bh-v" href="#est-chon"><span class="bh-vi n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></span><b>Trải nghiệm thực</b><span>Những hành trình ý nghĩa, chạm đến cảm xúc, kiến tạo giá trị lâu dài.</span></a>
+            <a class="bh-v" href="#est-chon"><span class="bh-vi g"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3"/></svg></span><b>Tour &amp; báo giá</b><span>Chọn tour xanh thiết kế sẵn, xem video hành trình rồi đặt tour.</span></a>
             <a class="bh-v" href="#tro-ly"><span class="bh-vi t"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-4 4v-4h0A2 2 0 0 1 5 13z"/><path d="M9 9.5h.01M12 9.5h.01M15 9.5h.01"/></svg></span><b>Trợ lí Heri</b><span>Hỏi đáp về di sản, gợi ý và ghép tour theo nhu cầu của bạn.</span></a>
             <a class="bh-v" href="#truong-hoc"><span class="bh-vi y"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></span><b>Trường học</b><span>Học liệu 360° và chuyến trải nghiệm di sản cho học sinh.</span></a>
             <a class="bh-v" href="#ban-do"><span class="bh-vi n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><b>Bản đồ</b><span>Định vị di tích, làng nghề và điểm đến của ba địa phương.</span></a>
@@ -125,10 +125,10 @@
           <div class="bh-fgrid">
             <a class="bh-f" href="#ban-do"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span><b>Bản đồ di sản số</b><small>Định vị điểm đến, di tích, làng nghề, homestay...</small></span></a>
             <a class="bh-f" href="#du-lich-xanh"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="3"/><circle cx="8" cy="12.5" r="2"/><circle cx="16" cy="12.5" r="2"/><path d="M10 12.5h4"/></svg></span><span><b>Trải nghiệm ảo 3D/360°</b><small>Khám phá di sản từ xa, trải nghiệm không gian thực tế ảo.</small></span></a>
-            <a class="bh-f" href="#trai-nghiem"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3"/></svg></span><span><b>Đặt tour &amp; trải nghiệm</b><small>Tour cộng đồng, trải nghiệm văn hóa, ẩm thực, làng nghề...</small></span></a>
-            <a class="bh-f" href="#trai-nghiem"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18h2v2M18 18h2v2"/></svg></span><span><b>QR di sản</b><small>Quét mã tại điểm đến để nghe thuyết minh, xem tư liệu.</small></span></a>
-            <a class="bh-f" href="#ket-noi"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.6-6 5.5-6s5.5 2.4 5.5 6M14 14.6c3.2-.4 6.5 1.6 6.5 5.4"/></svg></span><span><b>Kết nối cộng đồng</b><small>Hỗ trợ người dân, doanh nghiệp địa phương, tạo việc làm.</small></span></a>
-            <a class="bh-f" href="#trai-nghiem"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18c0-7 4-12 13-13 0 8-4 13-11 13l-3 3M9 15c2-3 4-5 7-7"/></svg></span><span><b>Sống xanh</b><small>Gợi ý hành trình xanh, hỗ trợ tiêu dùng bền vững.</small></span></a>
+            <a class="bh-f" href="#est-chon"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3"/></svg></span><span><b>Đặt tour &amp; trải nghiệm</b><small>Tour cộng đồng, trải nghiệm văn hóa, ẩm thực, làng nghề...</small></span></a>
+            <a class="bh-f" href="#est-lang-nghe"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18h2v2M18 18h2v2"/></svg></span><span><b>QR di sản</b><small>Quét mã tại điểm đến để nghe thuyết minh, xem tư liệu.</small></span></a>
+            <a class="bh-f" href="#est-lang-nghe"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.6-6 5.5-6s5.5 2.4 5.5 6M14 14.6c3.2-.4 6.5 1.6 6.5 5.4"/></svg></span><span><b>Kết nối cộng đồng</b><small>Hỗ trợ người dân, doanh nghiệp địa phương, tạo việc làm.</small></span></a>
+            <a class="bh-f" href="#est-chon"><span class="bh-fi"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18c0-7 4-12 13-13 0 8-4 13-11 13l-3 3M9 15c2-3 4-5 7-7"/></svg></span><span><b>Sống xanh</b><small>Gợi ý hành trình xanh, hỗ trợ tiêu dùng bền vững.</small></span></a>
           </div>
         </div>
         <img class="bh-phones" src="assets/thuong-hieu/ba-dien-thoai.webp" alt="Ba màn hình ứng dụng: bản đồ di sản, trang chủ Hà Nam - Nam Định - Ninh Bình, trải nghiệm nổi bật" width="554" height="360" loading="lazy">
@@ -160,94 +160,70 @@
       </div>
     </section>
 
-    <!-- ===== Kết nối cộng đồng (tour xanh, làng nghề, homestay) ===== -->
-    <section data-page="ket-noi" class="bh-sec" id="ket-noi" aria-labelledby="sk-title">
+    <!-- ===== Eco Score tour: gộp ba mục «Kết nối cộng đồng», «Trải nghiệm» và «Eco Score» (05/12/2026) =====
+         Ba mục, mỗi lúc chỉ hiện MỘT mục (thanh mục #est-nav, mã ở tour-ui.js): 1 chọn tour; 2 làng nghề; 3 homestay.
+         Ở mục 1, bấm một tour thì ngay dưới các thẻ hiện kết quả: Eco Score (kết quả tính), video hành trình và báo giá. Chưa bấm thì chưa hiện.
+         Làng nghề và homestay chỉ hiện khi bấm vào mục đó. Một bộ chọn dùng chung (tour, phương án, quãng đường) điều khiển giá, video và Eco Score.
+         Đăng ký làm đối tác nằm ở trang «Đối tác và cam kết». Không nêu cách tính và không có bảng so sánh 7 tour trong ứng dụng:
+         cả hai ghi ở tệp riêng tai-lieu/Cach-tinh-Eco-Score.docx. -->
+    <section data-page="eco-score-tour" class="bh-sec" id="eco-score-tour" aria-labelledby="est-title">
       <div class="container">
-        <h2 class="bh-title" id="sk-title">Kết nối cộng đồng</h2>
-        <p class="bh-lead">Nối du khách với tour xanh, làng nghề, homestay — tiền về thẳng cơ sở địa phương.</p>
-        <div class="sk-grid two">
-          <div class="sk-col"><span class="bh-vi g"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3"/></svg></span><h3>Tour du lịch xanh</h3><ul id="sk-tours"></ul></div>
-          <div class="sk-col"><span class="bh-vi y"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.6-6 5.5-6s5.5 2.4 5.5 6M14 14.6c3.2-.4 6.5 1.6 6.5 5.4"/></svg></span><h3>Làng nghề</h3><ul id="sk-crafts"></ul></div>
-        </div>
-        <div class="sk-home-box">
-          <div class="sk-home-head">
-            <span class="bh-vi t"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V11h14v10M3 11l9-6 9 6M9 21v-5h6v5"/></svg></span>
-            <div><h3>Homestay ở Ninh Bình</h3>
-              <p>Bản đồ tìm kiếm Google Maps nhúng trực tiếp: bấm vào từng homestay để xem ảnh, đánh giá, đường đi. Thông tin và hình ảnh do Google Maps và chủ cơ sở cung cấp; các homestay này <b>chưa phải đối tác</b> của EcoHeritage.</p></div>
-            <a class="btn btn-line btn-sm" href="#doi-tac">Homestay đăng kí làm đối tác</a>
-          </div>
-          <div class="sk-map" id="sk-map" data-src="https://maps.google.com/maps?q=homestay%20Ninh%20B%C3%ACnh&amp;z=11&amp;output=embed">
-            <a class="sk-map-alt" href="https://www.google.com/maps/search/homestay+Ninh+B%C3%ACnh" target="_blank" rel="noopener">Bản đồ cần mạng — mở Google Maps ở thẻ mới ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
+        <h2 class="bh-title" id="est-title">Eco Score tour</h2>
+        <p class="bh-lead">Chọn một tour xanh, xem video hành trình, Eco Score và báo giá.</p>
+        <nav class="ck-jump" id="est-nav" aria-label="Các mục của trang"><a href="#est-chon" class="on" aria-current="true">1 · Chọn tour</a><a href="#est-lang-nghe">2 · Làng nghề</a><a href="#est-homestay">3 · Homestay</a></nav>
 
-    <!-- ===== Đối tác — làng nghề, homestay ===== -->
-    <section data-page="ket-noi" class="partner-sec" id="doi-tac">
-      <div class="container">
-        <span class="eyebrow reveal">Dành cho làng nghề và cơ sở địa phương</span>
-        <h2 class="sec-title reveal">Cùng EcoHeritage đưa khách và thu nhập về làng</h2>
-        <p class="sec-lead reveal">Làng nghề, homestay, nhà xe đăng kí làm đối tác, giá công khai.</p>
-        <div class="partner-grid">
-          <div class="benefits">
-            <div class="benefit reveal"><i>1</i><div><b>Được giới thiệu bằng cảnh 360°</b><span>Cơ sở được số hóa và đưa lên bản đồ để khách xem trước.</span></div></div>
-            <div class="benefit reveal"><i>2</i><div><b>Nhận khách trường học và nhóm nhỏ</b><span>Lịch nhận khách và bảng giá do chính cơ sở quyết định.</span></div></div>
-            <div class="benefit reveal"><i>3</i><div><b>Nhãn “Xưởng xanh”</b><span>Cơ sở đạt cam kết về xử lý khói, chất thải và hạn chế nhựa được gắn nhãn và ưu tiên đề xuất.</span></div></div>
-            <div class="benefit reveal"><i>4</i><div><b>Thu nhập minh bạch</b><span>Nền tảng chỉ lấy hoa hồng trên giao dịch; phần còn lại về cơ sở.</span></div></div>
+        <div class="est-panel" id="est-chon">
+          <h3 class="ck-h">1 · Chọn tour</h3>
+          <p class="est-hint">Bấm vào một tour để xem điểm Eco Score, video hành trình và báo giá của tour đó.</p>
+          <div class="tour-cards" id="tour-cards" role="group" aria-label="Chọn tour"></div>
+          <div class="est-result" id="est-result" hidden>
+            <div id="est-eco"></div>
+            <div class="tv-wrap" id="tour-video">
+              <div class="tv">
+                <div class="tv-stage" id="tv-stage"><button class="tv-big" id="tv-big" type="button" aria-label="Phát video hành trình">▶</button></div>
+                <div class="tv-bar">
+                  <button class="tv-btn" id="tv-play" type="button" aria-label="Phát video">▶</button>
+                  <div class="tv-prog" id="tv-prog" role="progressbar" aria-label="Tiến trình video"><i id="tv-fill"></i></div>
+                  <span class="tv-time" id="tv-time"></span>
+                  <button class="tv-btn" id="tv-replay" type="button" aria-label="Xem lại từ đầu">↺</button>
+                </div>
+              </div>
+              <aside class="tv-info">
+                <small>Tour đang xem</small>
+                <h3 id="tv-name"></h3>
+                <p id="tv-tag"></p>
+                <ul id="tv-hl"></ul>
+                <div class="tv-gia" id="tv-gia"></div>
+                <button class="btn btn-primary" type="button" data-book>Đặt tour này</button>
+                <a class="btn btn-line btn-sm" href="#tro-ly">Hỏi Heri chỉnh tour</a>
+              </aside>
+            </div>
           </div>
-          <form class="form-card reveal" id="partner-form" novalidate>
-            <h3>Đăng ký làm đối tác</h3>
-            <label class="field">Tên cơ sở *<input type="text" id="p-name" required maxlength="120"></label>
-            <div class="row">
-              <label class="field">Loại hình<select id="p-type"><option>Làng nghề / xưởng</option><option>Homestay</option><option>Nhà hàng, ẩm thực</option><option>Nhà xe, thuyền</option><option>Điểm tham quan</option></select></label>
-              <label class="field">Khu vực<select id="p-region"></select></label>
-            </div>
-            <label class="field">Dịch vụ và giá mỗi khách<textarea id="p-service" rows="3" maxlength="400" placeholder="Ví dụ: trải nghiệm vẽ sơn mài 90 phút, 150.000 đ/khách"></textarea></label>
-            <label class="field">Số điện thoại hoặc Zalo *<input type="text" id="p-contact" required maxlength="60"></label>
-            <div class="checks">
-              <label><input type="checkbox" id="p-c1"> Công khai bảng giá cho khách</label>
-              <label><input type="checkbox" id="p-c2"> Có biện pháp xử lý khói, nước thải, rác</label>
-              <label><input type="checkbox" id="p-c3"> Hạn chế đồ nhựa dùng một lần</label>
-            </div>
-            <input type="text" id="p-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
-            <button class="btn btn-primary" type="submit">Gửi đăng ký</button>
-            <div class="form-ok" id="p-ok" hidden role="status"></div>
-          </form>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== Trải nghiệm thực ===== -->
-    <section data-page="trai-nghiem" class="bh-sec alt" id="trai-nghiem" aria-labelledby="tn2-title">
-      <div class="container">
-        <h2 class="bh-title" id="tn2-title">Trải nghiệm thực</h2>
-        <p class="bh-lead">Chọn tour — xem video hành trình có lời bình — bấm «Đặt tour này».</p>
-        <div class="tour-cards" id="tour-cards" role="group" aria-label="Chọn tour"></div>
-        <div class="tv-wrap" id="tour-video">
-          <div class="tv">
-            <div class="tv-stage" id="tv-stage"><button class="tv-big" id="tv-big" type="button" aria-label="Phát video hành trình">▶</button></div>
-            <div class="tv-bar">
-              <button class="tv-btn" id="tv-play" type="button" aria-label="Phát video">▶</button>
-              <div class="tv-prog" id="tv-prog" role="progressbar" aria-label="Tiến trình video"><i id="tv-fill"></i></div>
-              <span class="tv-time" id="tv-time"></span>
-              <button class="tv-btn" id="tv-replay" type="button" aria-label="Xem lại từ đầu">↺</button>
+        <div class="est-panel" id="est-lang-nghe" hidden>
+          <h3 class="ck-h">2 · Làng nghề trong hành trình</h3>
+          <p class="est-hint">Một phần chi phí tour được chi tại điểm làng nghề (tiêu chí «Chi tại làng nghề» của Eco Score). Dưới đây là video học sinh thăm làng nghề, kèm các điểm có cảnh 360°.</p>
+          <p class="ln-count" id="ln-count"></p>
+          <div class="ln-grid" id="ln-grid"></div>
+          <h4 class="est-sub">Thêm cảnh 360° và video làng nghề khác</h4>
+          <ul class="est-crafts" id="sk-crafts"></ul>
+          <a class="ln-channel" href="https://www.youtube.com/@haihauxanh" target="_blank" rel="noopener"><img src="assets/qr/kenh.png" alt="Mã QR kênh YouTube Hải Hậu 360" width="64" height="64"><span><b>Kênh YouTube «Hải Hậu 360»</b><small>video làng nghề do học sinh quay</small></span></a>
+        </div>
+
+        <div class="est-panel" id="est-homestay" hidden>
+          <h3 class="ck-h">3 · Homestay ở Ninh Bình</h3>
+          <div class="sk-home-box">
+            <div class="sk-home-head">
+              <span class="bh-vi t"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V11h14v10M3 11l9-6 9 6M9 21v-5h6v5"/></svg></span>
+              <div><p>Bản đồ tìm kiếm Google Maps nhúng trực tiếp: bấm vào từng homestay để xem ảnh, đánh giá, đường đi. Thông tin và hình ảnh do Google Maps và chủ cơ sở cung cấp; các homestay này <b>chưa phải đối tác</b> của EcoHeritage.</p></div>
+              <a class="btn btn-line btn-sm" href="#doi-tac">Homestay đăng kí làm đối tác</a>
+            </div>
+            <div class="sk-map" id="sk-map" data-src="https://maps.google.com/maps?q=homestay%20Ninh%20B%C3%ACnh&amp;z=11&amp;output=embed">
+              <a class="sk-map-alt" href="https://www.google.com/maps/search/homestay+Ninh+B%C3%ACnh" target="_blank" rel="noopener">Bản đồ cần mạng — mở Google Maps ở thẻ mới ↗</a>
             </div>
           </div>
-          <aside class="tv-info">
-            <small>Tour đang xem</small>
-            <h3 id="tv-name"></h3>
-            <p id="tv-tag"></p>
-            <ul id="tv-hl"></ul>
-            <div class="tv-gia" id="tv-gia"></div>
-            <button class="btn btn-primary" type="button" data-book>Đặt tour này</button>
-            <a class="btn btn-line btn-sm" href="#tro-ly">Hỏi Heri chỉnh tour</a>
-          </aside>
         </div>
-        <h3 class="tn-sub">Học sinh thăm làng nghề truyền thống</h3>
-        <p class="ln-count" id="ln-count"></p>
-        <div class="ln-grid" id="ln-grid"></div>
-        <a class="ln-channel" href="https://www.youtube.com/@haihauxanh" target="_blank" rel="noopener"><img src="assets/qr/kenh.png" alt="Mã QR kênh YouTube Hải Hậu 360" width="64" height="64"><span><b>Kênh YouTube «Hải Hậu 360»</b><small>video làng nghề do học sinh quay</small></span></a>
       </div>
     </section>
 
@@ -256,7 +232,7 @@
     <section data-page="cho-xanh" class="bh-sec" id="cho-xanh" aria-labelledby="cx-title">
       <div class="container">
         <h2 class="bh-title" id="cx-title">Chợ xanh</h2>
-        <p class="bh-lead">Nông sản, đặc sản và hàng làng nghề của Hà Nam, Nam Định, Ninh Bình. Chọn món, đặt trên app, người bán liên hệ xác nhận. Bạn trả tiền trực tiếp cho người bán.</p>
+        <p class="bh-lead">Nông sản, đặc sản và hàng làng nghề của Hà Nam, Nam Định, Ninh Bình. Chọn món, đặt trên app; người bán nhận đơn và xác nhận ngay trong app, bạn theo dõi đơn ở cuối trang. Bạn trả tiền trực tiếp cho người bán.</p>
         <p class="cx-note"><b>Bản demo:</b> tên cơ sở, giá và số lượng là dữ liệu mẫu để minh hoạ. Khi vận hành, người bán đã được duyệt sẽ cập nhật sản phẩm và giá thật.</p>
         <div class="cx-tools">
           <div class="cx-chips" id="cx-nhom" role="group" aria-label="Lọc theo nhóm"></div>
@@ -265,6 +241,20 @@
         </div>
         <div class="cx-grid" id="cx-list"></div>
         <div class="cx-bar" id="cx-bar" hidden><span id="cx-bar-text"></span><button type="button" class="btn btn-sm" id="cx-open" style="background:#fff;color:var(--navy)">Xem giỏ và đặt mua</button></div>
+
+        <h3 class="ck-h" id="dh-theo-doi">Theo dõi đơn của bạn</h3>
+        <p class="est-hint">Nhập mã đơn (hiện trong hộp «Đã gửi đơn») và 4 số cuối điện thoại bạn đã để lại. Ở đây bạn thấy cơ sở đã nhận đơn chưa, xác nhận đã nhận hàng, hủy đơn hoặc báo vấn đề.</p>
+        <div class="dh-box">
+          <form id="dh-kh-form" class="dh-row" novalidate>
+            <label class="field">Mã đơn<input type="text" id="dh-kh-ma" maxlength="30" autocomplete="off" placeholder="Ví dụ: LKJ3F2D1"></label>
+            <label class="field">4 số cuối điện thoại<input type="text" id="dh-kh-s4" maxlength="8" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 5123"></label>
+            <button class="btn btn-primary btn-sm" type="submit">Xem đơn</button>
+          </form>
+          <div class="dh-chips" id="dh-kh-chips" hidden></div>
+          <p class="ql-err" id="dh-kh-err" role="alert" hidden></p>
+          <div id="dh-kh-ds" aria-live="polite"></div>
+        </div>
+        <p class="dh-link">Là người bán? <a href="#trang-nguoi-ban">Vào trang «Dành cho người bán»</a> để nhận và xác nhận đơn.</p>
       </div>
     </section>
 
@@ -357,14 +347,43 @@
       <div class="container">
         <h2 class="bh-title" id="ck-title">Đối tác và cam kết</h2>
         <p class="bh-lead">Ai cung cấp dịch vụ, EcoHeritage cam kết gì với khách và đối tác, và bạn đánh giá trải nghiệm ở đâu.</p>
-        <nav class="ck-jump" aria-label="Trong trang này"><a href="#ck-doi-tac">Đối tác</a><a href="#ck-chinh-sach">Cam kết và chính sách</a><a href="#ck-danh-gia">Đánh giá</a></nav>
+        <nav class="ck-jump" aria-label="Trong trang này"><a href="#ck-doi-tac">Đối tác</a><a href="#doi-tac">Đăng ký làm đối tác</a><a href="#ck-chinh-sach">Cam kết và chính sách</a><a href="#ck-danh-gia">Đánh giá</a></nav>
 
         <h3 class="ck-h" id="ck-doi-tac">Đối tác địa phương</h3>
         <p class="cx-note"><b>Bản demo:</b> các cơ sở dưới đây là <b>dữ liệu mẫu</b>, chưa liên hệ. Một cơ sở chỉ được ghi «Đã xác nhận hợp tác» khi đội thi có thư xác nhận của chính cơ sở đó.</p>
         <div class="ck-kpi" id="ck-kpi"></div>
         <div class="cx-chips" id="ck-tt" role="group" aria-label="Lọc theo trạng thái"></div>
         <div class="ck-grid" id="ck-list"></div>
-        <p class="ck-more">Là hộ, nghệ nhân hoặc cơ sở địa phương? <a href="#doi-tac">Đăng ký làm đối tác</a>.</p>
+        <p class="ck-more">Là hộ, nghệ nhân hoặc cơ sở địa phương? <a href="#doi-tac">Đăng ký làm đối tác</a> ngay bên dưới. Đã có mã truy cập? <a href="#trang-nguoi-ban">Vào trang người bán</a> để nhận và xác nhận đơn.</p>
+
+        <h3 class="ck-h" id="doi-tac">Đăng ký làm đối tác</h3>
+        <p class="est-hint">Dành cho làng nghề và cơ sở địa phương: làng nghề, homestay, nhà xe đăng kí làm đối tác, giá công khai. Đội sẽ liên hệ xác minh và khảo sát thực tế trước khi đưa cơ sở lên ứng dụng.</p>
+        <div class="partner-grid">
+          <div class="benefits">
+            <div class="benefit reveal"><i>1</i><div><b>Được giới thiệu bằng cảnh 360°</b><span>Cơ sở được số hóa và đưa lên bản đồ để khách xem trước.</span></div></div>
+            <div class="benefit reveal"><i>2</i><div><b>Nhận khách trường học và nhóm nhỏ</b><span>Lịch nhận khách và bảng giá do chính cơ sở quyết định.</span></div></div>
+            <div class="benefit reveal"><i>3</i><div><b>Nhãn “Xưởng xanh”</b><span>Cơ sở đạt cam kết về xử lý khói, chất thải và hạn chế nhựa được gắn nhãn và ưu tiên đề xuất.</span></div></div>
+            <div class="benefit reveal"><i>4</i><div><b>Thu nhập minh bạch</b><span>Nền tảng chỉ lấy hoa hồng trên giao dịch; phần còn lại về cơ sở.</span></div></div>
+          </div>
+          <form class="form-card reveal" id="partner-form" novalidate>
+            <h3>Đăng ký làm đối tác</h3>
+            <label class="field">Tên cơ sở *<input type="text" id="p-name" required maxlength="120"></label>
+            <div class="row">
+              <label class="field">Loại hình<select id="p-type"><option>Làng nghề / xưởng</option><option>Homestay</option><option>Nhà hàng, ẩm thực</option><option>Nhà xe, thuyền</option><option>Điểm tham quan</option></select></label>
+              <label class="field">Khu vực<select id="p-region"></select></label>
+            </div>
+            <label class="field">Dịch vụ và giá mỗi khách<textarea id="p-service" rows="3" maxlength="400" placeholder="Ví dụ: trải nghiệm vẽ sơn mài 90 phút, 150.000 đ/khách"></textarea></label>
+            <label class="field">Số điện thoại hoặc Zalo *<input type="text" id="p-contact" required maxlength="60"></label>
+            <div class="checks">
+              <label><input type="checkbox" id="p-c1"> Công khai bảng giá cho khách</label>
+              <label><input type="checkbox" id="p-c2"> Có biện pháp xử lý khói, nước thải, rác</label>
+              <label><input type="checkbox" id="p-c3"> Hạn chế đồ nhựa dùng một lần</label>
+            </div>
+            <input type="text" id="p-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+            <button class="btn btn-primary" type="submit">Gửi đăng ký</button>
+            <div class="form-ok" id="p-ok" hidden role="status"></div>
+          </form>
+        </div>
 
         <h3 class="ck-h" id="ck-chinh-sach">Cam kết và chính sách</h3>
         <p class="cx-note"><b>Bản đề xuất của đội thi.</b> Các điều khoản về hủy, đổi và hoàn tiền sẽ được chốt cùng từng đối tác trước khi bán thật. Chưa phải văn bản pháp lí.</p>
@@ -374,17 +393,17 @@
             <p>Nếu sau này đội trực tiếp tổ chức hoặc bán chương trình du lịch, đội sẽ làm đúng điều kiện kinh doanh lữ hành theo quy định của cơ quan quản lí du lịch của tỉnh trước khi bán.</p></details>
           <details><summary>Giá và phí nền tảng</summary>
             <p>Giá trong bản demo là giá minh họa. Khi vận hành, giá lấy theo bảng giá của từng đối tác và được công khai trước khi khách đặt.</p>
-            <p>Phí hoa hồng nền tảng dự kiến: <b id="ck-fee">6%</b> giá trị đơn, phần còn lại về đối tác. Mức này đội sẽ chốt và công khai cùng đối tác.</p></details>
+            <p>Khách trả đúng giá niêm yết, không phụ thu. Phí nền tảng do đối tác trả, gồm hoa hồng <b id="ck-fee">6%</b> và phí dịch vụ, hướng dẫn số <b id="ck-svc">3%</b> (tổng <b id="ck-total">9%</b> giá trị đơn), trừ vào phần đối tác nhận. Các mức này đội đã chốt và công khai cùng đối tác bằng văn bản; giai đoạn thử nghiệm chưa thu.</p></details>
           <details><summary>Đặt, đổi và hủy</summary>
-            <ul><li>Yêu cầu đặt chỉ có hiệu lực khi đối tác xác nhận lại với khách.</li>
+            <ul><li>Yêu cầu đặt chỉ có hiệu lực khi đối tác bấm nhận đơn trong ứng dụng; khách theo dõi ở mục «Theo dõi đơn» của Chợ xanh và được hủy khi đơn chưa gần giờ hẹn.</li>
               <li>Đề xuất: hủy hoặc đổi ngày trước 48 giờ thì không mất phí; trong 48 giờ theo thỏa thuận của từng đối tác.</li>
               <li>Nếu đối tác phải hủy (thời tiết, bất khả kháng): đổi ngày hoặc hoàn lại phần khách đã trả cho đối tác.</li></ul></details>
           <details><summary>Hoàn tiền và khiếu nại</summary>
             <p>Khoản khách đã trả cho đối tác do đối tác hoàn lại; đội hỗ trợ làm cầu nối. Khiếu nại gửi qua mục Đánh giá bên dưới hoặc số liên hệ của đội. Đề xuất: phản hồi trong 3 ngày làm việc. Đội ghi nhận mọi phản hồi và không xóa đánh giá thấp.</p></details>
           <details><summary>Dữ liệu cá nhân của khách</summary>
-            <p>Ứng dụng chỉ hỏi họ tên, cách liên hệ và ngày đi để xác nhận đặt chỗ. Thông tin này chỉ người quản lí xem được, không bán và không chia sẻ cho bên thứ ba. Khách có thể nhờ đội xóa thông tin của mình.</p></details>
-          <details><summary>Cam kết «xanh» có minh chứng</summary>
-            <p>Mỗi tour có Eco Score gồm 5 tiêu chí. Chỉ khi cả 5 tiêu chí có minh chứng thật, tour mới được ghi «đạt Eco Score». Chưa có minh chứng thì ghi rõ là chưa đạt, không dùng khẩu hiệu thay cho số liệu.</p></details>
+            <p>Ứng dụng chỉ hỏi họ tên, cách liên hệ, địa chỉ (khi giao hàng) và ngày đi để xác nhận đặt chỗ. Thông tin này chỉ người quản lí và <b>đúng cơ sở bạn đặt</b> xem được (khách tick đồng ý trước khi gửi; số liên hệ và địa chỉ chỉ hiện với cơ sở sau khi họ bấm nhận đơn). Không bán và không chia sẻ cho bên thứ ba nào khác. Khách có thể nhờ đội xóa thông tin của mình.</p></details>
+          <details><summary>Cam kết «xanh» nói đúng số liệu</summary>
+            <p>Mỗi tour có Eco Score gồm 4 hoặc 5 tiêu chí. Tour gợi ý (phương án Xanh nhất) được ghi «Đạt Eco Score khi đi theo tour gợi ý» theo thiết kế; tiêu chí nào mới theo thiết kế hoặc ước tính thì ghi rõ mức «Theo thiết kế» hoặc «Ước tính». Chỉ khi mọi tiêu chí đều đã kiểm chứng ngoài thực địa, tour mới được ghi «Đạt Eco Score» không kèm điều kiện. Không dùng khẩu hiệu thay cho số liệu.</p></details>
           <details><summary>Hình ảnh và nội dung</summary>
             <p>Ảnh do AI hoặc vẽ minh họa được gắn nhãn «Ảnh minh họa». Video làng nghề do học sinh quay; nội dung nghề được đối chiếu với người trong nghề trước khi công bố. Hình ảnh người, cơ sở chỉ dùng khi có đồng ý.</p></details>
           <details><summary>An toàn khi đi tour</summary>
@@ -450,6 +469,34 @@
       </div>
     </section>
 
+    <!-- ===== Dành cho người bán: nhận và xác nhận đơn ngay trong app ===== -->
+    <section data-page="nguoi-ban" class="bh-sec" id="nguoi-ban" aria-labelledby="nb-title">
+      <div class="container">
+        <h2 class="bh-title" id="nb-title">Dành cho người bán</h2>
+        <p class="bh-lead">Nhận đơn của khách ngay trong ứng dụng: bấm nhận hoặc từ chối, báo xong khi đã giao hàng hay phục vụ. Đơn nào hoàn thành thì nền tảng mới tính phí. Chỉ cơ sở được EcoHeritage cấp mã truy cập mới vào được; mã không để trong ứng dụng.</p>
+        <div class="ql-panel">
+          <form id="nb-login" class="ql-form" novalidate>
+            <label class="field">Cơ sở của bạn<select id="nb-co-so"></select></label>
+            <label class="field">Mã truy cập (dạng ABCD-2345)<input id="nb-ma" type="password" autocomplete="off" maxlength="20" placeholder="Nhóm EcoHeritage gửi cho bạn"></label>
+            <p class="ql-err" id="nb-login-err" role="alert" hidden></p>
+            <button class="btn btn-primary btn-sm" type="submit">Vào xem đơn</button>
+            <p class="dh-hint">Chưa có mã? Liên hệ nhóm EcoHeritage qua mục «Đăng ký làm đối tác». Máy dùng chung thì nhớ bấm «Thoát» sau khi xem.</p>
+          </form>
+          <div id="nb-main" class="nb-main" hidden>
+            <div class="nb-top"><h3 id="nb-ten"></h3>
+              <span class="nb-top-act"><button class="btn btn-line btn-sm" type="button" id="nb-tai">Tải lại</button><button class="btn btn-line btn-sm" type="button" id="nb-bao-bat">🔔 Bật báo trên máy này</button><button class="btn btn-line btn-sm" type="button" id="nb-thoat">Thoát</button></span></div>
+            <button type="button" class="nb-bao" id="nb-bao" hidden></button>
+            <div class="ql-kpi" id="nb-kpi"></div>
+            <p class="ql-note" id="nb-phi"></p>
+            <p class="ql-err" id="nb-err" role="alert" hidden></p>
+            <div class="cx-chips" id="nb-tabs" role="group" aria-label="Nhóm đơn"></div>
+            <div id="nb-list" aria-live="polite"></div>
+            <p class="ql-note">Trang tự tải lại 45 giây một lần khi đang mở và báo bằng chuông khi có đơn mới. Khi đóng trang hoặc tắt máy, ứng dụng chưa gọi được bạn; nhóm EcoHeritage sẽ nhắn Zalo nếu đơn chờ quá lâu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
 
@@ -496,7 +543,8 @@
           <label><input type="radio" name="cx-pay" value="khi-nhan" checked><span>Trả tiền mặt khi nhận hàng hoặc khi đến trải nghiệm</span></label>
           <label><input type="radio" name="cx-pay" value="chuyen-khoan"><span>Chuyển khoản trực tiếp cho người bán (người bán nhắn số tài khoản qua số bạn để lại)</span></label>
         </fieldset>
-        <p class="cx-privacy">EcoHeritage không thu tiền thay người bán. Họ tên, số liên hệ và địa chỉ chỉ dùng để người bán xác nhận và giao hàng.</p>
+        <label class="cx-consent"><input type="checkbox" id="cx-agree"><span>Tôi đồng ý chia sẻ họ tên, số liên hệ (và địa chỉ nếu giao hàng) cho cơ sở bán để xác nhận đơn.</span></label>
+        <p class="cx-privacy">EcoHeritage không thu tiền thay người bán. Họ tên, số liên hệ và địa chỉ chỉ chia sẻ cho đúng cơ sở bạn đặt, dùng để xác nhận và giao hàng; cơ sở khác không thấy đơn của bạn.</p>
         <p class="note" id="cx-err" role="alert" style="color:#b3401c;margin:0" hidden></p>
       </div>
       <div class="actions"><button class="btn btn-line btn-sm" type="button" id="cx-close">Đóng</button><button class="btn btn-primary btn-sm" type="button" id="cx-send">Gửi đơn đặt mua</button></div>
@@ -504,7 +552,7 @@
     <div class="dlg" id="cx-done" hidden>
       <h3>Đã gửi đơn</h3>
       <div class="sum" id="cx-done-text"></div>
-      <div class="actions"><button class="btn btn-line btn-sm" type="button" id="cx-keep">Mua tiếp</button><button class="btn btn-primary btn-sm" type="button" id="cx-close2">Xong</button></div>
+      <div class="actions"><button class="btn btn-line btn-sm" type="button" id="cx-keep">Mua tiếp</button><button class="btn btn-line btn-sm" type="button" id="cx-track">Theo dõi đơn</button><button class="btn btn-primary btn-sm" type="button" id="cx-close2">Xong</button></div>
     </div>
   </dialog>
 
@@ -566,23 +614,25 @@
   <script src="thu-vien/leaflet/leaflet.js"></script>
   <script src="js/data.js?v=20261031e"></script>
   <script src="js/anh-360.js?v=20261031e"></script>
-  <script src="js/tours.js?v=20261031e"></script>
+  <script src="js/tours.js?v=20261205a"></script>
   <script src="js/scenes.js?v=20261031e"></script>
   <script src="js/pano.js?v=20261031e"></script>
   <script src="js/ban-do-nen.js?v=20261031f"></script>
   <script src="js/app.js?v=20261031f"></script>
-  <script src="js/tour-video.js?v=20261031e"></script>
-  <script src="js/eco-score-data.js?v=20261109a"></script>
-  <script src="js/tour-ui.js?v=20261109a"></script>
+  <script src="js/tour-video.js?v=20261205e"></script>
+  <script src="js/eco-score-data.js?v=20261205d"></script>
+  <script src="js/eco-score.js?v=20261205d"></script>
+  <script src="js/tour-ui.js?v=20261205h"></script>
   <script src="js/cho-xanh-data.js?v=20261102a"></script>
-  <script src="js/cho-xanh.js?v=20261102a"></script>
-  <script src="js/cam-ket.js?v=20261109a"></script>
-  <script src="js/assistant.js?v=20261031e"></script>
-  <script src="js/lang-nghe.js?v=20261031e"></script>
-  <script src="js/eco-home.js?v=20261109a"></script>
+  <script src="js/cho-xanh.js?v=20261207a"></script>
+  <script src="js/don-hang.js?v=20261207a"></script>
+  <script src="js/cam-ket.js?v=20261205a"></script>
+  <script src="js/assistant.js?v=20261205e"></script>
+  <script src="js/lang-nghe.js?v=20261205d"></script>
+  <script src="js/eco-home.js?v=20261205h"></script>
   <script src="js/ban-do-so.js?v=20261031e"></script>
-  <script src="js/dai-anh-trang.js?v=20261102a"></script>
-  <script src="js/eco-pages.js?v=20261109a"></script>
+  <script src="js/dai-anh-trang.js?v=20261205d"></script>
+  <script src="js/eco-pages.js?v=20261205f"></script>
   <script src="js/loi-binh.js?v=20261031e"></script>
   <script src="js/nhac-nen.js?v=20261031f"></script>
   <script src="js/ma-qr.js?v=20261031g"></script>

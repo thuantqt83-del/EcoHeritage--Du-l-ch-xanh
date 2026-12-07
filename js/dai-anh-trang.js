@@ -9,8 +9,7 @@
   const ANH = {
     'di-san': ['hoa-lu', 'phat-diem', 'den-tran'],
     'du-lich-xanh': ['tam-coc', 'tam-chuc', 'trang-an', 'xuan-thuy'],
-    'ket-noi': ['van-lam', 'doi-tam', 'y-yen'],
-    'trai-nghiem': ['phu-day', 'nha-xa', 'tam-chuc'],
+    'eco-score-tour': ['phu-day', 'nha-xa', 'van-lam', 'tam-chuc'],
     'tro-ly': ['xuan-thuy', 'trang-an'],
     'truong-hoc': ['hoa-lu', 'van-lam', 'bai-dinh'],
     'ban-do': ['bai-dinh', 'tam-chuc'],

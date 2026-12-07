@@ -105,7 +105,7 @@
       const fit = perBudget == null ? '' : r.perPerson <= perBudget ? '<em>✔ vừa ngân sách</em>' : '<em class="over">vượt ' + tr((r.perPerson - perBudget) * r.people) + '</em>';
       return '<button type="button" class="opt' + (i === bestIdx ? ' best' : '') + '" data-tour="' + tour.id + '" data-plan="' + r.plan.id + '">' +
         '<b><span>' + r.plan.label + (i === bestIdx ? ' · gợi ý' : '') + '</span><span>' + tr(r.perPerson) + '/người</span></b>' +
-        '<span>Tổng ' + tr(r.total) + ' · điểm xanh ' + r.score + '/100 · tiết kiệm ≈ ' + r.co2Saved.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg CO₂/người ' + fit + '</span></button>';
+        '<span>Tổng ' + tr(r.total) + ' · Eco Score ' + r.score + '/100 (ước tính) · CO₂ ước tính ' + Eco.fmt.kg(r.eco.co2.perPerson) + ' kg/người ' + fit + '</span></button>';
     }).join('');
     return { res, bestIdx, perBudget, cards };
   }
@@ -125,22 +125,22 @@
     const html = '<p>' + (extraNote || '') + 'Mình gợi ý tour <b>' + esc(tour.name) + '</b> (' + tour.days + ' ngày) cho ' + slots.people + ' người' + (slots.from === 'hn' ? ', xuất phát từ Hà Nội' : '') + ':</p>' +
       '<ul>' + tour.highlights.map((h) => '<li>' + esc(h) + '</li>').join('') + '</ul>' +
       note + '<div class="opts">' + cards + '</div><p style="margin-top:8px;font-size:12.5px;color:#41606a">Giá là số minh họa. Chạm vào một phương án để xem chi tiết và nhận báo giá.</p>';
-    botSay(html, () => setChips(['Xanh hơn', 'Rẻ hơn', 'Thêm làng nghề', 'Tour khác', 'Giải thích điểm xanh']));
+    botSay(html, () => setChips(['Xanh hơn', 'Rẻ hơn', 'Thêm làng nghề', 'Tour khác', 'Giải thích Eco Score']));
   }
 
   function siteReply(s) {
     const html = '<p><b>' + esc(s.name) + '</b> (' + esc(window.REGIONS[s.region]) + ')</p><p>' + esc(s.blurb) + '</p>' +
       '<ul>' + s.experience.slice(0, 3).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
       '<p><b>Đi xanh:</b> ' + esc(s.green) + '</p><p><a href="#/' + s.id + '">Xem cảnh 360° →</a></p>';
-    botSay(html, () => setChips(['Lập tour có ' + s.short, 'Điểm xanh là gì?']));
+    botSay(html, () => setChips(['Lập tour có ' + s.short, 'Eco Score là gì?']));
   }
 
-  const HELP = '<p>Mình có thể giúp:</p><ul><li><b>Dựng tour và báo giá:</b> cho mình biết số người, số ngày, ngân sách, sở thích (tâm linh, làng nghề, biển) và xuất phát từ đâu.</li><li><b>Giới thiệu điểm di sản:</b> ví dụ “Giới thiệu về Tràng An”.</li><li><b>Giải thích:</b> điểm xanh, CO₂, cách tính giá.</li></ul>';
+  const HELP = '<p>Mình có thể giúp:</p><ul><li><b>Dựng tour và báo giá:</b> cho mình biết số người, số ngày, ngân sách, sở thích (tâm linh, làng nghề, biển) và xuất phát từ đâu.</li><li><b>Giới thiệu điểm di sản:</b> ví dụ “Giới thiệu về Tràng An”.</li><li><b>Giải thích:</b> Eco Score, CO₂, cách tính giá.</li></ul>';
 
   function explain(t) {
-    if (/diem xanh/.test(t)) return '<p>Điểm xanh (0–100) gồm 5 phần: <b>di chuyển 30%</b> (giảm phát thải so với ô tô riêng), <b>cộng đồng 25%</b> (chi tiêu ở cơ sở địa phương), <b>môi trường 20%</b> (cam kết giảm rác, xử lý chất thải), <b>ăn uống, mua sắm 15%</b>, <b>giáo dục, trải nghiệm 10%</b>.</p><p>Trọng số và hệ số là đề xuất của đội thi, sẽ hiệu chỉnh bằng khảo sát.</p>';
-    if (/co2|phat thai/.test(t)) return '<p>CO₂ tiết kiệm = phát thải nếu đi ô tô riêng trên cùng quãng đường trừ phát thải của phương án bạn chọn (tàu hỏa, xe buýt, xe điện, xe đạp…). Quãng đường tính từ tọa độ các điểm; hệ số phát thải là ước tính, sẽ thay bằng nguồn chính thức.</p>';
-    if (/gia|chi phi|bao nhieu/.test(t)) return '<p>Giá mỗi người gồm: vé và trải nghiệm tại điểm, ăn đặc sản, lưu trú (nếu đi nhiều ngày), di chuyển, cộng phí dịch vụ và hướng dẫn số 6%. Nhóm từ ' + Eco.ASSUMPTIONS.GROUP_MIN + ' người được giảm ' + Math.round(Eco.ASSUMPTIONS.GROUP_DISC * 100) + '%. Mọi con số trong bản demo là minh họa.</p>';
+    if (/diem xanh|eco ?score/.test(t)) { const S = window.ECO_SCORE; return S ? '<p>Eco Score (0–100) gồm 5 tiêu chí: ' + S.tieuChi.map((c) => '<b>' + c.ten.toLowerCase() + ' ' + c.trongSo + '%</b>').join(', ') + '. Mỗi tiêu chí ghi rõ mức tin cậy: có nguồn số liệu, theo thiết kế hoặc ước tính.</p><p>Đi đúng tour gợi ý (phương án Xanh nhất) thì tour <b>đạt Eco Score</b> theo thiết kế.</p><p>Đây là điểm ước tính của đội thi, chưa phải chứng nhận. Bạn vào mục <a href="#trang-eco-score-tour">Eco Score tour</a> để xem điểm của cả 7 tour.</p>' : null; }
+    if (/co2|phat thai/.test(t)) return '<p>CO₂ trong ứng dụng là số ước tính, chưa đo thực tế, tính theo bộ hệ số DESNZ (Anh) năm 2026 cộng giả định số khách trên xe của đội thi. Mỗi phương án được so với hai mốc cùng quãng đường là ô tô riêng và xe khách, và nói rõ phương án của bạn thấp hơn hay cao hơn mốc đó. Xem số cụ thể ở mục <a href="#trang-eco-score-tour">Eco Score tour</a>.</p>';
+    if (/gia|chi phi|bao nhieu/.test(t)) return '<p>Giá mỗi người gồm: vé và trải nghiệm tại điểm, ăn đặc sản, lưu trú (nếu đi nhiều ngày), di chuyển; không phụ thu thêm (phí nền tảng ' + Math.round((Eco.ASSUMPTIONS.COMMISSION + Eco.ASSUMPTIONS.FEE) * 100) + '% do đối tác trả). Nhóm từ ' + Eco.ASSUMPTIONS.GROUP_MIN + ' người được giảm ' + Math.round(Eco.ASSUMPTIONS.GROUP_DISC * 100) + '%. Mọi con số trong bản demo là minh họa.</p>';
     return null;
   }
 
@@ -193,5 +193,5 @@
     if (opt && window.EcoUI) window.EcoUI.showQuote(opt.dataset.tour, opt.dataset.plan, slots.people, slots.from);
   });
 
-  botSay('<p>Xin chào! Mình là <b>Heri</b>, trợ lí ảo của EcoHeritage (bản demo). Hãy cho mình biết <b>số người, số ngày, ngân sách và sở thích</b> — mình sẽ ghép tour xanh có làng nghề và báo giá. Bạn cũng có thể hỏi về một điểm di sản, ví dụ “Giới thiệu về Tràng An”.</p>', () => setChips(['4 người đi 2 ngày thích làng nghề', 'Giới thiệu về Phủ Dầy', 'Điểm xanh là gì?']), 200);
+  botSay('<p>Xin chào! Mình là <b>Heri</b>, trợ lí ảo của EcoHeritage (bản demo). Hãy cho mình biết <b>số người, số ngày, ngân sách và sở thích</b> — mình sẽ ghép tour xanh có làng nghề và báo giá. Bạn cũng có thể hỏi về một điểm di sản, ví dụ “Giới thiệu về Tràng An”.</p>', () => setChips(['4 người đi 2 ngày thích làng nghề', 'Giới thiệu về Phủ Dầy', 'Eco Score là gì?']), 200);
 })();
