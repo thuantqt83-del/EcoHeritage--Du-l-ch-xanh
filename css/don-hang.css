@@ -59,3 +59,22 @@
   .dh-steps li { font-size: 10.5px; }
   .nb-main { padding: 14px; }
 }
+
+/* Hàng của tôi (người bán tự thêm hàng) */
+.nb-muc { margin-bottom: 2px; }
+.nbh-form { display: grid; gap: 10px; background: #f7fbf5; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.nbh-form h4, .nbh-ds-tieu-de { margin: 0; font: 800 15.5px var(--font); color: var(--navy); }
+.nbh-ds-tieu-de small { font-weight: 600; color: var(--ink-2); }
+.nbh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.nbh-form textarea { width: 100%; resize: vertical; }
+.nbh-giao { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 0; }
+.nbh-giao legend { font: 700 12.5px var(--font); color: var(--ink-2); padding: 0 6px; }
+.nbh-giao > div { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.nbh-tick { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink); }
+.nbh-ok { background: #e2f3da; color: #25501f; border-radius: 10px; padding: 8px 12px; font-weight: 700; }
+.nbh-ok[hidden] { display: none; }
+.nbh-hang { display: flex; gap: 12px; align-items: center; }
+.nbh-anh { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; background: #eef5ee; }
+.nbh-bt { display: inline-flex; align-items: center; justify-content: center; font-size: 30px; }
+.nbh-card header { margin-bottom: 2px; }
+@media (max-width: 640px) { .nbh-form { padding: 12px; } }

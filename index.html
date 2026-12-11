@@ -27,10 +27,10 @@
   <link rel="stylesheet" href="css/style.css?v=20261031e">
   <link rel="stylesheet" href="css/lang-nghe.css?v=20261031e">
   <link rel="stylesheet" href="css/home.css?v=20261205d">
-  <link rel="stylesheet" href="css/trang.css?v=20261205d">
+  <link rel="stylesheet" href="css/trang.css?v=20261211b">
   <link rel="stylesheet" href="css/cho-xanh.css?v=20261102b">
   <link rel="stylesheet" href="css/cam-ket.css?v=20261205i">
-  <link rel="stylesheet" href="css/don-hang.css?v=20261207a">
+  <link rel="stylesheet" href="css/don-hang.css?v=20261211a">
 </head>
 <body>
   <a class="skip" href="#di-san">Bỏ qua, đến mục Di sản</a>
@@ -485,6 +485,11 @@
           <div id="nb-main" class="nb-main" hidden>
             <div class="nb-top"><h3 id="nb-ten"></h3>
               <span class="nb-top-act"><button class="btn btn-line btn-sm" type="button" id="nb-tai">Tải lại</button><button class="btn btn-line btn-sm" type="button" id="nb-bao-bat">🔔 Bật báo trên máy này</button><button class="btn btn-line btn-sm" type="button" id="nb-thoat">Thoát</button></span></div>
+            <div class="cx-chips nb-muc" id="nb-muc" role="group" aria-label="Chọn mục">
+              <button type="button" class="fchip" data-muc="don" aria-pressed="true">Đơn hàng</button>
+              <button type="button" class="fchip" data-muc="hang" aria-pressed="false">Hàng của tôi</button>
+            </div>
+            <div id="nb-muc-don">
             <button type="button" class="nb-bao" id="nb-bao" hidden></button>
             <div class="ql-kpi" id="nb-kpi"></div>
             <p class="ql-note" id="nb-phi"></p>
@@ -492,6 +497,35 @@
             <div class="cx-chips" id="nb-tabs" role="group" aria-label="Nhóm đơn"></div>
             <div id="nb-list" aria-live="polite"></div>
             <p class="ql-note">Trang tự tải lại 45 giây một lần khi đang mở và báo bằng chuông khi có đơn mới. Khi đóng trang hoặc tắt máy, ứng dụng chưa gọi được bạn; nhóm EcoHeritage sẽ nhắn Zalo nếu đơn chờ quá lâu.</p>
+            </div>
+
+            <!-- Hàng của tôi: người bán tự thêm, sửa giá, tạm ẩn hàng; hàng mới chờ nhóm duyệt (không phải sửa mã app) -->
+            <div id="nb-muc-hang" hidden>
+              <p class="ql-note" id="nbh-gioi-thieu"></p>
+              <p class="ql-err" id="nbh-err" role="alert" hidden></p>
+              <p class="dh-hint nbh-ok" id="nbh-ok" role="status" hidden></p>
+              <form id="nbh-form" class="nbh-form" novalidate>
+                <h4 id="nbh-tieu-de">Thêm hàng mới</h4>
+                <input type="hidden" id="nbh-id">
+                <div class="nbh-grid">
+                  <label class="field">Tên hàng<input type="text" id="nbh-ten" maxlength="80" placeholder="Ví dụ: Bánh nhãn Hải Hậu" autocomplete="off"></label>
+                  <label class="field">Nhóm<select id="nbh-nhom"></select></label>
+                  <label class="field">Giá bán (đồng)<input type="text" id="nbh-gia" inputmode="numeric" maxlength="12" placeholder="Ví dụ: 85000" autocomplete="off"></label>
+                  <label class="field">Đơn vị bán<input type="text" id="nbh-dv" maxlength="30" placeholder="Ví dụ: hộp 500 g, kg, chiếc, người" autocomplete="off"></label>
+                </div>
+                <label class="field">Mô tả ngắn<textarea id="nbh-mota" rows="2" maxlength="400" placeholder="Làm ở đâu, làm thế nào, dùng để làm gì"></textarea></label>
+                <div class="nbh-grid">
+                  <label class="field">Link ảnh (không bắt buộc)<input type="url" id="nbh-anh" maxlength="500" placeholder="https://… (link ảnh hoặc link chia sẻ Google Drive)" autocomplete="off"></label>
+                  <label class="field">Biểu tượng khi chưa có ảnh<input type="text" id="nbh-bt" maxlength="4" placeholder="🥜" autocomplete="off"></label>
+                  <label class="field">Mùa vụ (không bắt buộc)<input type="text" id="nbh-mua" maxlength="80" placeholder="Ví dụ: Nhiều nhất vào mùa nắng" autocomplete="off"></label>
+                </div>
+                <label class="nbh-tick"><input type="checkbox" id="nbh-anh-that"> Đây là ảnh tôi tự chụp hàng thật của cơ sở</label>
+                <fieldset class="nbh-giao"><legend>Cách nhận hàng</legend><div id="nbh-giao"></div></fieldset>
+                <div class="dh-act"><button class="btn btn-primary btn-sm" type="submit" id="nbh-luu">Lưu hàng</button><button class="btn btn-line btn-sm" type="button" id="nbh-huy" hidden>Hủy sửa</button></div>
+              </form>
+              <h4 class="nbh-ds-tieu-de">Hàng của cơ sở bạn <small id="nbh-dem"></small></h4>
+              <div id="nbh-ds" aria-live="polite"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -503,6 +537,7 @@
   <footer class="site-footer">
     <div class="ft-in">
       <strong>EcoHeritage — Di sản xanh, hành trình bền vững</strong>
+      <p class="ft-views" id="ft-views" hidden aria-live="polite" title="Đếm ẩn danh: mã ngẫu nhiên lưu trên máy bạn, không ghi tên, số điện thoại hay địa chỉ IP."></p>
     </div>
   </footer>
 
@@ -624,8 +659,10 @@
   <script src="js/eco-score.js?v=20261205d"></script>
   <script src="js/tour-ui.js?v=20261205h"></script>
   <script src="js/cho-xanh-data.js?v=20261102a"></script>
-  <script src="js/cho-xanh.js?v=20261207a"></script>
-  <script src="js/don-hang.js?v=20261207a"></script>
+  <script src="js/cho-xanh.js?v=20261211a"></script>
+  <script src="js/don-hang.js?v=20261211a"></script>
+  <script src="js/hang-cua-toi.js?v=20261211a"></script>
+  <script src="js/luot-xem.js?v=20261211b"></script>
   <script src="js/cam-ket.js?v=20261205a"></script>
   <script src="js/assistant.js?v=20261205e"></script>
   <script src="js/lang-nghe.js?v=20261205d"></script>

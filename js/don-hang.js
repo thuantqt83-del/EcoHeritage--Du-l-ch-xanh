@@ -2,6 +2,7 @@
  *  1) KHÁCH: «Theo dõi đơn của bạn» (cuối trang Chợ xanh): nhập mã đơn + 4 số cuối điện thoại → xem trạng thái, xác nhận đã nhận hàng, hủy, báo vấn đề.
  *  2) NGƯỜI BÁN: trang «Dành cho người bán» (#trang-nguoi-ban): chọn cơ sở + mã truy cập do EcoHeritage cấp → xem đơn của mình,
  *     bấm Nhận đơn / Từ chối / Đã xong / Khách không đến. Số liên hệ của khách chỉ hiện đầy đủ sau khi nhận đơn.
+ *     Mục «Hàng của tôi»: người bán tự thêm, sửa giá, tạm ẩn hàng của cơ sở mình (js/hang-cua-toi.js).
  *     Trang tự tải lại 45 giây một lần khi đang mở; có đơn mới thì báo bằng chuông, tiêu đề tab và (nếu bật) thông báo của trình duyệt.
  * Mọi thao tác đi qua Google Apps Script (ECO_CONFIG.apiUrl); chưa nối máy chủ thì hai phần này chỉ báo «bản demo».
  * Phí nền tảng do MÁY CHỦ tính (Code.gs, khối PHI); app chỉ hiển thị số máy chủ trả về.
@@ -265,6 +266,7 @@
     save(KEY_NB, null);
     document.title = nb.tieuDe;
     hienNb(false);
+    document.dispatchEvent(new CustomEvent('eco:nb', { detail: 'thoat' }));
     if (lyDo) { $('#nb-login-err').textContent = lyDo; $('#nb-login-err').hidden = false; }
   }
 
@@ -279,10 +281,21 @@
     await taiNb(true);
   }
 
+  /* danh sách cơ sở ở ô đăng nhập: cơ sở trong Chợ xanh + cơ sở đã được cấp mã (kể cả khi chưa có hàng nào) */
+  function veDsCoSo() {
+    const sel = $('#nb-co-so');
+    if (!sel) return;
+    const D = window.CHO_XANH || {}, gop = new Map();
+    (D.ban || []).concat(D.dangNhap || []).forEach((b) => { if (b && b.id) gop.set(b.id, Object.assign({}, gop.get(b.id) || {}, b.ten ? { ten: b.ten } : {}, { id: b.id })); });
+    const cu = sel.value;
+    sel.innerHTML = '<option value="">Chọn cơ sở của bạn</option>' + Array.from(gop.values()).map((b) => '<option value="' + esc(b.id) + '">' + esc(b.ten || b.id) + '</option>').join('');
+    if (cu && gop.has(cu)) sel.value = cu;
+  }
+
   function khoiTaoNb() {
     if (!$('#nb-login')) return;
-    const ban = (window.CHO_XANH && window.CHO_XANH.ban) || [];
-    $('#nb-co-so').innerHTML = '<option value="">Chọn cơ sở của bạn</option>' + ban.map((b) => '<option value="' + esc(b.id) + '">' + esc(b.ten) + '</option>').join('');
+    veDsCoSo();
+    document.addEventListener('eco:catalog', veDsCoSo);   // danh mục cơ sở vừa cập nhật từ bảng tính
     const cu = load(KEY_NB, null);
     if (cu && cu.phien) { nb.phien = cu.phien; nb.banId = cu.banId; nb.ten = cu.ten || ''; hienNb(true); } else hienNb(false);
 
@@ -300,6 +313,7 @@
       save(KEY_NB, { phien: r.phien, banId, ten: r.ten });
       hienNb(true);
       batDauNb();
+      document.dispatchEvent(new CustomEvent('eco:nb', { detail: 'vao' }));
     });
     $('#nb-thoat').addEventListener('click', () => thoat(''));
     $('#nb-tai').addEventListener('click', () => taiNb(false));
@@ -339,5 +353,6 @@
   });
 
   document.addEventListener('DOMContentLoaded', () => { khoiTaoKhach(); khoiTaoNb(); });
-  window.EcoDon = { nho: nhoDonMay };
+  /* cho phần «Hàng của tôi» (js/hang-cua-toi.js) dùng chung phiên đăng nhập của người bán */
+  window.EcoDon = { nho: nhoDonMay, goi, phien: () => nb.phien, thoat };
 })();

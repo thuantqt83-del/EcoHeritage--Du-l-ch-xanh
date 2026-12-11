@@ -1,5 +1,5 @@
 /* Chợ xanh: xem sản phẩm, bỏ vào giỏ, khách chọn cách nhận hàng và cách thanh toán, gửi đơn tới người bán.
- * Dữ liệu sản phẩm: js/cho-xanh-data.js. App KHÔNG thu tiền: khách trả trực tiếp cho người bán (tiền mặt khi nhận hoặc chuyển khoản).
+ * Dữ liệu sản phẩm: mẫu ở js/cho-xanh-data.js; hàng thật nằm ở trang «SanPham» của bảng tính (xem Code.gs), thêm hàng không phải sửa mã. App KHÔNG thu tiền: khách trả trực tiếp cho người bán (tiền mặt khi nhận hoặc chuyển khoản).
  * Đơn gửi theo từng người bán (một giỏ nhiều người bán thì tách nhiều đơn). Có ECO_CONFIG.apiUrl thì ghi vào trang «DonHang»
  * của bảng tính Google; chưa có thì lưu ở trình duyệt (khoá eco_orders, bản demo).
  * Người bán nhận và xác nhận đơn ngay trong app, khách theo dõi đơn: xem js/don-hang.js. Khách phải tick đồng ý chia sẻ liên hệ cho cơ sở.
@@ -17,17 +17,89 @@
   const API = () => ((window.ECO_CONFIG || {}).apiUrl || '').trim();
   const KEY_CART = 'eco_cart', KEY_ORD = 'eco_orders';
 
-  const banBy = Object.fromEntries(D.ban.map((b) => [b.id, b]));
   const costs = () => (window.Eco && window.Eco.SITE_COST) || {};
-  D.sp.forEach((p) => { if (typeof p.gia === 'string') p.gia = costs()[p.gia.replace('diem:', '')] || 0; });
-  const spBy = Object.fromEntries(D.sp.map((p) => [p.id, p]));
+  const D0 = { ban: D.ban.slice(), sp: D.sp.slice() };   // danh mục mẫu có sẵn trong app (js/cho-xanh-data.js)
+  let banBy = {}, spBy = {};
+  function lapChiMuc() {   // dựng lại bảng tra theo D.ban, D.sp hiện tại; giá «diem:<mã>» đổi thành giá vé trong bảng giá tour
+    D.sp.forEach((p) => { if (typeof p.gia === 'string') p.gia = costs()[p.gia.replace('diem:', '')] || 0; });
+    banBy = Object.fromEntries(D.ban.map((b) => [b.id, b]));
+    spBy = Object.fromEntries(D.sp.map((p) => [p.id, p]));
+  }
+  lapChiMuc();
 
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 
   let lastOrder = null;
-  const state = { nhom: 'all', vung: 'all', q: '', cart: load(KEY_CART, []).filter((i) => spBy[i.id]) };
+  const state = { nhom: 'all', vung: 'all', q: '', cart: load(KEY_CART, []) };
   const regions = () => window.REGIONS || { 'ha-nam': 'Hà Nam', 'nam-dinh': 'Nam Định', 'ninh-binh': 'Ninh Bình' };
+
+  /* ---------- danh mục hàng từ máy chủ (trang «SanPham» trong bảng tính): thêm hàng không phải sửa mã ----------
+   * Hàng mẫu ở cho-xanh-data.js vẫn hiện (trừ khi máy chủ báo bỏ hoặc ẩn từng mã); hàng ở bảng tính được thêm vào, trùng mã thì bản ở bảng tính thắng.
+   * Mọi dữ liệu từ máy chủ đều được làm sạch ở đây trước khi hiện. Lưu bản gần nhất ở trình duyệt để mất mạng vẫn xem được. */
+  const KEY_CAT = 'eco_cat';
+  const cat = (v, n) => String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
+  const maOk = (v) => /^[A-Za-z0-9][A-Za-z0-9_-]{0,59}$/.test(String(v || ''));
+  const anhOk = (u) => /^https:\/\/[^\s"'<>\\]{4,500}$/.test(u) || (/^assets\/[A-Za-z0-9_\-\/.]{3,120}$/.test(u) && u.indexOf('..') < 0);
+
+  function sachSp(p) {
+    if (!p || !maOk(p.id) || !maOk(p.ban) || !cat(p.ten, 80) || !D.nhom[p.nhom]) return null;
+    let gia = p.gia;
+    if (!(typeof gia === 'string' && /^diem:[a-z0-9-]+$/.test(gia))) { gia = Number(gia); if (!isFinite(gia) || gia < 0 || gia > 1e9) return null; }
+    const giao = (Array.isArray(p.giao) ? p.giao : []).filter((k) => D.giao[k]);
+    const anh = cat(p.anh, 500);
+    const o = { id: p.id, ten: cat(p.ten, 80), nhom: p.nhom, ban: p.ban, gia, dv: cat(p.dv, 30) || 'phần', mo_ta: cat(p.mo_ta, 400),
+      giao: giao.length ? giao : [p.nhom === 'trai-nghiem' ? 'tai-diem' : 'tai-co-so'] };
+    if (anh && anhOk(anh)) { o.anh = anh; if (p.anh_that === true) o.anh_that = true; }
+    if (cat(p.bieu_tuong, 8)) o.bieu_tuong = cat(p.bieu_tuong, 8);
+    if (cat(p.mua, 80)) o.mua = cat(p.mua, 80);
+    return o;
+  }
+
+  function sachBan(b) {
+    if (!b || !maOk(b.id)) return null;
+    const o = { id: b.id };
+    if (cat(b.ten, 80)) o.ten = cat(b.ten, 80);
+    if (cat(b.dia, 80)) o.dia = cat(b.dia, 80);
+    if (regions()[b.vung]) o.vung = b.vung;
+    if (['mau', 'da-lien-he', 'da-xac-nhan'].indexOf(b.trangThai) >= 0) o.trangThai = b.trangThai;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(b.ngayXacNhan || '')) o.ngayXacNhan = b.ngayXacNhan;
+    return o;
+  }
+
+  function hopNhat(srv) {
+    const bo = srv.hangMau === 'bo';
+    const ban = new Map((bo ? [] : D0.ban).map((b) => [b.id, Object.assign({}, b)]));
+    (Array.isArray(srv.ban) ? srv.ban : []).map(sachBan).filter(Boolean).forEach((b) => ban.set(b.id, Object.assign({}, ban.get(b.id) || {}, b)));
+    const sp = new Map((bo ? [] : D0.sp).map((p) => [p.id, Object.assign({}, p)]));
+    (Array.isArray(srv.an) ? srv.an : []).forEach((id) => sp.delete(id));
+    (Array.isArray(srv.sp) ? srv.sp : []).map(sachSp).filter(Boolean).forEach((p) => sp.set(p.id, p));
+    sp.forEach((p) => { if (!ban.has(p.ban)) ban.set(p.ban, { id: p.ban }); });
+    ban.forEach((b, id) => { b.ten = b.ten || 'Cơ sở ' + id; b.dia = b.dia || ''; b.vung = b.vung || ''; });
+    D.ban = Array.from(ban.values());
+    D.sp = Array.from(sp.values());
+    D.dangNhap = (Array.isArray(srv.dangNhap) ? srv.dangNhap : []).filter((x) => x && maOk(x.id) && cat(x.ten, 80)).map((x) => ({ id: x.id, ten: cat(x.ten, 80) }));
+  }
+
+  function apDungDanhMuc(srv) {
+    hopNhat(srv);
+    lapChiMuc();
+    state.cart = state.cart.filter((i) => spBy[i.id]);
+    persist();
+    if ($('#cx-list')) { renderList(); if ($('#cx-dialog') && $('#cx-dialog').open) renderCart(); }
+    document.dispatchEvent(new CustomEvent('eco:catalog'));
+  }
+
+  async function taiDanhMuc() {
+    const luu = load(KEY_CAT, null);
+    if (luu && luu.srv) apDungDanhMuc(luu.srv);
+    if (!API()) return;
+    try {
+      const res = await fetch(API(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'sanpham' }) });
+      const j = await res.json();
+      if (j && j.ok && Array.isArray(j.sp)) { save(KEY_CAT, { t: Date.now(), srv: j }); apDungDanhMuc(j); }
+    } catch (e) { /* mất mạng hoặc máy chủ cũ: giữ danh mục đang có */ }
+  }
 
   /* ---------- danh sách sản phẩm ---------- */
   function renderFilters() {
@@ -178,6 +250,8 @@
   /* ---------- gắn sự kiện ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     if (!$('#cx-list')) return;
+    taiDanhMuc();   // danh mục lưu lần trước dùng ngay; bản mới từ máy chủ thay vào khi tải xong
+    state.cart = state.cart.filter((i) => spBy[i.id]);
     renderFilters(); renderList(); renderBar();
     $('#cx-nhom').addEventListener('click', (e) => { const b = e.target.closest('[data-nhom]'); if (b) { state.nhom = b.dataset.nhom; renderFilters(); renderList(); } });
     $('#cx-vung').addEventListener('click', (e) => { const b = e.target.closest('[data-vung]'); if (b) { state.vung = b.dataset.vung; renderFilters(); renderList(); } });

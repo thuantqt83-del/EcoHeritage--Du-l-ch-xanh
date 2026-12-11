@@ -178,7 +178,11 @@
       ['Giá trị đơn (dự kiến)', vnd(total)],
       ['Về cơ sở địa phương', vnd(local)],
       ['CO₂ ước tính thấp hơn ô tô riêng', co2.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg']
-    ].map(([k, v]) => '<div><small>' + k + '</small><b>' + v + '</b></div>').join('');
+    ].concat(tong && tong.luotXem ? [
+      ['Lượt xem app', Number(tong.luotXem.tong || 0).toLocaleString('vi-VN') + ' (hôm nay ' + Number(tong.luotXem.homNay || 0).toLocaleString('vi-VN') + ')'],
+      ['Người xem (máy khác nhau)', Number(tong.luotXem.nguoi || 0).toLocaleString('vi-VN')],
+      ['Hàng Chợ xanh: đang bán · chờ duyệt', Number(tong.hangBan || 0) + ' · ' + Number(tong.hangCho || 0)]
+    ] : []).map(([k, v]) => '<div><small>' + k + '</small><b>' + v + '</b></div>').join('');
     renderImpact(list, { people, local, co2 });
     $('#ql-by-tour').innerHTML = bars(group(list, (b) => b.tourName || b.tourId));
     $('#ql-by-people').innerHTML = bars(group(list, (b) => b.tourName || b.tourId, (b) => Number(b.people) || 0), (v) => v + ' khách');

@@ -1,4 +1,4 @@
-/* Trang «Đối tác và cam kết»: hồ sơ đối tác (từ cho-xanh-data.js), phí nền tảng, form đánh giá sau trải nghiệm.
+/* Trang «Đối tác và cam kết»: hồ sơ đối tác (từ cho-xanh-data.js và trang NguoiBan của bảng tính), phí nền tảng, form đánh giá sau trải nghiệm.
  * Đánh giá: có ECO_CONFIG.apiUrl thì gửi lên bảng tính của người quản lí (trang DanhGia); chưa có thì lưu ở trình duyệt (khoá eco_reviews).
  * Trạng thái đối tác và hồ sơ sửa ở cho-xanh-data.js (trangThai, hoSo), không sửa ở đây.
  */
@@ -120,6 +120,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     renderPartners(); fee(); initReview();
+    document.addEventListener('eco:catalog', renderPartners);   // danh mục cơ sở và hàng cập nhật từ bảng tính
     const tt = $('#ck-tt');
     if (tt) tt.addEventListener('click', (e) => { const b = e.target.closest('[data-tt]'); if (b) { st.tt = b.dataset.tt; renderPartners(); } });
   });

@@ -417,3 +417,10 @@ main.vao-trai { animation: trTrai .5s cubic-bezier(.22, .8, .3, 1); }
 .tv-impact details { font-size: 11.5px; color: var(--ink-2); }
 .tv-impact summary { cursor: pointer; font-weight: 700; color: var(--green-d); }
 .tv-impact details p { margin: 4px 0 0; line-height: 1.45; }
+
+/* Số lượt xem ở chân trang */
+.ft-views { margin: 8px 0 0; font-size: 12.5px; color: #c9e3e6; }
+.ft-views[hidden] { display: none; }
+.ft-views b { color: #fff; }
+.ft-eye { margin-right: 2px; }
+.ft-views .ft-note { opacity: .75; font-size: 11.5px; }
