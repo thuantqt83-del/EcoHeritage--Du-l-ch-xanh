@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const IDS = ['trang-chu', 'di-san', 'du-lich-xanh', 'eco-score-tour', 'cho-xanh', 'cam-ket', 'tro-ly', 'truong-hoc', 'ban-do', 'du-lieu', 'nguoi-ban'];   // hồ sơ dự án không đưa lên trang: lưu ở «EcoHeritage - Ho so du thi» (31/10/2026)
+  const IDS = ['trang-chu', 'di-san', 'du-lich-xanh', 'eco-score-tour', 'truong-hoc', 'ban-do', 'tro-ly', 'cho-xanh', 'cam-ket', 'du-lieu', 'nguoi-ban'];   // hồ sơ dự án không đưa lên trang: lưu ở «EcoHeritage - Ho so du thi» (31/10/2026)
   // 05/12/2026: ba mục «Kết nối cộng đồng», «Trải nghiệm», «Eco Score» gộp thành «Eco Score tour»; địa chỉ cũ (mã QR, liên kết đã in) vẫn mở đúng trang
   const CU = { 'ket-noi': 'eco-score-tour', 'trai-nghiem': 'eco-score-tour', 'eco-score': 'eco-score-tour' };
   const $ = (s, r) => (r || document).querySelector(s);
