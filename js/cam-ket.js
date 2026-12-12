@@ -77,7 +77,7 @@
   function initReview() {
     const f = $('#ck-form');
     if (!f) return;
-    const tours = (Eco && Eco.TOURS) || [];
+    const tours = (Eco && (Eco.ALL_TOURS || Eco.TOURS)) || [];
     $('#ck-tour').innerHTML = tours.map((t) => '<option value="' + esc(t.id) + '">' + esc(t.name) + '</option>').join('') + '<option value="cho-xanh">Mua hàng ở Chợ xanh</option>';
     $('#ck-sao').innerHTML = stars('ck-sao', 'sao');
     $('#ck-q').innerHTML = QS.map(([k, l]) => '<div class="ck-qrow"><span>' + esc(l) + '</span><div class="ck-stars-s" data-q="' + k + '">' +

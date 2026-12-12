@@ -7,18 +7,19 @@
 
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const byId = Object.fromEntries((window.HERITAGE || []).map((s) => [s.id, s]));
+  const byId = (window.Eco && window.Eco.siteById) || Object.fromEntries((window.HERITAGE || []).map((s) => [s.id, s]));   // gồm các điểm ở Hải Hậu/Trực Thắng
 
   /* ---------- ảnh cho mỗi di sản: AI nếu có, không thì hình vẽ 360° ---------- */
   const cache = {};
   window.EcoImg = function (site, w, h) {
     if (!site) return Promise.resolve('');
+    if (site.img) return Promise.resolve(site.img);   // điểm ở Hải Hậu: dùng khung hình video học sinh quay
     if ((window.ANH_AI || {})[site.id]) return Promise.resolve('assets/anh-ai/' + site.id + '.webp');
     const k = site.id + w;
     if (!cache[k]) cache[k] = window.Scenes ? window.Scenes.thumb(site, w || 960, h || 540).then((c) => c.toDataURL('image/jpeg', 0.85)) : Promise.resolve('');
     return cache[k];
   };
-  window.EcoImgLabel = (site) => ((window.ANH_AI || {})[site.id] ? 'Ảnh minh hoạ do AI tạo' : 'Hình vẽ minh hoạ');
+  window.EcoImgLabel = (site) => (site.img ? (site.imgLabel || 'Ảnh thực tế') : (window.ANH_AI || {})[site.id] ? 'Ảnh minh hoạ do AI tạo' : 'Hình vẽ minh hoạ');
 
   const DUR = { title: 3800, stop: 6000, end: 5200 };
   let scenes = [], total = 0, elapsed = 0, playing = false, last = 0, cur = -1, raf = 0, voice = true, tour = null;
@@ -90,8 +91,8 @@
       const img = first ? await window.EcoImg(first.site, 960, 540) : '';
       frame.innerHTML = '<img class="tv-bg blur" src="' + img + '" alt="">' +
         '<div class="tv-title"><img src="assets/thuong-hieu/logo-96.png" alt="" width="64" height="67"><small>EcoHeritage · Hành trình xanh</small>' +
-        '<h3>' + esc(tour.name) + '</h3><p>' + tour.days + ' ngày · ' + (scenes.length - 2) + ' điểm dừng</p><p class="tv-tagline">' + esc(tour.tagline) + '</p></div>';
-      text = 'Hành trình ' + tour.name + ', ' + tour.days + ' ngày, ' + (scenes.length - 2) + ' điểm dừng. ' + tour.tagline;
+        '<h3>' + esc(tour.name) + '</h3><p>' + window.Eco.durOf(tour) + ' · ' + (scenes.length - 2) + ' điểm dừng</p><p class="tv-tagline">' + esc(tour.tagline) + '</p></div>';
+      text = 'Hành trình ' + tour.name + ', ' + window.Eco.durOf(tour) + ', ' + (scenes.length - 2) + ' điểm dừng. ' + tour.tagline;
     } else if (s.kind === 'stop') {
       const img = await window.EcoImg(s.site, 960, 540);
       const leg = s.leg ? '<span class="tv-leg">↳ ' + esc(s.leg.label) + (s.leg.km ? ' · ' + s.leg.km + ' km' : '') + '</span>' : '';
@@ -103,11 +104,11 @@
       const q = s.q, share = q.total ? Math.round(100 * q.localMoney / q.total) : 0;
       frame.innerHTML = '<div class="tv-end"><h3>Kết thúc hành trình «' + esc(tour.name) + '»</h3>' +
         '<ul><li><b>' + q.km.toLocaleString('vi-VN') + ' km</b><span>quãng đường</span></li>' +
-        '<li><b>≈ ' + q.co2Saved.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg</b><span>CO₂ ước tính thấp hơn đi ô tô riêng, mỗi người</span></li>' +
+        (q.km > 0 ? '<li><b>≈ ' + q.co2Saved.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg</b><span>CO₂ ước tính thấp hơn đi ô tô riêng, mỗi người</span></li>' : '') +
         '<li><b>≈ ' + share + '%</b><span>tiền về cơ sở địa phương</span></li></ul>' +
-        '<p class="tv-note">Số ước tính theo phương án Xanh nhất, hệ số DESNZ (Anh) 2026; quãng đường và giá là số minh hoạ của bản demo.</p>' +
+        '<p class="tv-note">' + (q.real ? 'Giá lấy từ phiếu ghi giá thật của cơ sở (dòng di chuyển là giá minh hoạ); CO₂ theo hệ số DESNZ (Anh) 2026.' : 'Số ước tính theo phương án Xanh nhất, hệ số DESNZ (Anh) 2026; quãng đường và giá là số minh hoạ của bản demo.') + '</p>' +
         '<button class="btn btn-primary" type="button" data-book>Đặt tour này</button></div>' + routeStrip(scenes.length);
-      text = 'Kết thúc hành trình. Theo ước tính, phát thải CO2 mỗi người thấp hơn đi ô tô riêng khoảng ' + Math.round(q.co2Saved) + ' ki lô gam.';
+      text = q.km > 0 ? 'Kết thúc hành trình. Theo ước tính, phát thải CO2 mỗi người thấp hơn đi ô tô riêng khoảng ' + Math.round(q.co2Saved) + ' ki lô gam.' : 'Kết thúc hành trình.';
     }
     stage.appendChild(frame);
     requestAnimationFrame(() => frame.classList.add('in'));

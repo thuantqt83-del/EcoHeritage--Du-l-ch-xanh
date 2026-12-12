@@ -15,7 +15,7 @@
   if (!Eco || !E || !SITES || !Eco.quote || Eco.quote.__eco) return;
 
   const A = Eco.ASSUMPTIONS, F = A.FACTOR;
-  const byId = Object.fromEntries(SITES.map((s) => [s.id, s]));
+  const byId = Eco.siteById || Object.fromEntries(SITES.map((s) => [s.id, s]));   // gồm cả các điểm ở Hải Hậu/Trực Thắng (hai-hau.js)
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const num = (n, d) => n.toLocaleString('vi-VN', { maximumFractionDigits: d });
   const kg = (x) => num(x, x < 10 ? 2 : 1);
@@ -36,7 +36,7 @@
     const legs = [];
     q.days.forEach((d) => d.items.forEach((it) => { if (it.type === 'leg') legs.push({ km: it.km, mode: it.mode }); }));
     (q.access || []).forEach((a) => legs.push({ km: a.km, mode: a.mode }));
-    const km = legs.reduce((s, l) => s + l.km, 0), byMode = {};
+    const km = legs.reduce((s, l) => s + l.km, 0), byMode = {}, nights = Eco.nightsOf(t);
     legs.forEach((l) => { byMode[l.mode] = (byMode[l.mode] || 0) + l.km; });
     const rows = Object.keys(byMode).map((m) => ({ mode: m, label: LABEL[m], km: byMode[m], he: F[m], kg: byMode[m] * F[m] }));
     const co2 = rows.reduce((s, r) => s + r.kg, 0), refCar = km * F.car, refCoach = km * F[COACH];
@@ -51,15 +51,16 @@
     const pNguon = nguonDu ? { ghi: 'Hệ số phát thải theo ' + (T.ten || 'tài liệu đã nêu ở heSoNguon') + (T.tep ? ', tệp ' + T.tep : '') + '; đã đối chiếu từng ô số',
       nguoi: 'DESNZ (Anh) công bố, đội thi đối chiếu', ngay: T.doiChieu || E.ngayCapNhat, loai: 'nguon-he-so' } : null;
     const pPT = pChuyen || pNguon;
-    items.push({ id: 'phuong-tien', apDung: true, diem: refCar > 0 ? Math.round(clamp(100 * (1 - co2 / refCar), 0, 100)) : 0,
+    /* Tour chỉ có một điểm (không có chặng đi lại bên trong) và chưa tính đường từ Hà Nội thì không có quãng đường để chấm: tiêu chí «Phương tiện» không áp dụng */
+    items.push({ id: 'phuong-tien', apDung: km > 0, diem: refCar > 0 ? Math.round(clamp(100 * (1 - co2 / refCar), 0, 100)) : 0,
       muc: pPT ? 'co-minh-chung' : 'uoc-tinh', minhChung: pPT,
-      chiTiet: rows.map((r) => r.label.toLowerCase() + ' ' + r.km + ' km').join(', ') + '.' +
+      chiTiet: km <= 0 ? 'Tour ở một điểm, không có chặng đi lại bên trong. Chọn «Cả đi và về từ Hà Nội» để tính phương tiện đến nơi.' : rows.map((r) => r.label.toLowerCase() + ' ' + r.km + ' km').join(', ') + '.' +
         (pChuyen ? ' Có giấy tờ về chuyến đi thật.' : pNguon ? ' Hệ số CO₂ theo ' + (T.ngan || 'tài liệu đã nêu') + '; chưa có giấy tờ về chuyến đi thật.' : ' Hệ số CO₂ chưa có nguồn.') });
 
     /* 2. Lưu trú địa phương: chỉ tour có đêm lưu trú */
     const pLT = proofOf(tid, 'luu-tru'), tiLT = pLT && isFinite(pLT.tiLe) ? clamp(Number(pLT.tiLe), 0, 1) : A.LOCAL_SHARE;
-    items.push({ id: 'luu-tru', apDung: t.days > 1, diem: Math.round(100 * tiLT), muc: pLT ? 'co-minh-chung' : 'uoc-tinh', minhChung: pLT,
-      chiTiet: t.days > 1 ? (t.days - 1) + ' đêm' + (pLT && isFinite(pLT.tiLe) ? ', đã xác nhận ' + Math.round(100 * tiLT) + '% về cơ sở địa phương' : '') + '.'
+    items.push({ id: 'luu-tru', apDung: nights > 0, diem: Math.round(100 * tiLT), muc: pLT ? 'co-minh-chung' : 'uoc-tinh', minhChung: pLT,
+      chiTiet: nights > 0 ? nights + ' đêm' + (pLT && isFinite(pLT.tiLe) ? ', đã xác nhận ' + Math.round(100 * tiLT) + '% về cơ sở địa phương' : '') + '.'
         : 'Tour 1 ngày, không có đêm lưu trú.' });
 
     /* 3. Ăn uống địa phương */
@@ -68,9 +69,9 @@
       chiTiet: t.days + ' ngày ăn đặc sản' + (pAU && isFinite(pAU.tiLe) ? ', đã xác nhận ' + Math.round(100 * tiAU) + '% về cơ sở địa phương' : '') + '.' });
 
     /* 4. Trải nghiệm bảo tồn di sản */
-    const crafts = Eco.craftCount(t), raw = 50 + 15 * crafts + (t.days >= 2 ? 10 : 0), pDS = proofOf(tid, 'di-san');
+    const crafts = Eco.craftCount(t), raw = 50 + 15 * crafts + (t.days >= 2 || nights > 0 ? 10 : 0), pDS = proofOf(tid, 'di-san');
     items.push({ id: 'di-san', apDung: true, diem: Math.min(100, raw), muc: pDS ? 'co-minh-chung' : 'theo-thiet-ke', minhChung: pDS,
-      chiTiet: crafts + ' điểm làng nghề' + (t.days >= 2 ? ', tour từ 2 ngày' : '') + '.' });
+      chiTiet: crafts + ' điểm làng nghề' + (t.days >= 2 ? ', tour từ 2 ngày' : nights > 0 ? ', có đêm lưu trú' : '') + '.' });
 
     /* 5. Chi tại làng nghề */
     const craftStops = t.stops.filter((id) => byId[id].themes.includes('lang-nghe'));

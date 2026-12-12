@@ -113,8 +113,17 @@
     const nh = D.nhom[p.nhom];
     const tag = p.anh && !p.anh_that ? '<em class="cx-ill">Ảnh minh hoạ</em>' : '';
     if (p.anh) return '<div class="cx-media"><img src="' + esc(p.anh) + '" alt="' + esc(p.ten) + (p.anh_that ? '' : ' (ảnh minh hoạ)') + '" loading="lazy" width="480" height="270">' + tag + '</div>';
-    return '<div class="cx-media cx-tile" style="--c:' + nh.mau + '"><span aria-hidden="true">' + (p.bieu_tuong || '🌿') + '</span></div>';
+    return '<div class="cx-media cx-tile" style="--c:' + nh.mau + '"><span aria-hidden="true">' + (p.bieu_tuong || '🌿') + '</span>' + (p.anh_sau ? '<em class="cx-ill">Ảnh thật đang cập nhật</em>' : '') + '</div>';
   }
+
+  /* nhãn nguồn giá: «Giá thật» chỉ khi có phiếu ghi giá của cơ sở; hàng mẫu ghi rõ «Giá mẫu» */
+  function nguonGia(p) {
+    const ng = p.ngay_gia ? ' ' + p.ngay_gia.split('-').reverse().join('/') : '';
+    if (p.nguon_gia === 'phieu-gia') return '<span class="cx-gia cx-gia-that" title="Giá do cơ sở báo trên phiếu ghi giá thật' + esc(ng) + '">Giá thật · phiếu' + esc(ng) + '</span>';
+    if (p.nguon_gia === 'phieu-thong-tin') return '<span class="cx-gia cx-gia-tt" title="Cơ sở báo trong phiếu thông tin, chờ phiếu ghi giá riêng">Giá cơ sở báo · chờ phiếu giá</span>';
+    return '<span class="cx-gia cx-gia-mau" title="Giá minh hoạ của bản demo">Giá mẫu</span>';
+  }
+  const videoLink = (p) => (p.video && anhOk(p.video) ? '<a class="cx-video" href="' + esc(p.video) + '" target="_blank" rel="noopener noreferrer">Xem video</a>' : '');
 
   function renderList() {
     const q = state.q.trim().toLowerCase();
@@ -132,7 +141,8 @@
         '<p class="cx-desc">' + esc(p.mo_ta) + '</p>' +
         '<p class="cx-ban">' + esc(b.ten) + ' · ' + esc(b.dia) + ', ' + esc(regions()[b.vung] || '') + '</p>' +
         (p.mua ? '<p class="cx-mua">' + esc(p.mua) + '</p>' : '') +
-        '<div class="cx-foot"><b>' + vnd(p.gia) + '<small>/' + esc(p.dv) + '</small></b>' +
+        '<p class="cx-nguon">' + nguonGia(p) + videoLink(p) + '</p>' +
+        '<div class="cx-foot"><b>' + (p.tu ? 'từ ' : '') + vnd(p.gia) + '<small>/' + esc(p.dv) + (p.tu && p.gia_toi ? ' · đến ' + vnd(p.gia_toi) : '') + '</small></b>' +
         '<button type="button" class="btn btn-primary btn-sm" data-add="' + p.id + '">' + (exp ? 'Đặt chỗ' : 'Thêm vào giỏ') + '</button></div></div></article>';
     }).join('') || '<p class="cx-empty">Chưa có sản phẩm phù hợp. Bạn thử bỏ bớt bộ lọc.</p>';
   }
@@ -174,7 +184,7 @@
         '<span class="cx-step"><button type="button" data-d="-1" data-id="' + x.p.id + '" aria-label="Bớt một">−</button><b>' + x.qty + '</b>' +
         '<button type="button" data-d="1" data-id="' + x.p.id + '" aria-label="Thêm một">+</button></span><b class="cx-sub">' + vnd(x.qty * x.p.gia) + '</b></div>').join('') +
       '<label class="field">Cách nhận<select data-giao="' + g.ban.id + '">' + g.opts.map((k) => '<option value="' + k + '">' + esc(D.giao[k]) + '</option>').join('') + '</select></label></div>').join('');
-    $('#cx-total').textContent = 'Tạm tính: ' + vnd(cartTotal()) + ' (chưa gồm phí giao nếu có)';
+    $('#cx-total').textContent = 'Tạm tính: ' + vnd(cartTotal()) + ' (chưa gồm phí giao nếu có)' + (state.cart.some((i) => spBy[i.id] && spBy[i.id].tu) ? '. Có hàng báo giá theo khoảng: tạm tính theo mức thấp nhất, giá chốt khi cơ sở xác nhận đơn.' : '');
     const cartEmpty = !gs.length;
     $('#cx-empty').hidden = !cartEmpty;
     $('#cx-form').hidden = cartEmpty;

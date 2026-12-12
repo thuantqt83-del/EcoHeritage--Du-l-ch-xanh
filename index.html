@@ -24,11 +24,11 @@
   <!-- phông chữ và Leaflet 1.9.4 (BSD-2) chép vào máy: chạy không cần mạng -->
   <link rel="stylesheet" href="thu-vien/phong-chu/phong-chu.css">
   <link rel="stylesheet" href="thu-vien/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=20261031e">
+  <link rel="stylesheet" href="css/style.css?v=20261212a">
   <link rel="stylesheet" href="css/lang-nghe.css?v=20261031e">
   <link rel="stylesheet" href="css/home.css?v=20261205d">
-  <link rel="stylesheet" href="css/trang.css?v=20261211b">
-  <link rel="stylesheet" href="css/cho-xanh.css?v=20261102b">
+  <link rel="stylesheet" href="css/trang.css?v=20261212d">
+  <link rel="stylesheet" href="css/cho-xanh.css?v=20261212c">
   <link rel="stylesheet" href="css/cam-ket.css?v=20261205i">
   <link rel="stylesheet" href="css/don-hang.css?v=20261211a">
 </head>
@@ -176,6 +176,9 @@
           <h3 class="ck-h">1 · Chọn tour</h3>
           <p class="est-hint">Bấm vào một tour để xem điểm Eco Score, video hành trình và báo giá của tour đó.</p>
           <div class="tour-cards" id="tour-cards" role="group" aria-label="Chọn tour"></div>
+          <h4 class="est-sub" id="est-hh-h">Tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng</h4>
+          <p class="est-hint">Ba tour mới: hai tour ở Eco host Trực Thắng (nhóm nhỏ 5 khách và đoàn 15 khách) dùng <b>giá thật</b> theo phiếu của cơ sở; tour làng nghề Hải Hậu dùng giá minh họa vì chưa có phiếu giá của từng làng.</p>
+          <div class="tour-cards" id="tour-cards-hh" role="group" aria-label="Chọn tour trải nghiệm Hải Hậu"></div>
           <div class="est-result" id="est-result" hidden>
             <div id="est-eco"></div>
             <div class="tv-wrap" id="tour-video">
@@ -194,6 +197,7 @@
                 <p id="tv-tag"></p>
                 <ul id="tv-hl"></ul>
                 <div class="tv-gia" id="tv-gia"></div>
+                <div class="tv-fb" id="tv-fb"></div>
                 <button class="btn btn-primary" type="button" data-book>Đặt tour này</button>
                 <a class="btn btn-line btn-sm" href="#tro-ly">Hỏi Heri chỉnh tour</a>
               </aside>
@@ -233,7 +237,7 @@
       <div class="container">
         <h2 class="bh-title" id="cx-title">Chợ xanh</h2>
         <p class="bh-lead">Nông sản, đặc sản và hàng làng nghề của Hà Nam, Nam Định, Ninh Bình. Chọn món, đặt trên app; người bán nhận đơn và xác nhận ngay trong app, bạn theo dõi đơn ở cuối trang. Bạn trả tiền trực tiếp cho người bán.</p>
-        <p class="cx-note"><b>Bản demo:</b> tên cơ sở, giá và số lượng là dữ liệu mẫu để minh hoạ. Khi vận hành, người bán đã được duyệt sẽ cập nhật sản phẩm và giá thật.</p>
+        <p class="cx-note"><b>Bản demo:</b> hàng của Minh Phương, Ẩm thực Ninh Bình, Tân Bình Chúng, yến thô của Yến sào Nguyễn Mùng và hai trải nghiệm ở Eco host Trực Thắng mang nhãn xanh <b>«Giá thật»</b> theo phiếu ghi giá của cơ sở (06–08/12/2026); hộp nem nắm Hồng Gấm là giá cơ sở báo, đang chờ phiếu giá. Món có biểu tượng thay ảnh là hàng đã có dữ liệu, ảnh và video thật sẽ cập nhật sau. Các món mang nhãn «Giá mẫu», tên cơ sở có chữ «mẫu» và số lượng là dữ liệu mẫu để minh hoạ. Khi vận hành, người bán đã được duyệt sẽ cập nhật sản phẩm và giá thật.</p>
         <div class="cx-tools">
           <div class="cx-chips" id="cx-nhom" role="group" aria-label="Lọc theo nhóm"></div>
           <div class="cx-chips" id="cx-vung" role="group" aria-label="Lọc theo tỉnh"></div>
@@ -262,14 +266,14 @@
       <div class="container">
         <span class="eyebrow reveal">Trợ lí ảo</span>
         <h2 class="sec-title reveal">Trợ lí Heri — hướng dẫn viên và người lên tour xanh</h2>
-        <p class="sec-lead reveal">Nói số người, số ngày, sở thích — Heri ghép tour, kể chuyện di sản.</p>
+        <p class="sec-lead reveal">Nói số người, số ngày, ngân sách, sở thích — Heri chọn tour, ghép làng nghề gần điểm di sản, so sánh phương án tiết kiệm và xanh, tách chi phí từng khoản và giải thích vì sao đề xuất.</p>
         <div class="chat-wrap one">
           <div class="chat-box reveal">
             <div class="chat-head"><span class="av"><img src="assets/thuong-hieu/logo-96.png" alt=""></span><span><b>Heri</b><small>Trợ lý ảo EcoHeritage · bản demo</small></span></div>
             <div class="chat-log" id="chat-log" aria-live="polite"></div>
             <div class="chat-chips" id="chat-chips"></div>
             <form class="chat-form" id="chat-form" autocomplete="off">
-              <input id="chat-input" type="text" placeholder="Nhập số người, số ngày, ngân sách, sở thích…" aria-label="Nhập tin nhắn cho Heri">
+              <input id="chat-input" type="text" placeholder="Số người, số ngày, ngân sách, sở thích… hoặc hỏi “vì sao”, “chi phí”" aria-label="Nhập tin nhắn cho Heri">
               <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
             </form>
           </div>
@@ -350,7 +354,7 @@
         <nav class="ck-jump" aria-label="Trong trang này"><a href="#ck-doi-tac">Đối tác</a><a href="#doi-tac">Đăng ký làm đối tác</a><a href="#ck-chinh-sach">Cam kết và chính sách</a><a href="#ck-danh-gia">Đánh giá</a></nav>
 
         <h3 class="ck-h" id="ck-doi-tac">Đối tác địa phương</h3>
-        <p class="cx-note"><b>Bản demo:</b> các cơ sở dưới đây là <b>dữ liệu mẫu</b>, chưa liên hệ. Một cơ sở chỉ được ghi «Đã xác nhận hợp tác» khi đội thi có thư xác nhận của chính cơ sở đó.</p>
+        <p class="cx-note"><b>Bản demo:</b> bốn cơ sở ghi «Đã xác nhận hợp tác» có thư xác nhận ký ngày 06/12/2026 của chính cơ sở; ba cơ sở «Đã liên hệ» đang chờ đối chiếu giấy tờ; các cơ sở còn lại là <b>dữ liệu mẫu</b>, chưa liên hệ. Một cơ sở chỉ được ghi «Đã xác nhận hợp tác» khi đội thi có thư xác nhận của chính cơ sở đó.</p>
         <div class="ck-kpi" id="ck-kpi"></div>
         <div class="cx-chips" id="ck-tt" role="group" aria-label="Lọc theo trạng thái"></div>
         <div class="ck-grid" id="ck-list"></div>
@@ -649,22 +653,25 @@
   <script src="thu-vien/leaflet/leaflet.js"></script>
   <script src="js/data.js?v=20261031e"></script>
   <script src="js/anh-360.js?v=20261031e"></script>
-  <script src="js/tours.js?v=20261205a"></script>
+  <script src="js/hai-hau.js?v=20261212b"></script>
+  <script src="js/tours.js?v=20261212b"></script>
   <script src="js/scenes.js?v=20261031e"></script>
   <script src="js/pano.js?v=20261031e"></script>
   <script src="js/ban-do-nen.js?v=20261031f"></script>
   <script src="js/app.js?v=20261031f"></script>
-  <script src="js/tour-video.js?v=20261205e"></script>
-  <script src="js/eco-score-data.js?v=20261205d"></script>
-  <script src="js/eco-score.js?v=20261205d"></script>
-  <script src="js/tour-ui.js?v=20261205h"></script>
-  <script src="js/cho-xanh-data.js?v=20261102a"></script>
-  <script src="js/cho-xanh.js?v=20261211a"></script>
+  <script src="js/tour-video.js?v=20261212b"></script>
+  <script src="js/eco-score-data.js?v=20261212b"></script>
+  <script src="js/eco-score.js?v=20261212b"></script>
+  <script src="js/lien-ket-facebook.js?v=20261212c"></script>
+  <script src="js/tour-ui.js?v=20261212c"></script>
+  <script src="js/cho-xanh-data.js?v=20261212d"></script>
+  <script src="js/cho-xanh.js?v=20261212c"></script>
   <script src="js/don-hang.js?v=20261211a"></script>
   <script src="js/hang-cua-toi.js?v=20261211a"></script>
   <script src="js/luot-xem.js?v=20261211b"></script>
-  <script src="js/cam-ket.js?v=20261205a"></script>
-  <script src="js/assistant.js?v=20261205e"></script>
+  <script src="js/cam-ket.js?v=20261212b"></script>
+  <script src="js/heri-tu-van.js?v=20261212b"></script>
+  <script src="js/assistant.js?v=20261212c"></script>
   <script src="js/lang-nghe.js?v=20261205d"></script>
   <script src="js/eco-home.js?v=20261205h"></script>
   <script src="js/ban-do-so.js?v=20261031e"></script>

@@ -8,7 +8,8 @@
 
   const Eco = (global.Eco = global.Eco || {});
   const SITES = global.HERITAGE;
-  const byId = Object.fromEntries(SITES.map((s) => [s.id, s]));
+  const ALL_SITES = SITES.concat(global.HERITAGE_HH || []);   // 14 điểm di sản + các điểm ở Hải Hậu/Trực Thắng (js/hai-hau.js; không hiện trên bản đồ, 360°)
+  const byId = Object.fromEntries(ALL_SITES.map((s) => [s.id, s]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* ---------- giả định ---------- */
@@ -36,10 +37,11 @@
   const MODE_LABEL = { minibus: 'Xe ghép', bus: 'Xe buýt/khách', train: 'Tàu hỏa', ecart: 'Xe điện', bike: 'Xe đạp' };
   const TRAIN_FIXED = 30000, BIKE_DAY = 50000;
   const FEE = 0.03, COMMISSION = 0.06, GROUP_MIN = 10, GROUP_DISC = 0.08, LOCAL_SHARE = 0.9, DETOUR = 1.35;
+  const SHORT_KM = 6, LONG_KM = 25;                     // chặng dưới 6 km: đi bộ/xe đạp; từ 25 km: tàu hoặc xe khách (trợ lí Heri dùng chung hai ngưỡng này)
   const ACCESS_KM = { 'ha-nam': 60, 'nam-dinh': 90, 'ninh-binh': 95 }; // từ Hà Nội, một chiều
 
   Eco.MODE_LABEL = MODE_LABEL;
-  Eco.ASSUMPTIONS = { FEE, COMMISSION, GROUP_MIN, GROUP_DISC, LOCAL_SHARE, DETOUR, TRAIN_FIXED, BIKE_DAY, FACTOR, PRICE_KM, DESNZ, OCC };
+  Eco.ASSUMPTIONS = { FEE, COMMISSION, GROUP_MIN, GROUP_DISC, LOCAL_SHARE, DETOUR, TRAIN_FIXED, BIKE_DAY, FACTOR, PRICE_KM, DESNZ, OCC, SHORT_KM, LONG_KM };
 
   Eco.PLANS = {
     'tiet-kiem': { id: 'tiet-kiem', label: 'Tiết kiệm', short: 'minibus', mid: 'minibus', long: 'minibus', longNoTrain: 'minibus', meal: 120000, night: 150000, desc: 'Đi xe ghép, ăn ở giản dị' },
@@ -70,8 +72,14 @@
       tagline: 'Tam Chúc, Bái Đính, Hoa Lư, Phủ Dầy và Đền Trần',
       highlights: ['Tam Chúc → Bái Đính → Hoa Lư', 'Phủ Dầy — tín ngưỡng thờ Mẫu', 'Đền Trần và chùa Phổ Minh'] }
   ];
-  const tourById = Object.fromEntries(Eco.TOURS.map((t) => [t.id, t]));
+  (global.HERITAGE_HH || []).forEach((s) => { if (s.cost != null) Eco.SITE_COST[s.id] = s.cost; });
+  Eco.HH_TOURS = global.HH_TOURS || [];                   // 3 tour trải nghiệm Hải Hậu (js/hai-hau.js); Eco.TOURS vẫn là 7 tour di sản
+  Eco.ALL_TOURS = Eco.TOURS.concat(Eco.HH_TOURS);
+  Eco.allSites = ALL_SITES; Eco.siteById = byId;
+  const tourById = Object.fromEntries(Eco.ALL_TOURS.map((t) => [t.id, t]));
   Eco.tourById = tourById;
+  Eco.nightsOf = (t) => (t.nights != null ? t.nights : t.days - 1);
+  Eco.durOf = (t) => t.dur || (t.days + ' ngày');
   Eco.craftCount = (t) => t.stops.filter((id) => byId[id].themes.includes('lang-nghe')).length;
 
   /* ---------- tiện ích ---------- */
@@ -80,6 +88,7 @@
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(h));
   }
+  Eco.legKm = (a, b) => Math.max(1, Math.round(km(a, b) * DETOUR));   // km đường đi ước tính giữa hai điểm (cùng công thức với báo giá)
   const distribute = (n, days) => Array.from({ length: days }, (_, d) => Math.floor(n / days) + (d < n % days ? 1 : 0));
   const round1000 = (v) => Math.ceil(v / 1000) * 1000;
 
@@ -88,8 +97,8 @@
     const tour = tourById[tourId], plan = Eco.PLANS[planId];
     people = clamp(Math.round(people) || 1, 1, 200);
     const pickMode = (dk) => {
-      if (dk >= 25) return tour.noTrain ? plan.longNoTrain : plan.long;
-      return dk < 6 ? plan.short : plan.mid;
+      if (dk >= LONG_KM) return tour.noTrain ? plan.longNoTrain : plan.long;
+      return dk < SHORT_KM ? plan.short : plan.mid;
     };
 
     const counts = distribute(tour.stops.length, tour.days);
@@ -125,26 +134,37 @@
     const hasBike = legs.some((l) => l.mode === 'bike');
     const bikeCost = hasBike ? BIKE_DAY * tour.days : 0;
 
+    const nights = Eco.nightsOf(tour), real = tour.real || null;
     const siteCost = tour.stops.reduce((s, id) => s + (Eco.SITE_COST[id] || 0), 0);
-    const meals = plan.meal * tour.days, lodging = plan.night * (tour.days - 1);
+    const meals = plan.meal * tour.days, lodging = plan.night * nights;
     const lines = [
       { key: 'site', label: 'Vé và trải nghiệm tại ' + tour.stops.length + ' điểm', amount: siteCost },
       { key: 'meal', label: 'Ăn đặc sản địa phương (' + tour.days + ' ngày)', amount: meals }
     ];
-    if (tour.days > 1) lines.push({ key: 'lodging', label: 'Lưu trú (' + (tour.days - 1) + ' đêm)', amount: lodging });
-    lines.push({ key: 'transport', label: 'Di chuyển (' + Math.round(kmTotal) + ' km)', amount: transport });
+    if (nights > 0) lines.push({ key: 'lodging', label: 'Lưu trú (' + nights + ' đêm)', amount: lodging });
+    if (kmTotal > 0 || transport > 0) lines.push({ key: 'transport', label: 'Di chuyển (' + Math.round(kmTotal) + ' km)', amount: transport });
     if (bikeCost) lines.push({ key: 'bike', label: 'Thuê xe đạp', amount: bikeCost });
+    if (real) {   // tour có giá thật của cơ sở: dòng giá thật thay dòng giả định cùng mã; dòng còn lại (di chuyển) vẫn là giá minh họa
+      lines.forEach((l) => { l.src = 'minh-hoa'; });
+      real.lines.forEach((rl) => {
+        const ln = { key: rl.key, label: rl.label, amount: rl.per, src: rl.src, nguon: rl.nguon }, i = lines.findIndex((l) => l.key === rl.key);
+        if (i >= 0) lines[i] = ln; else lines.push(ln);
+      });
+    }
+    const lineAmt = (k) => (lines.find((l) => l.key === k) || { amount: 0 }).amount;
 
     const subtotal = lines.reduce((s, l) => s + l.amount, 0);
-    const discount = people >= GROUP_MIN ? subtotal * GROUP_DISC : 0;
+    const discount = people >= GROUP_MIN && !(real && real.noGroupDisc) ? subtotal * GROUP_DISC : 0;
     const fee = (subtotal - discount) * FEE;               // phí dịch vụ 3%: do đối tác trả (chốt 07/12/2026), KHÔNG cộng vào giá khách
     const perPerson = round1000(subtotal - discount);      // khách trả đúng giá niêm yết; nền tảng thu 9% (6% + 3%) từ phần đối tác
     const total = perPerson * people;
 
     const baseline = kmTotal * FACTOR.car, co2Saved = Math.max(0, baseline - co2);
-    const localMoney = Math.round((siteCost + meals + lodging) * LOCAL_SHARE * people / 1000) * 1000;
+    const localBase = real ? lineAmt('site') + lineAmt('meal') + lineAmt('lodging') + lineAmt('bike') : siteCost + meals + lodging;
+    const localMoney = Math.round(localBase * LOCAL_SHARE * people / 1000) * 1000;
+    const thatSum = lines.reduce((s, l) => s + (l.src === 'that' ? l.amount : 0), 0);   // phần giá lấy từ phiếu giá thật của cơ sở
 
-    return { tour, plan, people, from, days, access, lines, subtotal, discount, fee, perPerson, total, km: Math.round(kmTotal),
+    return { tour, plan, people, from, days, access, lines, subtotal, discount, fee, perPerson, total, km: Math.round(kmTotal), real: !!real, thatSum, nguonGia: (real && real.nguon) || tour.nguonGia || '',
       co2: Math.round(co2 * 10) / 10, baseline: Math.round(baseline * 10) / 10, co2Saved: Math.round(co2Saved * 10) / 10,
       co2SavedPct: baseline ? Math.round(100 * co2Saved / baseline) : 0, localMoney };
   };

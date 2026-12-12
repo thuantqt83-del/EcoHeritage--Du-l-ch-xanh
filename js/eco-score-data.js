@@ -79,10 +79,30 @@
       'ninh-binh-nui-nuoc-ren': { 'di-san': 'Cố đô Hoa Lư, Tràng An', 'lang-nghe': 'Thêu thử một mẫu ren ở Văn Lâm' },
       'bien-chim-muoi': { 'di-san': 'Nhà thờ đá Phát Diệm, rừng ngập mặn Xuân Thủy', 'lang-nghe': 'Ghé làng muối Bạch Long' },
       'ba-vung-xanh': { 'di-san': 'Ba vùng di sản, hộ chiếu di sản', 'lang-nghe': 'Mỗi ngày một làng nghề: lụa, trống, ren' },
-      'hanh-huong-xanh': { 'di-san': 'Tam Chúc, Bái Đính, Hoa Lư, Phủ Dầy, Đền Trần' }
+      'hanh-huong-xanh': { 'di-san': 'Tam Chúc, Bái Đính, Hoa Lư, Phủ Dầy, Đền Trần' },
+      'hh-truc-thang-5': { 'di-san': 'Hát chèo, hát văn', 'lang-nghe': 'Làm nem nắm, nghe hát chèo và hát văn ở Eco host Trực Thắng' },
+      'hh-truc-thang-15': { 'di-san': 'Hát chèo, hát văn', 'lang-nghe': 'Ba trạm luân phiên: nem nắm, hát chèo, hát văn' },
+      'hh-lang-nghe-hai-hau': { 'di-san': 'Nghề truyền thống Hải Hậu', 'lang-nghe': 'Bánh nhãn Đông Cường, xe đay Giáp Nam, dệt chiếu An Đạo, ruộng muối Hải Đông' }
     },
 
-    /* minh chứng thật: tour id → tiêu chí id → { ghi, nguoi, ngay, tiLe?, soTien? }. Hiện để trống. */
-    minhChung: {}
+    /* minh chứng thật: tour id → tiêu chí id → { ghi, nguoi, ngay, tiLe?, soTien? }.
+     * 12/12/2026: hai tour ở Eco host Trực Thắng có giấy tờ thật (thư xác nhận hợp tác ký 06/12/2026, phiếu ghi giá thật 06/12/2026,
+     * biên bản buổi trải nghiệm thử M1 06/12/2026 có 5 khách và M2 08/12/2026 có 15 khách, có chữ ký chủ cơ sở, học sinh, giáo viên chứng kiến).
+     * tiLe 0,91 = phần tiền khách trả trực tiếp cho cơ sở, trừ 9% nền tảng giữ lại (hoa hồng 6% + phí dịch vụ 3%, đối tác trả).
+     * Không ghi tên cá nhân vào ứng dụng: người xác nhận ghi là «chủ cơ sở». Muốn thận trọng hơn thì xóa khối này, hai tour về mức «Ước tính». */
+    minhChung: (function () {
+      const CS = 'Chủ Eco host Trực Thắng';
+      const thu = 'Thư xác nhận hợp tác thử nghiệm ký 06/12/2026 và Phiếu ghi giá thật 06/12/2026';
+      const mk = (bien, ngayBB, khach) => ({
+        'luu-tru': { ghi: thu + ': ngủ 400.000 đ/người/đêm; khách trả trực tiếp cho cơ sở', nguoi: CS, ngay: '2026-12-06', tiLe: 0.91 },
+        'an-uong': { ghi: thu + ': ăn sáng 80.000, trưa 250.000, tối 250.000 đ/người; khách trả trực tiếp cho cơ sở', nguoi: CS, ngay: '2026-12-06', tiLe: 0.91 },
+        'di-san': { ghi: bien + ': ' + khach + ' khách làm nem nắm, nghe hát chèo, nghe hát văn; có chữ ký chủ cơ sở, học sinh và giáo viên chứng kiến', nguoi: CS + ', giáo viên chứng kiến', ngay: ngayBB },
+        'lang-nghe': { ghi: 'Phiếu ghi giá thật 06/12/2026: làm nem nắm 70.000 + nghe hát chèo, hát văn 100.000 đ/người', nguoi: CS, ngay: '2026-12-06', soTien: 170000 }
+      });
+      return {
+        'hh-truc-thang-5': mk('Biên bản buổi trải nghiệm thử M1 ngày 06/12/2026', '2026-12-06', 5),
+        'hh-truc-thang-15': mk('Biên bản buổi trải nghiệm thử M2 ngày 08/12/2026', '2026-12-08', 15)
+      };
+    })()
   };
 })(window);

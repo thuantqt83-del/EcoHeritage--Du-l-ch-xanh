@@ -52,3 +52,11 @@
   .cx-line { grid-template-columns: 1fr auto; }
   .cx-sub { grid-column: 1 / -1; text-align: left; }
 }
+
+/* ---- nhãn nguồn giá, ảnh đang cập nhật, nút xem video (12/12/2026) ---- */
+.cx-nguon { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cx-gia { font: 700 10.5px var(--font); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.cx-gia-that { background: #e1f3d8; color: #25601a; }
+.cx-gia-tt { background: #fff1d6; color: #7a4a06; }
+.cx-gia-mau { background: #eef0f2; color: #5a6470; }
+.cx-video { font: 700 11px var(--font); color: var(--bh-green, #2f7d32); text-decoration: underline; }

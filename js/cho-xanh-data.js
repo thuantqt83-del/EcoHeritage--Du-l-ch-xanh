@@ -1,11 +1,16 @@
 /* Dữ liệu «Chợ xanh»: người bán và sản phẩm. SỬA Ở ĐÂY khi có danh sách thật.
- * Hiện là DỮ LIỆU MẪU: tên cơ sở, giá và số lượng chỉ để minh hoạ, chưa phải báo giá của người bán.
+ * 12/12/2026: đã nhập DỮ LIỆU THẬT của 8 cơ sở (nhóm «THẬT» ở đầu danh sách ban[]), lấy từ bộ «Thư hợp tác.pdf» (thư xác nhận 03, phiếu thông tin 02,
+ * phiếu ghi giá thật 09, ký 06/12 và 08/12/2026). Chỉ nhập giá đọc rõ; giá chưa chắc (yến sào tiệt trùng, yến tinh chế, nước mắm và mắm của Hữu Thịnh: chưa rõ đơn vị) CHƯA nhập CHƯA nhập.
+ * Các cơ sở còn lại và hàng còn lại vẫn là DỮ LIỆU MẪU (có chữ «mẫu» trong tên): giá chỉ để minh hoạ.
+ * Giá có khoảng (ví dụ bánh nhãn 80.000–120.000 đ): gia là mức thấp nhất, tu:true để thẻ hàng ghi «từ», gia_toi là mức cao nhất; giá chốt khi cơ sở xác nhận đơn.
  *
  * ban[]  : id, ten (tên cơ sở), dia (địa danh), vung ('ha-nam' | 'nam-dinh' | 'ninh-binh'), zalo (số Zalo, để '' nếu chưa có)
  *          trangThai (tuỳ chọn): 'mau' (mặc định, chưa liên hệ) | 'da-lien-he' | 'da-xac-nhan' (chỉ khi có thư xác nhận của chính cơ sở)
  *          hoSo (tuỳ chọn): { thongTin, xacNhan, anh, bangGia } đặt true khi đã có đủ giấy tờ tương ứng; ngayXacNhan: 'YYYY-MM-DD'
  * sp[]   : id, ten, nhom ('dac-san' | 'thu-cong' | 'trai-nghiem'), ban (id người bán), gia (đ), dv (đơn vị bán), mo_ta,
  *          anh (đường dẫn ảnh, bỏ trống thì hiện biểu tượng), bieu_tuong (emoji khi chưa có ảnh), anh_that (true nếu là ảnh chụp thật),
+ * nguon_gia ('phieu-gia' = giá thật từ phiếu ghi giá của cơ sở | 'phieu-thong-tin' = cơ sở báo trong phiếu thông tin, chờ phiếu giá; bỏ trống = giá mẫu), ngay_gia
+ *          anh_sau (true: ảnh thật đang cập nhật), video (đường dẫn https của video; hiện nút «Xem video» khi có)
  *          giao (cách nhận: 'tan-noi' | 'chuyen-phat' | 'tai-co-so' | 'tai-diem'), mua (ghi chú mùa vụ, tuỳ chọn)
  * Trải nghiệm có thể đặt gia: 'diem:<mã điểm>' để lấy giá vé từ bảng giá tour (js/tours.js).
  */
@@ -32,6 +37,23 @@
     },
 
     ban: [
+      /* ----- THẬT (12/12/2026): có thư xác nhận hợp tác của chính cơ sở ----- */
+      { id: 'truc-thang', ten: 'Eco host Trực Thắng', dia: 'Xóm 4, thôn Quyết Thắng, xã Minh Thái', vung: 'nam-dinh', zalo: '', trangThai: 'da-xac-nhan', ngayXacNhan: '2026-12-06',
+        hoSo: { thongTin: true, xacNhan: true, anh: true, bangGia: true } },
+      { id: 'minh-phuong', ten: 'Minh Phương (bánh nhãn, kẹo lạc, sấu quẩy)', dia: 'xã Hải Hậu', vung: 'nam-dinh', zalo: '', trangThai: 'da-xac-nhan', ngayXacNhan: '2026-12-06',
+        hoSo: { thongTin: true, xacNhan: true, anh: true, bangGia: true } },
+      { id: 'am-thuc-nb', ten: 'Ẩm thực Ninh Bình (chả mỡ, nem nắm, giò)', dia: 'xã Giao Thủy', vung: 'nam-dinh', zalo: '', trangThai: 'da-xac-nhan', ngayXacNhan: '2026-12-06',
+        hoSo: { thongTin: true, xacNhan: true, anh: true, bangGia: true } },
+      { id: 'tan-binh-chung', ten: 'Tân Bình Chúng (bánh chưng, bánh gai)', dia: 'xã Hải Hậu', vung: 'nam-dinh', zalo: '', trangThai: 'da-xac-nhan', ngayXacNhan: '2026-12-06',
+        hoSo: { thongTin: true, xacNhan: true, anh: true, bangGia: true } },
+      /* ----- THẬT nhưng chờ đối chiếu lại (đọc chưa chắc) nên mới ghi «Đã liên hệ» ----- */
+      { id: 'yen-sao-mung', ten: 'Yến sào Nguyễn Mùng', dia: 'xã Hải Thịnh', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
+        hoSo: { thongTin: true, xacNhan: false, anh: true, bangGia: false } },
+      { id: 'hai-san-huu-thinh', ten: 'Công ty TNHH Hải sản Hữu Thịnh', dia: 'xã Hải Thịnh', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
+        hoSo: { thongTin: true, xacNhan: false, anh: true, bangGia: false } },
+      { id: 'nem-nam-hong-gam', ten: 'Nem nắm Hồng Gấm', dia: 'xã Hải Hậu', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
+        hoSo: { thongTin: true, xacNhan: false, anh: true, bangGia: false } },
+      /* ----- MẪU ----- */
       { id: 'hh-banh-nhan', ten: 'Hộ làm bánh nhãn, kẹo lạc (mẫu)', dia: 'Đông Cường, Hải Hậu', vung: 'nam-dinh', zalo: '' },
       { id: 'hh-muoi', ten: 'Hộ làm muối (mẫu)', dia: 'Hải Đông, Hải Quang', vung: 'nam-dinh', zalo: '' },
       { id: 'hh-cau', ten: 'Hộ làm cau khô (mẫu)', dia: 'Hải Đường, Hải Anh', vung: 'nam-dinh', zalo: '' },
@@ -53,10 +75,32 @@
 
     sp: [
       /* ----- Nông sản và đặc sản ----- */
-      { id: 'banh-nhan', ten: 'Bánh nhãn Hải Hậu', nhom: 'dac-san', ban: 'hh-banh-nhan', gia: 85000, dv: 'hộp 500 g', giao: GIAO_HANG,
-        mo_ta: 'Bánh nhãn làm thủ công ở Đông Cường, ăn kèm trà. Hàng đặc sản làm quà.', anh: 'assets/bia-video/banh-nhan.webp', anh_that: true },
-      { id: 'keo-lac', ten: 'Kẹo lạc Đông Cường', nhom: 'dac-san', ban: 'hh-banh-nhan', gia: 45000, dv: 'gói 300 g', giao: GIAO_HANG,
-        mo_ta: 'Kẹo lạc cùng làng nghề với bánh nhãn, giòn và thơm mùi lạc rang.', bieu_tuong: '🥜' },
+      /* ----- hàng THẬT (giá theo phiếu ghi giá thật của cơ sở) ----- */
+      { id: 'banh-nhan', ten: 'Bánh nhãn Hải Hậu', nhom: 'dac-san', ban: 'minh-phuong', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 80000, gia_toi: 120000, tu: true, dv: 'gói 0,5 kg', giao: GIAO_HANG,
+        mo_ta: 'Bánh nhãn của cơ sở Minh Phương, ăn kèm trà. Cơ sở báo giá 80.000–120.000 đ cho gói 0,5–1 kg (phiếu giá 06/12/2026); giá chốt khi cơ sở xác nhận đơn. Ảnh minh họa.', anh: 'assets/bia-video/banh-nhan.webp' },
+      { id: 'keo-lac', ten: 'Kẹo lạc', nhom: 'dac-san', ban: 'minh-phuong', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 90000, gia_toi: 120000, tu: true, dv: 'kg', giao: GIAO_HANG,
+        mo_ta: 'Kẹo lạc của cơ sở Minh Phương, giòn và thơm mùi lạc rang. Cơ sở báo giá 90.000–120.000 đ/kg tùy loại (phiếu giá 06/12/2026); giá chốt khi cơ sở xác nhận đơn.', bieu_tuong: '🥜' },
+      { id: 'sau-quay', ten: 'Sấu quẩy', nhom: 'dac-san', ban: 'minh-phuong', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 35000, gia_toi: 50000, tu: true, dv: 'gói 0,5 kg', giao: GIAO_HANG,
+        mo_ta: 'Sấu quẩy của cơ sở Minh Phương. Cơ sở báo giá 35.000–50.000 đ cho gói 0,5–1 kg (phiếu giá 06/12/2026); giá chốt khi cơ sở xác nhận đơn.', bieu_tuong: '🍑' },
+      { id: 'banh-que', ten: 'Bánh quế', nhom: 'dac-san', ban: 'minh-phuong', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 20000, dv: 'gói 300 g', giao: GIAO_HANG,
+        mo_ta: 'Bánh quế của cơ sở Minh Phương (phiếu giá 06/12/2026).', bieu_tuong: '🍪' },
+      { id: 'cha-mo', ten: 'Chả mỡ', nhom: 'dac-san', ban: 'am-thuc-nb', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 60000, dv: 'gói 500 g', giao: ['tan-noi', 'tai-co-so'],
+        mo_ta: 'Chả mỡ của cơ sở Ẩm thực Ninh Bình (xã Giao Thủy). Hàng tươi nên chỉ giao gần hoặc tự đến lấy.', bieu_tuong: '🥓', mua: 'Giá đổi theo mùa (cơ sở báo)' },
+      { id: 'nem-nam', ten: 'Nem nắm', nhom: 'dac-san', ban: 'am-thuc-nb', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 50000, dv: 'nắm', giao: ['tan-noi', 'tai-co-so'],
+        mo_ta: 'Nem nắm của cơ sở Ẩm thực Ninh Bình (xã Giao Thủy). Hàng tươi nên chỉ giao gần hoặc tự đến lấy.', bieu_tuong: '🍃' },
+      { id: 'gio-nac', ten: 'Giò nạc', nhom: 'dac-san', ban: 'am-thuc-nb', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 160000, dv: 'kg', giao: ['tan-noi', 'tai-co-so'],
+        mo_ta: 'Giò nạc của cơ sở Ẩm thực Ninh Bình (xã Giao Thủy). Hàng tươi nên chỉ giao gần hoặc tự đến lấy.', bieu_tuong: '🍖' },
+      { id: 'banh-chung-nho', ten: 'Bánh chưng nhỏ', nhom: 'dac-san', ban: 'tan-binh-chung', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-08', gia: 15000, dv: 'cái', giao: ['tan-noi', 'tai-co-so'],
+        mo_ta: 'Bánh chưng nhỏ của cơ sở Tân Bình Chúng (phiếu giá 08/12/2026).', bieu_tuong: '🟩' },
+      { id: 'banh-chung-to', ten: 'Bánh chưng to', nhom: 'dac-san', ban: 'tan-binh-chung', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-08', gia: 60000, dv: 'cái', giao: ['tan-noi', 'tai-co-so'],
+        mo_ta: 'Bánh chưng to của cơ sở Tân Bình Chúng (phiếu giá 08/12/2026).', bieu_tuong: '🟩' },
+      { id: 'banh-gai', ten: 'Bánh gai', nhom: 'dac-san', ban: 'tan-binh-chung', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-08', gia: 15000, dv: 'cái', giao: ['tan-noi', 'tai-co-so'],
+        mo_ta: 'Bánh gai của cơ sở Tân Bình Chúng (phiếu giá 08/12/2026).', bieu_tuong: '🍡' },
+      /* ----- hàng thật mới thêm 12/12/2026: đã có giá từ giấy tờ; ảnh thật và video sẽ cập nhật sau (điền anh / video khi có) ----- */
+      { id: 'yen-tho-100g', ten: 'Yến thô còn lông', nhom: 'dac-san', ban: 'yen-sao-mung', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 1400000, gia_toi: 2200000, tu: true, dv: '100 g', giao: ['tan-noi', 'tai-co-so', 'chuyen-phat'], anh_sau: true,
+        mo_ta: 'Yến sào của cơ sở Yến sào Nguyễn Mùng (xã Hải Thịnh), loại thô còn lông. Cơ sở báo giá 1.400.000–2.200.000 đ cho 100 g tùy loại (phiếu giá 06/12/2026); giá chốt khi cơ sở xác nhận đơn.', bieu_tuong: '🪺' },
+      { id: 'nem-nam-hong-gam', ten: 'Hộp nem nắm Hồng Gấm', nhom: 'dac-san', ban: 'nem-nam-hong-gam', nguon_gia: 'phieu-thong-tin', ngay_gia: '2026-12-06', gia: 60000, dv: 'hộp', giao: ['tan-noi', 'tai-co-so'], anh_sau: true,
+        mo_ta: 'Nem nắm của cơ sở Nem nắm Hồng Gấm (xóm 9, Hải Hậu). Giá theo phiếu thông tin của cơ sở, chưa có phiếu ghi giá riêng; sẽ đối chiếu khi có. Hàng tươi nên chỉ giao gần hoặc tự đến lấy.', bieu_tuong: '🍃' },
       { id: 'muoi-hai-dong', ten: 'Muối Hải Đông', nhom: 'dac-san', ban: 'hh-muoi', gia: 20000, dv: 'túi 1 kg', giao: GIAO_HANG,
         mo_ta: 'Muối phơi trên ruộng muối Hải Đông, hạt sạch, dùng nấu ăn và muối dưa.', anh: 'assets/bia-video/lam-muoi.webp', anh_that: true, mua: 'Hàng nhiều nhất vào mùa nắng' },
       { id: 'cau-kho', ten: 'Cau khô Hải Đường', nhom: 'dac-san', ban: 'hh-cau', gia: 90000, dv: 'túi 500 g', giao: GIAO_HANG,
@@ -89,6 +133,10 @@
         mo_ta: 'Tranh sơn mài khổ nhỏ từ cụm làng nghề Ý Yên.', anh: 'assets/anh-ai/y-yen.webp', bieu_tuong: '🖼️' },
 
       /* ----- Trải nghiệm du lịch (giá lấy từ bảng giá tour; bán theo người) ----- */
+      { id: 'tn-truc-thang-nem', ten: 'Làm nem nắm ở Eco host Trực Thắng', nhom: 'trai-nghiem', ban: 'truc-thang', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 70000, dv: 'người', giao: ['tai-diem'],
+        mo_ta: 'Tự tay làm nem nắm cùng chủ nhà (giá thật theo phiếu giá 06/12/2026). Muốn ở lại một đêm, ăn và nghe hát: xem tour «Nem nắm và hát chèo» ở mục Eco Score tour.', bieu_tuong: '🍃' },
+      { id: 'tn-truc-thang-hat', ten: 'Nghe hát chèo, hát văn ở Eco host Trực Thắng', nhom: 'trai-nghiem', ban: 'truc-thang', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 100000, dv: 'người', giao: ['tai-diem'],
+        mo_ta: 'Nghe hát chèo và hát văn ngay tại sân nhà chủ cơ sở (giá thật theo phiếu giá 06/12/2026). Buổi thử ngày 06/12/2026 đã chạy với 5 khách.', bieu_tuong: '🎶' },
       { id: 'tn-trang-an', ten: 'Thuyền chèo Tràng An', nhom: 'trai-nghiem', ban: 'tc-trang-an', gia: 'diem:trang-an', dv: 'người', giao: ['tai-diem'],
         mo_ta: 'Ngồi thuyền chèo tay qua hang động và thung nước của Tràng An.', anh: 'assets/anh-ai/trang-an.webp', bieu_tuong: '🛶' },
       { id: 'tn-van-lam', ten: 'Thêu thử ren ở Văn Lâm', nhom: 'trai-nghiem', ban: 'van-lam', gia: 'diem:van-lam', dv: 'người', giao: ['tai-diem'],

@@ -424,3 +424,26 @@ main.vao-trai { animation: trTrai .5s cubic-bezier(.22, .8, .3, 1); }
 .ft-views b { color: #fff; }
 .ft-eye { margin-right: 2px; }
 .ft-views .ft-note { opacity: .75; font-size: 11.5px; }
+
+/* ---- ba tour Hải Hậu (12/12/2026): chương trình, nhãn giá thật / minh họa ---- */
+.tc-hh .tc-days { background: #a2560e; }
+.tv-da-chay { list-style: none; margin: 0 0 6px -18px; padding: 6px 10px; border-radius: 10px; background: #fff6e6; color: #6b3d09; font-size: 12.5px; }
+.tv-prog-h { list-style: none; margin: 10px 0 2px -18px; font: 800 13px var(--font); color: var(--bh-ink); }
+.tv-prog-h small { font: 600 11px var(--font); color: var(--ink-2); }
+.tv-prog { list-style: none; margin-left: -18px; font-size: 12.5px; line-height: 1.45; }
+.tv-prog b { display: inline-block; min-width: 56px; color: var(--bh-green); }
+.tv-gia .src { font: 700 10.5px var(--font); border-radius: 999px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
+.tv-gia .src.that { background: #e1f3d8; color: #25601a; }
+.tv-gia .src.mh { background: #eef0f2; color: #5a6470; }
+.tv-gia .tv-plans[hidden] { display: none; }
+
+/* ---- liên kết Facebook báo giá nơi ở, ăn uống (12/12/2026) ---- */
+.tv-fb:empty { display: none; }
+.tv-fb-box { margin: 10px 0 4px; border: 1px solid rgba(13, 75, 58, .2); border-radius: 12px; padding: 8px 12px; background: #f7fbf4; }
+.tv-fb-box summary { cursor: pointer; font: 800 13px var(--font); color: var(--bh-ink); }
+.tv-fb-box h5 { margin: 10px 0 2px; font: 800 12px var(--font); color: var(--bh-green); text-transform: uppercase; letter-spacing: .03em; }
+.tv-fb-box ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.55; }
+.tv-fb-box a { color: #1a5fb4; font-weight: 700; }
+.tv-fb-box small { font: 600 11px var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.tv-fb-box summary small { display: block; margin-top: 2px; }
+.tv-fb-box .note { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-2); }
