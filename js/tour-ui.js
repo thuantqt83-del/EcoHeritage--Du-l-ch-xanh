@@ -43,7 +43,7 @@
         '<span class="tc-play">Xem Eco Score, video và báo giá →</span></button>').join('');
   }
 
-  /* ---------- ba tour trải nghiệm Hải Hậu (js/hai-hau.js): giá thật của Eco host Trực Thắng, giá minh họa ở các làng ---------- */
+  /* ---------- tour trải nghiệm Hải Hậu (js/hai-hau.js): tiền ngủ ở Eco host Trực Thắng là giá thật, còn lại giá minh họa (real.partial = chỉ một phần là giá thật) ---------- */
   function renderHH() {
     const box = $('#tour-cards-hh');
     if (!box) return;
@@ -52,7 +52,7 @@
       return '<button type="button" class="tc tc-hh' + (state.picked && t.id === state.tour ? ' on' : '') + '" data-tour="' + t.id + '" aria-pressed="' + (state.picked && t.id === state.tour) + '">' +
         '<span class="tc-days">' + esc(Eco.durOf(t)) + (t.group ? ' · nhóm ' + t.group.min + '–' + t.group.max + ' khách' : '') + '</span><b>' + esc(t.name) + '</b>' +
         '<span class="tc-route">' + t.stops.map((id) => esc((byId[id] || {}).short || id)).join(' → ') + '</span>' +
-        '<span class="tc-gia">' + (q.real ? vnd(q.perPerson) + '/người · giá thật của cơ sở' : 'từ ' + vnd(q.perPerson) + '/người · giá minh họa') + '</span>' +
+        '<span class="tc-gia">' + (q.real ? vnd(q.perPerson) + '/người · ' + (q.tour.real.partial ? 'tiền ngủ là giá thật, còn lại minh họa' : 'giá thật của cơ sở') : 'từ ' + vnd(q.perPerson) + '/người · giá minh họa') + '</span>' +
         '<span class="tc-eco">Eco Score <b>' + q.eco.score + '</b>/100' + (q.eco.dat ? ' · đạt Eco Score' : '') + '</span>' +
         '<span class="tc-play">Xem chương trình, Eco Score và báo giá →</span></button>';
     }).join('');
@@ -97,7 +97,7 @@
       '<ul class="te-co2" aria-label="CO₂ ước tính và so sánh">' +
         '<li><b>' + F.kg(c.perPerson) + ' kg</b><span>CO₂ ước tính của phương án này, mỗi người (' + F.kg(c.perPerson * q.people) + ' kg cho ' + q.people + ' người, ' + eco.km + ' km)</span></li>' +
         diff('Đi ô tô riêng cùng quãng đường', c.car, c.vsCar) + diff('Đi xe khách cùng quãng đường', c.coach, c.vsCoach) +
-        '<li><b>' + pct(lang.tiLeThietKe) + '%</b><span>chi phí tour dành cho điểm làng nghề (' + (q.real ? 'theo phiếu giá thật của cơ sở' : 'theo thiết kế, giá minh họa') + ')</span></li>' +
+        '<li><b>' + pct(lang.tiLeThietKe) + '%</b><span>chi phí tour dành cho điểm làng nghề (' + (q.real && !q.tour.real.partial ? 'theo phiếu giá thật của cơ sở' : 'theo thiết kế, giá minh họa') + ')</span></li>' +
         '<li><b>' + pct(lang.tiLeXacNhan) + '%</b><span>chi tại làng nghề có xác nhận' + (lang.soTienXacNhan ? '' : ' · chưa có thư xác nhận nào') + '</span></li>' +
       '</ul></div></div>' +
       '<p class="te-note">Đây là điểm ước tính của đội thi, không phải chứng nhận; CO₂ là số ước tính theo hệ số DESNZ (Anh) 2026, chưa đo thực tế.</p></div>';
@@ -128,7 +128,7 @@
       '<table>' + q.lines.map((l) => '<tr><td>' + esc(l.label) + src(l) + '</td><td>' + vnd(l.amount) + '</td></tr>').join('') +
       (q.discount ? '<tr><td>Giảm giá nhóm từ ' + Eco.ASSUMPTIONS.GROUP_MIN + ' người</td><td>−' + vnd(q.discount) + '</td></tr>' : '') +
       '<tr class="sum"><td>Tổng ' + state.people + ' người</td><td>' + vnd(q.total) + '</td></tr></table>' + hint +
-      '<p class="note">' + (q.real ? 'Dòng «giá thật» lấy từ ' + esc(q.nguonGia) + '; cơ sở thu đúng giá niêm yết, chưa có thỏa thuận giảm giá nhóm. Dòng di chuyển (nếu có) là giá minh hoạ.' : q.nguonGia ? esc(q.nguonGia) + '.' : 'Giá minh hoạ của bản demo; khi vận hành lấy theo bảng giá của đối tác.') + '</p>';
+      '<p class="note">' + (q.real ? 'Dòng «giá thật» lấy từ ' + esc(q.nguonGia) + '; cơ sở thu đúng giá niêm yết, chưa có thỏa thuận giảm giá nhóm. ' + (q.tour.real.partial ? 'Các dòng còn lại (vé, ăn, di chuyển) là giá minh hoạ.' : 'Dòng di chuyển (nếu có) là giá minh hoạ.') : q.nguonGia ? esc(q.nguonGia) + '.' : 'Giá minh hoạ của bản demo; khi vận hành lấy theo bảng giá của đối tác.') + '</p>';
     const fb = $('#tv-fb');
     if (fb) fb.innerHTML = window.FbLinks ? window.FbLinks.html(t.id) : '';          // nơi ở, ăn uống ở Ninh Bình có báo giá qua Facebook
     const eco = $('#est-eco');
@@ -233,9 +233,9 @@
   }
   window.EcoUI = { showQuote: show, select };
 
-  /* bấm một thẻ tour: hiện kết quả ngay dưới các thẻ (Eco Score, video, báo giá) và cuộn tới đó; video không tự chạy */
+  /* bấm một thẻ tour: hiện kết quả ngay dưới các thẻ (Eco Score, video, báo giá), cuộn tới đó; video và lời bình tự chạy cùng lúc (22/12/2026, sếp dặn) */
   function choose(tourId) {
-    select(tourId, false);
+    select(tourId, true);
     const r = $('#est-result');
     if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

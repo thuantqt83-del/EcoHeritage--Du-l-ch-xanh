@@ -2,6 +2,7 @@
  *   1. Tư vấn tour theo ngân sách và thời gian      2. Ghép điểm di sản với làng nghề gần nhau
  *   3. Phương án tiết kiệm và phương án xanh         4. Tính chi phí từng khoản
  *   5. Giải thích vì sao đề xuất hành trình đó
+ * Bản 22/12/2026: hai tour «Nem nắm và hát chèo» đã bỏ; còn tour 2 ngày 1 đêm «48 giờ sống chậm và chạm di sản» (có video, chỉ tiền ngủ là giá thật) và tour một ngày làng nghề Hải Hậu.
  * Bản 12/12/2026 (lần 2): biết thêm ba tour ở Hải Hậu và Eco host Trực Thắng (nhóm 5 khách, đoàn 15 khách, một ngày làng nghề), giá thật của
  * Trực Thắng theo phiếu ghi giá 06/12/2026, quà đặc sản có giá thật từ Chợ xanh. Tọa độ các làng Hải Hậu là ước chừng, Heri nói rõ như vậy.
  * Hiểu câu hỏi bằng quy tắc (tách số người, số ngày, ngân sách, sở thích, tên điểm, tên tour). Mọi con số do heri-tu-van.js
@@ -45,6 +46,7 @@
     setTimeout(() => { t.innerHTML = html; log.scrollTop = log.scrollHeight; if (after) after(); }, delay == null ? 450 : delay);
   }
   const tourBtn = (t) => '<button type="button" class="heri-link" data-ask="' + esc('Báo giá tour ' + t.name) + '">' + esc(t.name) + '</button>';
+  const SO_TOUR_HH = () => ({ 1: 'một', 2: 'hai', 3: 'ba', 4: 'bốn' }[(Eco.HH_TOURS || []).length] || String((Eco.HH_TOURS || []).length));   // đếm tour ở Hải Hậu theo dữ liệu, khỏi sửa chữ khi thêm bớt tour
   const CHIPS_HH = ['Chương trình theo giờ', 'Vì sao gợi ý tour này?', 'Chi phí từng khoản', 'Quà đặc sản Hải Hậu', 'Tour khác'];
   const CHIPS_AFTER = ['Vì sao gợi ý tour này?', 'Chi phí từng khoản', 'So sánh rẻ và xanh', 'Thêm làng nghề gần', 'Tour khác'];
 
@@ -76,7 +78,7 @@
     const toks = norm(strip(tour.name)).split(' ').filter(Boolean);
     return t.replace(new RegExp(toks.join('[^a-z0-9]+')), ' ');
   }
-  const WANTS = [['nem-nam', /nem nam/], ['hat-cheo', /hat cheo|hat van|nghe hat|chau van/], ['homestay', /homestay|home stay|eco ?host|o lai|ngu lai|nghi qua dem/],
+  const WANTS = [['ken-dong', /ken dong|pham phao/], ['nha-tho', /nha tho|hung nghia|hai ly/], ['nem-nam', /nem nam/], ['hat-cheo', /hat cheo|hat van|nghe hat|chau van/], ['homestay', /homestay|home stay|eco ?host|o lai|ngu lai|nghi qua dem/],
     ['truc-thang', /truc thang/], ['ban-nhan', /banh nhan/], ['chieu-coi', /chieu coi|det chieu|xe day/]];
 
   function parse(raw) {
@@ -128,7 +130,8 @@
 
   /* các điểm ở Hải Hậu và Trực Thắng (js/hai-hau.js): không nằm trong 14 điểm di sản, nên tìm riêng */
   const HH_ALIAS = [['truc thang', 'hh-truc-thang'], ['eco host', 'hh-truc-thang'], ['dong cuong', 'hh-dong-cuong'], ['banh nhan', 'hh-dong-cuong'], ['giap nam', 'hh-giap-nam'],
-    ['xe day', 'hh-giap-nam'], ['an dao', 'hh-an-dao'], ['det chieu', 'hh-an-dao'], ['chieu coi', 'hh-an-dao'], ['hai dong', 'hh-hai-dong'], ['lam muoi', 'hh-hai-dong'], ['ruong muoi', 'hh-hai-dong']];
+    ['xe day', 'hh-giap-nam'], ['an dao', 'hh-an-dao'], ['det chieu', 'hh-an-dao'], ['chieu coi', 'hh-an-dao'], ['hai dong', 'hh-hai-dong'], ['lam muoi', 'hh-hai-dong'], ['ruong muoi', 'hh-hai-dong'],
+    ['hung nghia', 'hh-nha-tho-hung-nghia'], ['nha tho do', 'hh-nha-tho-do'], ['hai ly', 'hh-nha-tho-do'], ['ken dong', 'hh-ken-dong'], ['pham phao', 'hh-ken-dong']];
   function findHH(t) {
     const hit = HH_ALIAS.find((a) => new RegExp('(^|[^a-z0-9])' + a[0] + '($|[^a-z0-9])').test(t));
     return hit ? byId[hit[1]] : null;
@@ -197,6 +200,8 @@
     ctx = { tourId: tour.id, planId: row.res[bestIdx < 0 ? 0 : bestIdx].plan.id };
 
     let note = '';
+    const lack = (slots.want || []).filter((w) => (w === 'nem-nam' || w === 'hat-cheo') && (tour.tags || []).indexOf(w) < 0);
+    if (lack.length) note += '<p>Hiện Heritage Go chưa có tour riêng cho ' + (lack.length > 1 ? 'làm nem nắm và nghe hát chèo' : lack[0] === 'nem-nam' ? 'làm nem nắm' : 'nghe hát chèo') + ', nên mình gợi ý tour gần nhu cầu nhất. Hai trải nghiệm này vẫn đặt riêng được ở mục <a href="#trang-cho-xanh">Chợ xanh</a> (Eco host Trực Thắng).</p>';
     const gf = H.groupFit(tour, slots.people);
     if (!gf.ok) {
       const alt = rec.rows.find((x) => x.tour.group && x.tour !== tour && H.groupFit(x.tour, slots.people).ok);
@@ -224,15 +229,16 @@
     const more = alts.length ? '<p>Cũng vừa ngân sách: ' + alts.map((x) => tourBtn(x.tour) + ' (' + dur(x.tour) + ', từ ' + money(x.res[0].perPerson) + '/người)').join('; ') + '.</p>' : '';
 
     const one = row.res[0], same = sameAll(row), real = !!one.real;
-    if (real) note += '<p>Giá <b>' + money(one.thatSum) + '/người</b> là <b>giá thật</b> theo phiếu ghi giá của cơ sở (06/12/2026), khách trả đúng giá niêm yết' +
-      (one.thatSum < one.perPerson ? '; phần còn lại là tiền đi lại, giá minh họa' : '') + '. Chưa có thỏa thuận giảm giá nhóm với cơ sở nên chưa áp mức giảm từ ' + A.GROUP_MIN + ' người.</p>';
+    if (real && tour.real && tour.real.partial) note += '<p>Trong giá này chỉ <b>tiền ngủ ' + money(one.thatSum) + '/người</b> là <b>giá thật</b> theo phiếu ghi giá của cơ sở (06/12/2026); vé, ăn, đi lại là giá minh họa của đội. Chưa có thỏa thuận giảm giá nhóm với cơ sở.</p>';
+    else if (real) note += '<p>Giá <b>' + money(one.thatSum) + '/người</b> là <b>giá thật</b> theo phiếu ghi giá của cơ sở (06/12/2026), khách trả đúng giá niêm yết' +
+      (one.thatSum < one.perPerson ? '; phần còn lại (vé, ăn, đi lại) là giá minh họa' : '') + '. Chưa có thỏa thuận giảm giá nhóm với cơ sở nên chưa áp mức giảm từ ' + A.GROUP_MIN + ' người.</p>';
     else if (tour.nguonGia) note += '<p>' + esc(tour.nguonGia) + '.</p>';
     if (tour.daChay) note += '<p class="muted">' + esc(tour.daChay) + '</p>';
     const cards = same ? card(one, 0, 0, perBudget, ' · giá niêm yết', real ? 'Giá trọn gói' : 'Giá') : row.res.map((r, i) => card(r, i, bestIdx, perBudget)).join('');
     const html = budgetLine(rec) + '<p>' + (extraNote || '') + 'Mình gợi ý tour <b>' + esc(tour.name) + '</b> (' + dur(tour) + ') cho ' + slots.people + ' người' + (slots.from === 'hn' ? ', xuất phát từ Hà Nội' : '') + ':</p>' +
       '<ul>' + tour.highlights.map((h) => '<li>' + esc(h) + '</li>').join('') + '</ul>' + note +
       '<div class="opts">' + cards + '</div>' + more +
-      '<p class="muted" style="margin-top:8px">' + (real ? 'Dòng nào ghi «giá thật» là giá của cơ sở; giá đi lại là số minh họa.' : 'Giá là số minh họa.') + ' Chạm vào thẻ giá để xem chi tiết và nhận báo giá.</p>';
+      '<p class="muted" style="margin-top:8px">' + (real ? 'Dòng nào ghi «giá thật» là giá của cơ sở; dòng ghi «minh họa» là số giả định của đội.' : 'Giá là số minh họa.') + ' Chạm vào thẻ giá để xem chi tiết và nhận báo giá.</p>';
     const fbChip = window.FbLinks && window.FbLinks.count(tour.id) ? ['Nơi ở, link Facebook'] : [];
     botSay(html, () => { setChips((tour.program ? CHIPS_HH : CHIPS_AFTER).concat(fbChip)); if (then) then(); });
   }
@@ -285,7 +291,7 @@
       return '<div class="r"><span>' + esc(l.label) + tag + '</span><span>' + vnd(l.amount) + '</span></div>' + sub;
     }).join('');
     const top = b.lines.slice().sort((a, c) => c.amount - a.amount)[0];
-    let html = '<p>Chi phí tour <b>' + esc(row.tour.name) + '</b>, phương án <b>' + q.plan.label + '</b>, ' + n + ' người' + (q.from === 'hn' ? ', xuất phát từ Hà Nội' : '') + (q.real ? ' (giá thật theo phiếu ghi giá 06/12/2026 của cơ sở, trừ dòng di chuyển; tính cho <b>mỗi người</b>):</p>' : ' (giá minh họa, tính cho <b>mỗi người</b>):</p>') +
+    let html = '<p>Chi phí tour <b>' + esc(row.tour.name) + '</b>, phương án <b>' + q.plan.label + '</b>, ' + n + ' người' + (q.from === 'hn' ? ', xuất phát từ Hà Nội' : '') + (q.real ? ' (dòng ghi «giá thật» theo phiếu ghi giá 06/12/2026 của cơ sở, dòng ghi «minh họa» là số giả định; tính cho <b>mỗi người</b>):</p>' : ' (giá minh họa, tính cho <b>mỗi người</b>):</p>') +
       '<div class="heri-bang">' + rows + '<div class="r sum"><span>Cộng các khoản</span><span>' + vnd(b.subtotal) + '</span></div>' +
       (b.discount ? '<div class="r"><span>Giảm giá nhóm từ ' + A.GROUP_MIN + ' người (' + Math.round(A.GROUP_DISC * 100) + '%)</span><span>−' + vnd(b.discount) + '</span></div>' : '') +
       '<div class="r sum"><span>Khách trả (làm tròn lên nghìn đồng)</span><span>' + vnd(b.perPerson) + '/người</span></div>' +
@@ -349,7 +355,7 @@
       (stops.length > 1 ? '<p><b>Thứ tự điểm:</b> ' + esc(stops.join(' → ')) + '. ' + orderTxt + '</p><ul>' + legs + '</ul>' : '<p><b>Điểm đến:</b> ' + esc(stops.join(', ')) + '. Tour ở một điểm nên không có thứ tự điểm hay chặng đi lại bên trong.</p>' + (legs ? '<ul>' + legs + '</ul>' : '')) +
       '<p><b>Vì sao phương án này:</b> ' + planTxt + '</p>' +
       (others ? '<p><b>Vì sao chưa chọn tour khác:</b></p><ul>' + others + '</ul>' : '') +
-      '<p class="muted">' + (q.real ? 'Giá theo phiếu ghi giá thật 06/12/2026 của cơ sở (dòng đi lại là giá minh họa). ' : 'Giá là số minh họa. ') + 'CO₂ tính theo hệ số DESNZ (Anh) 2026 cùng giả định số khách trên xe của đội thi; Eco Score là điểm ước tính, chưa phải chứng nhận.</p>',
+      '<p class="muted">' + (q.real ? 'Dòng ghi «giá thật» theo phiếu ghi giá 06/12/2026 của cơ sở; dòng ghi «minh họa» là giá giả định. ' : 'Giá là số minh họa. ') + 'CO₂ tính theo hệ số DESNZ (Anh) 2026 cùng giả định số khách trên xe của đội thi; Eco Score là điểm ước tính, chưa phải chứng nhận.</p>',
     () => setChips(['Chi phí từng khoản', 'So sánh rẻ và xanh', 'Thêm làng nghề gần', 'Tour khác']));
   }
 
@@ -384,7 +390,7 @@
         '<p>Nhắn tên một điểm, ví dụ «Làng nghề gần Tràng An», để xem chi tiết và tour có sẵn.</p>';
     }
     if (named.some((s) => s.region === 'nam-dinh') || regionsIn(t).indexOf('nam-dinh') >= 0) {
-      html += '<p class="muted">Ở Nam Định, đội còn đến các làng nghề Hải Hậu (xe đay, chiếu cói, làm muối, đan lưới, kèn đồng, bánh nhãn, đúc nhôm, cau khô): xem ở mục Làng nghề. Tọa độ các làng này mới là ước chừng, chưa đo GPS, nên mình chưa tính khoảng cách tới điểm di sản. Đã có ba tour dựng sẵn: ' + (Eco.HH_TOURS || []).map(tourBtn).join(', ') + '.</p>';
+      html += '<p class="muted">Ở Nam Định, đội còn đến các làng nghề Hải Hậu (xe đay, chiếu cói, làm muối, đan lưới, kèn đồng, bánh nhãn, đúc nhôm, cau khô): xem ở mục Làng nghề. Tọa độ các làng này mới là ước chừng, chưa đo GPS, nên mình chưa tính khoảng cách tới điểm di sản. Đã có ' + SO_TOUR_HH() + ' tour dựng sẵn: ' + (Eco.HH_TOURS || []).map(tourBtn).join(', ') + '.</p>';
     }
     botSay(html + craftWhy(), () => setChips(ctx.tourId ? ['Thêm làng nghề gần', 'Vì sao gợi ý tour này?', 'Chi phí từng khoản', 'Tour khác'] : ['4 người đi 2 ngày thích làng nghề', 'Giới thiệu về Phủ Dầy', 'Eco Score là gì?']));
   }
@@ -416,7 +422,7 @@
   /* ---------- tour ở Hải Hậu và Eco host Trực Thắng ---------- */
   function hhTourLi(t) {
     const q = Eco.quote(t.id, 'tiet-kiem', t.group ? t.group.typical : 4, 'stop'), g = t.group;
-    return '<li>' + tourBtn(t) + ': ' + dur(t) + (g ? ', nhóm ' + g.min + '–' + g.max + ' khách (đề xuất)' : '') + ', ' + (q.real ? '<b>' + money(q.perPerson) + '/người, giá thật của cơ sở</b>' : 'từ ' + money(q.perPerson) + '/người (giá minh họa)') + '.</li>';
+    return '<li>' + tourBtn(t) + ': ' + dur(t) + (g ? ', nhóm ' + g.min + '–' + g.max + ' khách (đề xuất)' : '') + ', ' + (q.real ? '<b>' + money(q.perPerson) + '/người</b> (tiền ngủ là giá thật của cơ sở, các khoản khác minh họa)' : 'từ ' + money(q.perPerson) + '/người (giá minh họa)') + '.</li>';
   }
   /* nơi ở, ăn uống, tour tham khảo ở Ninh Bình có báo giá qua Facebook (js/lien-ket-facebook.js) */
   function fbReply() {
@@ -439,16 +445,16 @@
   function programReply() {
     const tour = ctx.tourId && Eco.tourById[ctx.tourId];
     if (!tour) { botSay(NEED_TOUR('xếp lịch')); return; }
-    if (!tour.program) { botSay('<p>Tour <b>' + esc(tour.name) + '</b> là tour di sản nhiều điểm, mình chưa xếp lịch theo giờ. Lịch theo giờ hiện có cho ba tour ở Hải Hậu và Eco host Trực Thắng: ' + (Eco.HH_TOURS || []).map(tourBtn).join(', ') + '.</p>'); return; }
-    botSay('<p>Chương trình gợi ý của <b>' + esc(tour.name) + '</b> (🟢 đã chạy thật ở buổi thử, ⚪ đội đề xuất):</p><ul>' +
+    if (!tour.program) { botSay('<p>Tour <b>' + esc(tour.name) + '</b> là tour di sản nhiều điểm, mình chưa xếp lịch theo giờ. Lịch theo giờ hiện có cho ' + SO_TOUR_HH() + ' tour ở Hải Hậu và Eco host Trực Thắng: ' + (Eco.HH_TOURS || []).map(tourBtn).join(', ') + '.</p>'); return; }
+    botSay('<p>Chương trình gợi ý của <b>' + esc(tour.name) + '</b> (' + (tour.program.some((p) => p.loai === 'da-chay') ? '🟢 đã chạy thật ở buổi thử, ' : '') + '⚪ đội đề xuất):</p><ul>' +
       tour.program.map((p) => '<li><b>' + esc(p.t) + '</b> ' + (p.loai === 'da-chay' ? '🟢 ' : '⚪ ') + esc(p.x) + '</li>').join('') + '</ul>' +
-      '<p class="muted">Giờ giấc và sức chứa là đề xuất của đội, chờ cơ sở xác nhận. Buổi thử ' + (tour.group && tour.group.typical === 5 ? 'ngày 06/12/2026 chạy từ 18h đến 21h' : 'ngày 08/12/2026 chạy từ 8h đến 9h') + '.</p>',
+      '<p class="muted">Giờ giấc và sức chứa là đề xuất của đội, chờ cơ sở xác nhận.' + (tour.video ? ' Tour có video giới thiệu ở mục Eco Score tour.' : '') + '</p>',
       () => setChips(['Chi phí từng khoản', 'Vì sao gợi ý tour này?', 'Quà đặc sản Hải Hậu', 'Tour khác']));
   }
   function listHH() {
-    botSay('<p>Heritage Go có <b>ba tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng</b>:</p><ul>' + (Eco.HH_TOURS || []).map(hhTourLi).join('') + '</ul>' +
-      '<p>Hai tour ở Eco host Trực Thắng dùng giá thật theo phiếu ghi giá của cơ sở (06/12/2026) và đã chạy thử với 5 khách (06/12) và 15 khách (08/12). Tour làng nghề dùng giá minh họa vì chưa có phiếu giá của từng làng. Chạm vào tên tour để xem báo giá.</p>',
-    () => setChips(['5 người làm nem nắm, nghe hát chèo', 'Đoàn 15 khách ở Trực Thắng', 'Một ngày làng nghề Hải Hậu', 'Quà đặc sản Hải Hậu']));
+    botSay('<p>Heritage Go có <b>' + SO_TOUR_HH() + ' tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng</b>:</p><ul>' + (Eco.HH_TOURS || []).map(hhTourLi).join('') + '</ul>' +
+      '<p>Tour 2 ngày 1 đêm có video giới thiệu; chỉ tiền ngủ ở Eco host Trực Thắng là giá thật theo phiếu ghi giá của cơ sở (06/12/2026), các khoản còn lại là giá minh họa. Tour làng nghề dùng giá minh họa vì chưa có phiếu giá của từng làng. Chạm vào tên tour để xem báo giá.</p>',
+    () => setChips(['4 người đi 2 ngày 1 đêm ở Trực Thắng', '3 người đi 1 ngày làng nghề Hải Hậu', 'Quà đặc sản Hải Hậu']));
   }
   function hhSiteReply(s) {
     const tours = (Eco.ALL_TOURS || []).filter((t) => t.stops.indexOf(s.id) >= 0);
@@ -465,7 +471,7 @@
     botSay('<p>Đặc sản có <b>giá thật</b> của các cơ sở đã ký xác nhận hợp tác (06/12/2026)' + (budget ? ', mỗi món không quá ' + money(budget) : '') + ':</p>' + note +
       '<ul>' + list.map((x) => '<li><b>' + esc(x.p.ten) + '</b> — ' + esc(x.ban.ten.replace(/\s*\(.*$/, '')) + ', ' + esc(x.ban.dia) + ': ' + price(x.p) + '</li>').join('') + '</ul>' +
       '<p class="muted">Giá theo phiếu ghi giá của cơ sở (06–08/12/2026). Món báo theo khoảng giá thì giá chốt khi cơ sở xác nhận đơn; chả, nem, giò, bánh chưng là hàng tươi nên chỉ giao gần hoặc tự đến lấy. Hàng của cơ sở chưa xác nhận hoặc giá chưa chắc thì mình chưa đưa vào. Đặt hàng ở mục <a href="#trang-cho-xanh">Chợ xanh</a>.</p>',
-    () => setChips(['Tour Hải Hậu có gì?', '5 người làm nem nắm, nghe hát chèo', 'Eco Score là gì?']));
+    () => setChips(['Tour Hải Hậu có gì?', '4 người đi 2 ngày 1 đêm ở Trực Thắng', 'Eco Score là gì?']));
   }
 
   /* ---------- hỏi đáp chung ---------- */
@@ -483,7 +489,7 @@
     '<li><b>So sánh phương án tiết kiệm và xanh:</b> giá, CO₂, Eco Score.</li>' +
     '<li><b>Tính chi phí từng khoản:</b> vé, ăn, ở, đi lại.</li>' +
     '<li><b>Giải thích vì sao đề xuất</b> hành trình đó.</li>' +
-    '<li><b>Tour ở Hải Hậu và Eco host Trực Thắng</b> (giá thật): “5 người làm nem nắm, nghe hát chèo”, “đoàn 15 khách”, “Quà đặc sản Hải Hậu”.</li>' +
+    '<li><b>Tour ở Hải Hậu và Eco host Trực Thắng</b> (có video, tiền ngủ giá thật): “4 người đi 2 ngày 1 đêm ở Trực Thắng”, “3 người đi 1 ngày làng nghề Hải Hậu”, “Quà đặc sản Hải Hậu”.</li>' +
     '<li><b>Nơi ở và ăn uống ở Ninh Bình</b> có báo giá qua Facebook: “Link Facebook homestay Ninh Bình”.</li></ul>' +
     '<p>Mình cũng giới thiệu điểm di sản (“Giới thiệu về Tràng An”) và giải thích Eco Score, CO₂.</p>';
 
@@ -492,7 +498,7 @@
     if (/co2|phat thai/.test(t)) return '<p>CO₂ trong ứng dụng là số ước tính, chưa đo thực tế, tính theo bộ hệ số DESNZ (Anh) năm 2026 cộng giả định số khách trên xe của đội thi. Mỗi phương án được so với hai mốc cùng quãng đường là ô tô riêng và xe khách, và nói rõ phương án của bạn thấp hơn hay cao hơn mốc đó. Xem số cụ thể ở mục <a href="#trang-eco-score-tour">Eco Score tour</a>.</p>';
     return null;
   }
-  const PRICE_INFO = () => '<p>Giá mỗi người gồm: vé và trải nghiệm tại điểm, ăn đặc sản, lưu trú (nếu đi nhiều ngày), di chuyển; không phụ thu thêm (phí nền tảng ' + Math.round((A.COMMISSION + A.FEE) * 100) + '% do đối tác trả). Nhóm từ ' + A.GROUP_MIN + ' người được giảm ' + Math.round(A.GROUP_DISC * 100) + '%. Giá trong bản demo là minh họa, trừ hai tour ở Eco host Trực Thắng dùng giá thật theo phiếu ghi giá của cơ sở (06/12/2026), không giảm giá nhóm.</p><p>Cho mình biết số người, số ngày hoặc tên tour, mình sẽ tách từng khoản cho bạn.</p>';
+  const PRICE_INFO = () => '<p>Giá mỗi người gồm: vé và trải nghiệm tại điểm, ăn đặc sản, lưu trú (nếu đi nhiều ngày), di chuyển; không phụ thu thêm (phí nền tảng ' + Math.round((A.COMMISSION + A.FEE) * 100) + '% do đối tác trả). Nhóm từ ' + A.GROUP_MIN + ' người được giảm ' + Math.round(A.GROUP_DISC * 100) + '%. Giá trong bản demo là minh họa, riêng tiền ngủ ở Eco host Trực Thắng (tour 2 ngày 1 đêm) là giá thật theo phiếu ghi giá của cơ sở (06/12/2026), không giảm giá nhóm.</p><p>Cho mình biết số người, số ngày hoặc tên tour, mình sẽ tách từng khoản cho bạn.</p>';
   const NEED_TOUR = (what) => '<p>Mình chưa gợi ý hành trình nào để ' + what + '. Bạn cho mình <b>số người, số ngày, ngân sách và sở thích</b> (ví dụ “4 người đi 2 ngày thích làng nghề, 6 triệu”), rồi hỏi lại nhé.</p>';
 
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -517,7 +523,7 @@
     if ((RE.fb.test(t) || (/homestay|o lai|nha nghi/.test(t) && /ninh binh|tam coc|trang an|bai dinh|cuc phuong/.test(t))) && !found.people && !found.days && !found.budget && !found.tour) { undo(); fbReply(); return; }
     if (RE.program.test(t) && !found.people && !found.days && !found.budget && !found.tour) { undo(); programReply(); return; }
     if (RE.gift.test(t) && !found.people && !found.days && !found.tour && !RE.cost.test(t)) { const bud = found.budget ? slots.budget : null; undo(); giftReply(bud); return; }
-    const isHHtopic = slots.want.some((w) => ['vung-hai-hau', 'hai-hau', 'truc-thang', 'nem-nam', 'hat-cheo'].indexOf(w) >= 0);
+    const isHHtopic = slots.want.some((w) => ['vung-hai-hau', 'hai-hau', 'truc-thang', 'nem-nam', 'hat-cheo', 'ken-dong', 'nha-tho'].indexOf(w) >= 0);
     if (found.want && isHHtopic && RE.listHH.test(t) && !found.people && !found.days && !found.budget && !found.tour) { undo(); listHH(); return; }
 
     const pk = pairKind(t, found);
@@ -572,6 +578,6 @@
     }
   });
 
-  botSay('<p>Xin chào! Mình là <b>Heri</b>, trợ lí ảo của Heritage Go (bản demo). Cho mình biết <b>số người, số ngày, ngân sách và sở thích</b> — mình chọn tour xanh, tính chi phí từng khoản và giải thích vì sao đề xuất. Mình cũng ghép điểm di sản với làng nghề gần nhau, so sánh phương án tiết kiệm với xanh, và tư vấn ba tour ở Hải Hậu và Eco host Trực Thắng (giá thật).</p>',
-    () => setChips(['6 triệu cho 4 người đi 2 ngày thích làng nghề', '5 người làm nem nắm, nghe hát chèo', 'Đoàn 15 khách ở Trực Thắng', 'Quà đặc sản Hải Hậu', 'Làng nghề gần Tràng An', 'Eco Score là gì?']), 200);
+  botSay('<p>Xin chào! Mình là <b>Heri</b>, trợ lí ảo của Heritage Go (bản demo). Cho mình biết <b>số người, số ngày, ngân sách và sở thích</b> — mình chọn tour xanh, tính chi phí từng khoản và giải thích vì sao đề xuất. Mình cũng ghép điểm di sản với làng nghề gần nhau, so sánh phương án tiết kiệm với xanh, và tư vấn hai tour ở Hải Hậu và Eco host Trực Thắng (có video giới thiệu).</p>',
+    () => setChips(['6 triệu cho 4 người đi 2 ngày thích làng nghề', '4 người đi 2 ngày 1 đêm ở Trực Thắng', '3 người đi 1 ngày làng nghề Hải Hậu', 'Quà đặc sản Hải Hậu', 'Làng nghề gần Tràng An', 'Eco Score là gì?']), 200);
 })();

@@ -24,10 +24,10 @@
   <!-- phông chữ và Leaflet 1.9.4 (BSD-2) chép vào máy: chạy không cần mạng -->
   <link rel="stylesheet" href="thu-vien/phong-chu/phong-chu.css">
   <link rel="stylesheet" href="thu-vien/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=20261222a">
+  <link rel="stylesheet" href="css/style.css?v=20261222b">
   <link rel="stylesheet" href="css/lang-nghe.css?v=20261219a">
   <link rel="stylesheet" href="css/home.css?v=20261222a">
-  <link rel="stylesheet" href="css/trang.css?v=20261222a">
+  <link rel="stylesheet" href="css/trang.css?v=20261222d">
   <link rel="stylesheet" href="css/cho-xanh.css?v=20261212c">
   <link rel="stylesheet" href="css/cam-ket.css?v=20261205i">
   <link rel="stylesheet" href="css/don-hang.css?v=20261211a">
@@ -177,7 +177,7 @@
           <p class="est-hint">Bấm vào một tour để xem điểm Eco Score, video hành trình và báo giá của tour đó.</p>
           <div class="tour-cards" id="tour-cards" role="group" aria-label="Chọn tour"></div>
           <h4 class="est-sub" id="est-hh-h">Tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng</h4>
-          <p class="est-hint">Ba tour mới: hai tour ở Eco host Trực Thắng (nhóm nhỏ 5 khách và đoàn 15 khách) dùng <b>giá thật</b> theo phiếu của cơ sở; tour làng nghề Hải Hậu dùng giá minh họa vì chưa có phiếu giá của từng làng.</p>
+          <p class="est-hint">Hai tour ở Hải Hậu: tour <b>2 ngày 1 đêm</b> ở Eco host Trực Thắng có video giới thiệu và tiền ngủ là <b>giá thật</b> theo phiếu của cơ sở (các khoản khác là giá minh họa); tour một ngày làng nghề Hải Hậu dùng giá minh họa vì chưa có phiếu giá của từng làng.</p>
           <div class="tour-cards" id="tour-cards-hh" role="group" aria-label="Chọn tour trải nghiệm Hải Hậu"></div>
           <div class="est-result" id="est-result" hidden>
             <div id="est-eco"></div>
@@ -189,6 +189,7 @@
                   <div class="tv-prog" id="tv-prog" role="progressbar" aria-label="Tiến trình video"><i id="tv-fill"></i></div>
                   <span class="tv-time" id="tv-time"></span>
                   <button class="tv-btn" id="tv-replay" type="button" aria-label="Xem lại từ đầu">↺</button>
+                  <button class="tv-btn" id="tv-fxbtn" type="button" aria-pressed="true" aria-label="Hiệu ứng chuyển cảnh và lia máy: đang bật, bấm để tắt" title="Hiệu ứng chuyển cảnh và lia máy">✨</button>
                 </div>
               </div>
               <aside class="tv-info">
@@ -653,25 +654,26 @@
   <script src="thu-vien/leaflet/leaflet.js"></script>
   <script src="js/data.js?v=20261031e"></script>
   <script src="js/anh-360.js?v=20261031e"></script>
-  <script src="js/hai-hau.js?v=20261222a"></script>
+  <script src="js/hai-hau.js?v=20261222b"></script>
   <script src="js/tours.js?v=20261212b"></script>
   <script src="js/scenes.js?v=20261031e"></script>
-  <script src="js/pano.js?v=20261031e"></script>
+  <script src="js/pano.js?v=20261222b"></script>
+  <script src="js/cam-360.js?v=20261222c"></script>
   <script src="js/ban-do-nen.js?v=20261031f"></script>
   <script src="js/app.js?v=20261222a"></script>
-  <script src="js/tour-video.js?v=20261222a"></script>
-  <script src="js/eco-score-data.js?v=20261212b"></script>
+  <script src="js/tour-video.js?v=20261222d"></script>
+  <script src="js/eco-score-data.js?v=20261222b"></script>
   <script src="js/eco-score.js?v=20261212b"></script>
   <script src="js/lien-ket-facebook.js?v=20261222a"></script>
-  <script src="js/tour-ui.js?v=20261212c"></script>
-  <script src="js/cho-xanh-data.js?v=20261212d"></script>
+  <script src="js/tour-ui.js?v=20261222b"></script>
+  <script src="js/cho-xanh-data.js?v=20261222b"></script>
   <script src="js/cho-xanh.js?v=20261222a"></script>
   <script src="js/don-hang.js?v=20261222a"></script>
   <script src="js/hang-cua-toi.js?v=20261222a"></script>
   <script src="js/luot-xem.js?v=20261211b"></script>
   <script src="js/cam-ket.js?v=20261212b"></script>
   <script src="js/heri-tu-van.js?v=20261212b"></script>
-  <script src="js/assistant.js?v=20261222a"></script>
+  <script src="js/assistant.js?v=20261222b"></script>
   <script src="js/lang-nghe.js?v=20261205d"></script>
   <script src="js/eco-home.js?v=20261205h"></script>
   <script src="js/ban-do-so.js?v=20261031e"></script>

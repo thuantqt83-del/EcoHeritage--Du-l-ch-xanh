@@ -480,6 +480,7 @@ dialog::backdrop { background: rgba(4, 40, 50, .62); backdrop-filter: blur(3px);
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* trừ khung video hành trình (.tv-stage): chuyển động là nội dung của video, khách tắt được bằng nút ✨ trên thanh video (22/12/2026) */
+  *:not(.tv-stage):not(.tv-stage *), *:not(.tv-stage):not(.tv-stage *)::before, *:not(.tv-stage):not(.tv-stage *)::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }

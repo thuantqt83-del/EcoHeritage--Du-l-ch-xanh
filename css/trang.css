@@ -79,13 +79,12 @@
 .tv-next img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .tv-next figcaption { padding: 3px 6px; font: 700 10px var(--font); color: #0b3a2c; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @keyframes tv-next { 0% { opacity: 0; transform: translateX(120%) rotate(4deg); } 14%, 84% { opacity: 1; transform: translateX(0) rotate(-2deg); } 100% { opacity: 0; transform: translateX(0) rotate(-2deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .tv-collage i, .tv-collage i:nth-child(even) { animation: none; opacity: 1; transform: skewX(-9deg); }
-  .tv-collage img { animation: none; transform: skewX(9deg); }
-  .tv-bg.kb, .tv-bg.kb2, .tv-bg.kb3, .tv-bg.kb4, .tv-glow, .tv-sweep, .tv-dust b, .tv-next { animation: none; }
-  .tv-sweep, .tv-dust, .tv-glow { display: none; }
-  .tv-next { display: none; }
-}
+/* nút ✨ «Hiệu ứng» ở thanh video: tắt thì khung video đứng yên hơn (không chuyển cảnh, không lia máy). Mặc định BẬT, không theo cài đặt «giảm chuyển động» của máy vì chuyển động là nội dung của video */
+.tv-stage.calm .tv-collage i, .tv-stage.calm .tv-collage i:nth-child(even) { animation: none; opacity: 1; transform: skewX(-9deg); }
+.tv-stage.calm .tv-collage img { animation: none; transform: skewX(9deg); }
+.tv-stage.calm .tv-bg.kb, .tv-stage.calm .tv-bg.kb2, .tv-stage.calm .tv-bg.kb3, .tv-stage.calm .tv-bg.kb4, .tv-stage.calm .tv-glow, .tv-stage.calm .tv-sweep, .tv-stage.calm .tv-dust b, .tv-stage.calm .tv-next { animation: none; }
+.tv-stage.calm .tv-sweep, .tv-stage.calm .tv-dust, .tv-stage.calm .tv-glow, .tv-stage.calm .tv-next, .tv-stage.calm .tv-fx { display: none; }
+.tv-btn[aria-pressed="false"] { opacity: .55; }
 .tv-credit { position: absolute; top: 10px; right: 10px; font: 600 10.5px var(--font); background: rgba(0, 0, 0, .45); border-radius: 6px; padding: 2px 8px; }
 .tv-title { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 6px; padding: 20px; }
 .tv-title small { font: 700 11px var(--font); letter-spacing: .2em; text-transform: uppercase; color: #cfe8c4; }
@@ -488,3 +487,52 @@ main.vao-trai { animation: trTrai .5s cubic-bezier(.22, .8, .3, 1); }
 .tv-fb-box small { font: 600 11px var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
 .tv-fb-box summary small { display: block; margin-top: 2px; }
 .tv-fb-box .note { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-2); }
+
+/* ---------- video hành trình 22/12/2026: máy quay lia trong ảnh 360°, chữ nhãn theo lời bình, video thật của tour ---------- */
+.tv-pano { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
+.tv-pano.on { opacity: 1; }
+.tv-pano .pano-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; cursor: inherit; }
+.tv-pano .pano-hs { display: none; }
+.tv-cap { position: absolute; z-index: 2; top: 14px; left: 14px; max-width: 62%; padding: 6px 14px 6px 12px; border-radius: 999px; background: rgba(8, 40, 30, .66); color: #fff; font: 700 13px/1.3 var(--font);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(-6px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+.tv-cap::before { content: "◉ "; color: var(--gold); }
+.tv-cap.on { opacity: 1; transform: none; }
+.tv-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.tv-vid-err { position: absolute; z-index: 4; left: 12px; right: 12px; bottom: 56px; margin: 0; padding: 8px 12px; border-radius: 8px; background: rgba(120, 30, 20, .88); color: #fff; font: 600 12.5px/1.4 var(--font); }
+@media (max-width: 640px) { .tv-cap { top: 8px; left: 8px; font-size: 12px; } }
+
+/* ---------- chuyển cảnh giữa các điểm dừng (22/12/2026): quét sáng, lùi ra rồi zoom vào, mờ chuyển động, mở vòng tròn, xoay vào ---------- */
+.tv-frame[class*="tr-"] { transition: none; will-change: transform, opacity, clip-path, filter; }
+.tv-frame[class*="tr-"].in { opacity: 1; }
+.tv-frame[class*="tr-"].out { opacity: 1; }
+.tv-stage.paused .tv-frame[class*="tr-"] { animation-play-state: running !important; }   /* chuyển cảnh ngắn, cho chạy nốt kể cả khi vừa bấm tạm dừng */
+.tv-frame.tr-quet.in { animation: trin-quet 1.15s cubic-bezier(.55, .05, .3, 1) both; }
+.tv-frame.tr-quet.out { animation: trout-quet 1.15s linear both; }
+.tv-frame.tr-lui.in { animation: trin-lui 1.2s cubic-bezier(.2, .7, .2, 1) both; }
+.tv-frame.tr-lui.out { animation: trout-lui 1.2s ease-in both; }
+.tv-frame.tr-truot.in { animation: trin-truot 1.1s cubic-bezier(.2, .8, .2, 1) both; }
+.tv-frame.tr-truot.out { animation: trout-truot 1.1s ease-in both; }
+.tv-frame.tr-mat.in { animation: trin-mat 1.15s cubic-bezier(.55, .05, .3, 1) both; }
+.tv-frame.tr-mat.out { animation: trout-mat 1.15s ease-in both; }
+.tv-frame.tr-xoay.in { animation: trin-xoay 1.2s cubic-bezier(.2, .7, .2, 1) both; }
+.tv-frame.tr-xoay.out { animation: trout-xoay 1.2s ease-in both; }
+@keyframes trin-quet { from { clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%); } to { clip-path: polygon(0 0, 125% 0, 105% 100%, 0 100%); } }
+@keyframes trout-quet { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes trin-lui { 0% { opacity: 0; transform: scale(1.55); filter: blur(12px) brightness(1.7); } 30% { opacity: 0; } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes trout-lui { 0% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: scale(.76); filter: blur(10px); } }
+@keyframes trin-truot { 0% { opacity: 0; transform: translateX(34%) skewX(-9deg); filter: blur(16px); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes trout-truot { 0% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateX(-28%) skewX(9deg); filter: blur(16px); } }
+@keyframes trin-mat { 0% { clip-path: circle(0% at 50% 50%); filter: brightness(2.4); } 100% { clip-path: circle(80% at 50% 50%); filter: none; } }
+@keyframes trout-mat { 0% { opacity: 1; transform: none; filter: none; } 100% { opacity: 1; transform: scale(1.1); filter: brightness(.4); } }
+@keyframes trin-xoay { 0% { opacity: 0; transform: rotate(-8deg) scale(1.42); filter: blur(9px); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes trout-xoay { 0% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: rotate(7deg) scale(.84); filter: blur(7px); } }
+/* lớp ánh sáng đặt trên cùng của khung video trong lúc chuyển cảnh */
+.tv-fx { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.tv-fx-quet::before { content: ""; position: absolute; top: -8%; bottom: -8%; left: -18%; width: 15%; transform: skewX(-19.6deg); filter: blur(3px);
+  background: linear-gradient(90deg, rgba(255, 240, 190, 0), rgba(255, 246, 214, .95) 50%, rgba(255, 240, 190, 0)); box-shadow: 0 0 46px 18px rgba(255, 232, 160, .55); animation: fx-quet 1.15s cubic-bezier(.55, .05, .3, 1) both; }
+@keyframes fx-quet { to { left: 107%; } }
+.tv-fx-lui::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255, 244, 205, .9), rgba(255, 244, 205, 0) 62%); opacity: 0; animation: fx-lui 1.2s ease-out both; }
+@keyframes fx-lui { 0% { opacity: 0; transform: scale(.4); } 38% { opacity: .85; } 100% { opacity: 0; transform: scale(1.5); } }
+.tv-fx-mat::before { content: ""; position: absolute; inset: 0; margin: auto; width: 12%; aspect-ratio: 1 / 1; border-radius: 50%; border: 2px solid rgba(255, 244, 205, .95);
+  box-shadow: 0 0 30px 8px rgba(255, 232, 160, .6), inset 0 0 24px 4px rgba(255, 232, 160, .5); animation: fx-mat 1.15s cubic-bezier(.55, .05, .3, 1) both; }
+@keyframes fx-mat { 0% { transform: scale(.02); opacity: 1; } 85% { opacity: .9; } 100% { transform: scale(10.8); opacity: 0; } }

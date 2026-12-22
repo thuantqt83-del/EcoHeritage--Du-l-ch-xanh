@@ -1,4 +1,9 @@
-/* Ba tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng (nạp 12/12/2026, trước tours.js).
+/* Hai tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng (nạp 12/12/2026, trước tours.js).
+ *
+ * 22/12/2026 (sếp dặn): GIỮ tour một ngày làng nghề Hải Hậu; BỎ hai tour «Nem nắm và hát chèo» (nhóm 5 khách, đoàn 15 khách; bản cũ nằm ở commit 275fdaf trên GitHub);
+ * THÊM tour 2 ngày 1 đêm «48 giờ sống chậm và chạm di sản» có video thật (assets/video/tour-2n1d-truc-thang.mp4, 90,7 giây, đội dựng từ cảnh quay thực địa):
+ * Eco host Trực Thắng → nhà thờ Hưng Nghĩa → làng kèn đồng Phạm Pháo → nhà thờ đổ Hải Lý. Chữ trong tour lấy theo lời đọc của chính video.
+ * Giá chỉ có TIỀN NGỦ là giá thật (phiếu 06/12/2026); vé, ăn, đi lại là giá minh họa. Tọa độ ba điểm mới ước chừng cho quãng Trực Thắng – Hưng Nghĩa khoảng 7 km như video nói.
  *
  * NGUỒN SỐ LIỆU THẬT: bộ «Thư hợp tác.pdf» (thư xác nhận 03, phiếu thông tin 02, phiếu ghi giá thật 09, biên bản buổi thử M1/M2) của đội,
  * ký ngày 06/12/2026 và 08/12/2026. Giá Eco host Trực Thắng đọc từ Phiếu ghi giá thật ngày 06/12/2026 (người báo giá: chủ cơ sở):
@@ -18,12 +23,24 @@
   const NGUON_TT = 'Phiếu ghi giá thật tại cơ sở, ngày 06/12/2026 (' + TT + ')';
 
   global.HERITAGE_HH = [
-    { id: 'hh-truc-thang', name: TT + ' (Xóm 4, thôn Quyết Thắng, xã Minh Thái)', short: TT, region: 'nam-dinh', themes: ['lang-nghe'],
-      lat: 20.27, lng: 106.29, gps: false, cost: 170000,
-      blurb: 'Homestay đối tác của Heritage Go: khách ở lại một đêm, làm nem nắm, nghe hát chèo và hát văn, đạp xe quanh làng. Đã ký thư xác nhận hợp tác ngày 06/12/2026.',
+    { id: 'hh-truc-thang', name: TT + ' (Xóm 4, thôn Quyết Thắng, xã Minh Thái)', short: TT, region: 'nam-dinh', themes: ['thien-nhien'],
+      lat: 20.27, lng: 106.29, gps: false, cost: 0, img: 'assets/bia-video/truc-thang.webp', imgLabel: 'Khung hình video của đội',
+      blurb: 'Homestay đối tác của Heritage Go: khu nhà gạch đỏ, vườn cây và ao cá yên bình, khách ở lại một đêm để nạp năng lượng. Đã ký thư xác nhận hợp tác ngày 06/12/2026.',
       scene: { sky: 'day', terrain: 'flat', ground: 'paddy', seed: 31, landmarks: [
-        { kind: 'house', x: 0.5, s: 1.1, label: 'Nhà chủ cơ sở', text: 'Nơi khách nhận phòng, ăn cơm cùng gia đình và học làm nem nắm.' },
-        { kind: 'tree', x: 0.2, s: 0.9, label: 'Sân vườn', text: 'Sân vườn thôn quê, nơi diễn ra buổi nghe hát chèo, hát văn buổi tối.' }] } },
+        { kind: 'house', x: 0.5, s: 1.1, label: 'Nhà chủ cơ sở', text: 'Nơi khách nhận phòng, ăn cơm cùng gia đình.' },
+        { kind: 'tree', x: 0.2, s: 0.9, label: 'Sân vườn', text: 'Sân vườn thôn quê giữa vườn cây và ao cá.' }] } },
+    { id: 'hh-nha-tho-hung-nghia', name: 'Nhà thờ Hưng Nghĩa (xã Hải Hưng, Hải Hậu)', short: 'Nhà thờ Hưng Nghĩa', region: 'nam-dinh', themes: ['tam-linh'],
+      lat: 20.23, lng: 106.27, gps: false, cost: 0, img: 'assets/bia-video/nha-tho-hung-nghia.webp', imgLabel: 'Khung hình video của đội',
+      blurb: 'Nhà thờ kiến trúc cổ kính nổi bật giữa miền quê Hải Hậu, Nam Định, cách Eco host Trực Thắng khoảng 7 km.',
+      scene: { sky: 'day', terrain: 'flat', ground: 'land', seed: 45, landmarks: [{ kind: 'hall', x: 0.5, s: 1.1, label: 'Nhà thờ', text: 'Kiến trúc cổ kính giữa miền quê.' }] } },
+    { id: 'hh-ken-dong', name: 'Làng kèn đồng Phạm Pháo (Hải Minh, Hải Hậu)', short: 'Kèn đồng Phạm Pháo', region: 'nam-dinh', themes: ['lang-nghe'],
+      lat: 20.085, lng: 106.285, gps: false, cost: 60000, img: 'assets/bia-video/ken-dong.webp', imgLabel: 'Khung hình video học sinh quay',
+      blurb: 'Những tấm đồng thô được gò tay tỉ mỉ thành chiếc kèn, chuẩn từng nốt nhạc; khách vào tận xưởng nghe chuyện cùng nghệ nhân, xem quy trình chế tác và tự thổi một nốt nhạc.',
+      scene: { sky: 'day', terrain: 'flat', ground: 'land', seed: 46, landmarks: [{ kind: 'house', x: 0.5, s: 1, label: 'Xưởng kèn', text: 'Kèn đồng gò tay từng chiếc.' }] } },
+    { id: 'hh-nha-tho-do', name: 'Nhà thờ đổ Hải Lý (xã Hải Lý, Hải Hậu)', short: 'Nhà thờ đổ Hải Lý', region: 'nam-dinh', themes: ['tam-linh'],
+      lat: 20.0, lng: 106.34, gps: false, cost: 0, img: 'assets/bia-video/nha-tho-do-hai-ly.webp', imgLabel: 'Khung hình video của đội',
+      blurb: 'Công trình cổ kính nhuốm màu thời gian bên bờ biển, níu giữ câu chuyện về cuộc sống và sức mạnh bền bỉ của người dân vùng biển trước sóng gió.',
+      scene: { sky: 'day', terrain: 'flat', ground: 'land', seed: 47, landmarks: [{ kind: 'hall', x: 0.5, s: 1.1, label: 'Tháp nhà thờ', text: 'Tháp nhà thờ đứng bên bờ biển.' }] } },
     { id: 'hh-dong-cuong', name: 'Làng bánh nhãn Đông Cường (Hải Hậu)', short: 'Bánh nhãn Đông Cường', region: 'nam-dinh', themes: ['lang-nghe'],
       lat: 20.105, lng: 106.25, gps: false, cost: 100000, img: 'assets/bia-video/banh-nhan.webp', imgLabel: 'Khung hình video học sinh quay',
       blurb: 'Xem bột nếp trộn trứng, viên tròn, chiên và áo đường thành bánh nhãn, món quà quê của Hải Hậu.',
@@ -42,43 +59,26 @@
       scene: { sky: 'day', terrain: 'flat', ground: 'salt', seed: 44, landmarks: [{ kind: 'house', x: 0.5, s: 1, label: 'Chòi muối', text: 'Muối gom vào kho khô thoáng.' }] } }
   ];
 
-  /* Dòng giá mỗi người. src: 'that' = giá thật của cơ sở; 'minh-hoa' = giá giả định của đội, chưa có phiếu giá */
-  const GIA_TT = [
-    { key: 'site', label: 'Trải nghiệm (làm nem nắm 70.000, nghe hát chèo và hát văn 100.000)', per: 170000, src: 'that', nguon: NGUON_TT },
-    { key: 'meal', label: 'Ăn uống (sáng 80.000, trưa 250.000, tối 250.000)', per: 580000, src: 'that', nguon: NGUON_TT },
-    { key: 'lodging', label: 'Ngủ 1 đêm (phòng đôi, 2 người)', per: 400000, src: 'that', nguon: NGUON_TT },
-    { key: 'bike', label: 'Thuê xe đạp', per: 50000, src: 'that', nguon: NGUON_TT }
+  /* Dòng giá mỗi người. src: 'that' = giá thật của cơ sở; 'minh-hoa' = giá giả định của đội, chưa có phiếu giá. Tour 2N1Đ chỉ có tiền ngủ là giá thật. */
+  const GIA_NGU = [
+    { key: 'lodging', label: 'Ngủ 1 đêm tại ' + TT + ' (phòng đôi, 2 người)', per: 400000, src: 'that', nguon: NGUON_TT }
   ];
-  const COMMON = { days: 1, nights: 1, dur: '1 ngày 1 đêm', region: 'nam-dinh', themes: ['lang-nghe'], stops: ['hh-truc-thang'], noTrain: true, accessKm: 110,
-    tags: ['hat-cheo', 'nem-nam', 'homestay', 'am-thuc', 'nong-thon', 'trai-nghiem', 'truc-thang', 'vung-hai-hau'] };
 
   global.HH_TOURS = [
-    Object.assign({}, COMMON, {
-      id: 'hh-truc-thang-5', name: 'Nem nắm và hát chèo, nhóm nhỏ 5 khách', group: { min: 2, max: 8, typical: 5 },
-      tagline: 'Một ngày một đêm ở ' + TT + ': ăn cơm cùng chủ nhà, tự tay làm nem nắm, nghe hát chèo và hát văn',
-      highlights: ['Ở lại homestay một đêm, ăn ba bữa với chủ nhà', 'Tự tay làm nem nắm, gói và nếm tại chỗ', 'Nghe hát chèo, hát văn ngay trong sân nhà', 'Đạp xe quanh thôn Quyết Thắng'],
-      daChay: 'Đã chạy thử thật ngày 06/12/2026 với 5 khách (18h–21h), cả 5 khách đặt chỗ qua ứng dụng.',
+    { id: 'hh-48-gio', name: '48 giờ sống chậm và chạm di sản', days: 2, nights: 1, dur: '2 ngày 1 đêm', region: 'nam-dinh', themes: ['lang-nghe', 'tam-linh'],
+      stops: ['hh-truc-thang', 'hh-nha-tho-hung-nghia', 'hh-ken-dong', 'hh-nha-tho-do'], noTrain: true, accessKm: 110,
+      tags: ['homestay', 'truc-thang', 'vung-hai-hau', 'ken-dong', 'nha-tho', 'nong-thon', 'trai-nghiem'],
+      tagline: 'Hai ngày một đêm ở Hải Hậu: ở Eco host Trực Thắng, nhà thờ Hưng Nghĩa, làng kèn đồng Phạm Pháo, nhà thờ đổ Hải Lý',
+      highlights: ['Ở lại Eco host Trực Thắng một đêm: nhà gạch đỏ, vườn cây, ao cá yên bình', 'Nhà thờ Hưng Nghĩa, kiến trúc cổ kính giữa miền quê Hải Hậu (cách Trực Thắng khoảng 7 km)', 'Vào xưởng làng kèn đồng Phạm Pháo, nghe nghệ nhân kể chuyện, xem chế tác và tự thổi một nốt nhạc', 'Dừng chân ở nhà thờ đổ Hải Lý bên bờ biển'],
+      daChay: 'Video giới thiệu tour (khoảng 1 phút 30 giây) dựng từ cảnh quay thực địa của đội. Tour chưa chạy thử với khách: chỉ tiền ngủ là giá thật theo phiếu 06/12/2026; vé, ăn, đi lại là giá minh họa; tọa độ điểm dừng là ước chừng.',
+      video: { src: 'assets/video/tour-2n1d-truc-thang.mp4', poster: 'assets/video/tour-2n1d-truc-thang.webp', dur: 90.7 },
       program: [
-        { t: '16:30', x: 'Đón khách, nhận phòng, uống trà làm quen chủ nhà', loai: 'de-xuat' },
-        { t: '17:15', x: 'Đạp xe quanh thôn (xe đạp thuê trong giá)', loai: 'de-xuat' },
-        { t: '18:00', x: 'Ăn tối cùng gia đình', loai: 'de-xuat' },
-        { t: '19:00', x: 'Làm nem nắm cùng chủ nhà', loai: 'da-chay' },
-        { t: '20:00', x: 'Nghe hát chèo, hát văn đến khoảng 21:00', loai: 'da-chay' },
-        { t: 'Hôm sau', x: 'Ăn sáng, trả phòng; trưa ăn cơm nếu ở lại thêm', loai: 'de-xuat' }],
-      real: { noGroupDisc: true, lines: GIA_TT, nguon: NGUON_TT } }),
-    Object.assign({}, COMMON, {
-      id: 'hh-truc-thang-15', name: 'Đoàn 15 khách, ba trạm luân phiên', group: { min: 10, max: 20, typical: 15 },
-      tagline: 'Đoàn đông ở ' + TT + ': chia ba nhóm, luân phiên làm nem nắm, nghe hát chèo, nghe hát văn',
-      highlights: ['Chia đoàn thành ba nhóm nhỏ, luân phiên ba trạm trải nghiệm', 'Mỗi nhóm làm nem nắm cùng một người hướng dẫn của cơ sở', 'Hợp đoàn bạn bè, câu lạc bộ, lớp học, hội ảnh', 'Ăn ba bữa và ngủ lại một đêm tại cơ sở'],
-      daChay: 'Đã chạy thử thật ngày 08/12/2026 với 15 khách (8h–9h, một đoàn hội nhiếp ảnh ở Hà Nội), cả 15 khách đặt chỗ qua ứng dụng.',
-      program: [
-        { t: '07:30', x: 'Đón đoàn, ăn sáng', loai: 'de-xuat' },
-        { t: '08:00', x: 'Chia 3 nhóm (khoảng 5 người): làm nem nắm, nghe hát chèo, nghe hát văn', loai: 'da-chay' },
-        { t: '08:30', x: 'Đổi trạm lần một (đề xuất mỗi trạm 25–30 phút; buổi thật chỉ chạy trong 1 giờ)', loai: 'de-xuat' },
-        { t: '09:30', x: 'Đổi trạm lần hai, rồi chụp ảnh, đạp xe quanh thôn', loai: 'de-xuat' },
-        { t: '12:00', x: 'Ăn trưa cả đoàn', loai: 'de-xuat' },
-        { t: 'Tối', x: 'Ăn tối, ngủ lại (xếp phòng đôi); sáng hôm sau ăn sáng, trả phòng', loai: 'de-xuat' }],
-      real: { noGroupDisc: true, lines: GIA_TT, nguon: NGUON_TT } }),
+        { t: 'Ngày 1', x: 'Đến Eco host Trực Thắng, nhận phòng, thư giãn giữa nhà gạch đỏ, vườn cây và ao cá', loai: 'de-xuat' },
+        { t: 'Ngày 1', x: 'Đi khoảng 7 km tới nhà thờ Hưng Nghĩa, ngắm kiến trúc cổ kính giữa miền quê Hải Hậu', loai: 'de-xuat' },
+        { t: 'Ngày 1 · tối', x: 'Về nghỉ đêm tại Eco host Trực Thắng', loai: 'de-xuat' },
+        { t: 'Ngày 2 · sáng', x: 'Làng kèn đồng Phạm Pháo: vào xưởng, nghe nghệ nhân kể chuyện, xem chế tác, tự thổi một nốt nhạc', loai: 'de-xuat' },
+        { t: 'Ngày 2 · chiều', x: 'Điểm cuối: nhà thờ đổ Hải Lý bên bờ biển', loai: 'de-xuat' }],
+      real: { noGroupDisc: true, partial: true, lines: GIA_NGU, nguon: NGUON_TT } },   // partial: chỉ tiền ngủ là giá thật, giao diện ghi rõ
     { id: 'hh-lang-nghe-hai-hau', name: 'Một ngày làng nghề Hải Hậu', days: 1, nights: 0, dur: '1 ngày', region: 'nam-dinh', themes: ['lang-nghe'],
       stops: ['hh-dong-cuong', 'hh-giap-nam', 'hh-an-dao', 'hh-hai-dong'], noTrain: true, accessKm: 125, group: { min: 2, max: 20, typical: 8 },
       tags: ['hai-hau', 'vung-hai-hau', 'ban-nhan', 'chieu-coi', 'muoi', 'nong-thon', 'trai-nghiem'],

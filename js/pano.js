@@ -212,6 +212,7 @@
     return {
       startAutoRotate(speed) { autoSpeed = speed || 3; lastTouch = -Infinity; },
       stopAutoRotate() { autoSpeed = 0; },
+      set(y, p, h) { anim = null; vyaw = vpitch = 0; autoSpeed = 0; yaw = y; pitch = clamp(p, -85, 85); hfov = clamp(h, minH, maxH); wrapYaw(); },   // đặt thẳng góc nhìn (video hành trình tự lia máy)
       zoom(delta) { hfov = clamp(hfov + delta, minH, maxH); touch(); },
       lookAt(p, y, h, ms) {
         let dy = y - yaw; dy -= Math.round(dy / 360) * 360;

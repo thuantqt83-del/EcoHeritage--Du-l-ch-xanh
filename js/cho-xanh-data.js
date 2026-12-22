@@ -134,7 +134,7 @@
 
       /* ----- Trải nghiệm du lịch (giá lấy từ bảng giá tour; bán theo người) ----- */
       { id: 'tn-truc-thang-nem', ten: 'Làm nem nắm ở Eco host Trực Thắng', nhom: 'trai-nghiem', ban: 'truc-thang', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 70000, dv: 'người', giao: ['tai-diem'],
-        mo_ta: 'Tự tay làm nem nắm cùng chủ nhà (giá thật theo phiếu giá 06/12/2026). Muốn ở lại một đêm, ăn và nghe hát: xem tour «Nem nắm và hát chèo» ở mục Eco Score tour.', bieu_tuong: '🍃' },
+        mo_ta: 'Tự tay làm nem nắm cùng chủ nhà (giá thật theo phiếu giá 06/12/2026). Muốn ở lại một đêm: xem tour «48 giờ sống chậm và chạm di sản» ở mục Eco Score tour.', bieu_tuong: '🍃' },
       { id: 'tn-truc-thang-hat', ten: 'Nghe hát chèo, hát văn ở Eco host Trực Thắng', nhom: 'trai-nghiem', ban: 'truc-thang', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 100000, dv: 'người', giao: ['tai-diem'],
         mo_ta: 'Nghe hát chèo và hát văn ngay tại sân nhà chủ cơ sở (giá thật theo phiếu giá 06/12/2026). Buổi thử ngày 06/12/2026 đã chạy với 5 khách.', bieu_tuong: '🎶' },
       { id: 'tn-trang-an', ten: 'Thuyền chèo Tràng An', nhom: 'trai-nghiem', ban: 'tc-trang-an', gia: 'diem:trang-an', dv: 'người', giao: ['tai-diem'],
