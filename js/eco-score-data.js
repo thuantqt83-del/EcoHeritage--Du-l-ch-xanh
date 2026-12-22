@@ -46,7 +46,7 @@
     mucTinCay: {
       'co-minh-chung': { ten: 'Có nguồn số liệu' },   // tên hiện trong ứng dụng; mã bên trong giữ nguyên
       'theo-thiet-ke': { ten: 'Theo thiết kế' },
-      'uoc-tinh': { ten: 'Chưa có giấy tờ' }
+      'uoc-tinh': { ten: 'Ước tính' }
     },
 
     /* tài liệu gốc của các hệ số phát thải (giá trị nằm ở tours.js, đã đối chiếu từng ô trong tệp Excel ngày 05/12/2026) */
