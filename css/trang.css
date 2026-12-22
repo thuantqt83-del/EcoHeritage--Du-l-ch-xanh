@@ -476,6 +476,15 @@ main.vao-trai { animation: trTrai .5s cubic-bezier(.22, .8, .3, 1); }
 .tv-gia .src.that { background: #e1f3d8; color: #25601a; }
 .tv-gia .src.mh { background: #eef0f2; color: #5a6470; }
 .tv-gia .tv-plans[hidden] { display: none; }
+/* lật trang giữa danh sách tour, tour đang xem và Eco Score (chạy cả khi máy bật «giảm chuyển động», như khung video) */
+#est-list[hidden], #tour-video[hidden], #est-eco[hidden] { display: none; }
+#est-chon { scroll-margin-top: 90px; }
+@media (max-width: 760px) { #est-chon { scroll-margin-top: 140px; } }
+.est-back { margin: 0 0 10px; }
+.lat { animation: lat-trang .6s ease !important; transform-origin: left center; }
+.lat-ve { animation: lat-ve .6s ease !important; transform-origin: left center; }
+@keyframes lat-trang { from { opacity: 0; transform: perspective(1600px) rotateY(65deg); } to { opacity: 1; transform: perspective(1600px) rotateY(0); } }
+@keyframes lat-ve { from { opacity: 0; transform: perspective(1600px) rotateY(-65deg); } to { opacity: 1; transform: perspective(1600px) rotateY(0); } }
 .tv-people { display: flex; align-items: center; gap: 8px; font: 700 13px var(--font); color: var(--bh-ink); }
 .tv-people input { width: 96px; padding: 6px 10px; border: 1.5px solid var(--bh-green); border-radius: 10px; font: 700 14px var(--font); }
 .tv-gia .tv-ask { margin: 0; font: 700 13px var(--font); color: #a2560e; }

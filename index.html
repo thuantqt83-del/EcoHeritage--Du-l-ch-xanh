@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="css/style.css?v=20261222b">
   <link rel="stylesheet" href="css/lang-nghe.css?v=20261219a">
   <link rel="stylesheet" href="css/home.css?v=20261222a">
-  <link rel="stylesheet" href="css/trang.css?v=20261222e">
+  <link rel="stylesheet" href="css/trang.css?v=20261222f">
   <link rel="stylesheet" href="css/cho-xanh.css?v=20261212c">
   <link rel="stylesheet" href="css/cam-ket.css?v=20261205i">
   <link rel="stylesheet" href="css/don-hang.css?v=20261211a">
@@ -174,13 +174,16 @@
 
         <div class="est-panel" id="est-chon">
           <h3 class="ck-h">1 · Chọn tour</h3>
+          <div id="est-list">
           <p class="est-hint">Bấm vào một tour để xem video hành trình và báo giá; bấm «Xem Eco Score» để xem điểm của tour đó.</p>
           <div class="tour-cards" id="tour-cards" role="group" aria-label="Chọn tour"></div>
           <h4 class="est-sub" id="est-hh-h">Tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng</h4>
           <p class="est-hint">Hai tour ở Hải Hậu: tour <b>2 ngày 1 đêm</b> ở Eco host Trực Thắng có video giới thiệu và tiền ngủ là <b>giá thật</b> theo phiếu của cơ sở (các khoản khác là giá minh họa); tour một ngày làng nghề Hải Hậu dùng giá minh họa vì chưa có phiếu giá của từng làng.</p>
           <div class="tour-cards" id="tour-cards-hh" role="group" aria-label="Chọn tour trải nghiệm Hải Hậu"></div>
+          </div>
           <div class="est-result" id="est-result" hidden>
-            <div id="est-eco"></div>
+            <button class="btn btn-line btn-sm est-back" type="button" id="est-back">← Chọn tour khác</button>
+            <div id="est-eco" hidden></div>
             <div class="tv-wrap" id="tour-video">
               <div class="tv">
                 <div class="tv-stage" id="tv-stage"><button class="tv-big" id="tv-big" type="button" aria-label="Phát video hành trình">▶</button></div>
@@ -665,7 +668,7 @@
   <script src="js/eco-score-data.js?v=20261222e"></script>
   <script src="js/eco-score.js?v=20261212b"></script>
   <script src="js/lien-ket-facebook.js?v=20261222a"></script>
-  <script src="js/tour-ui.js?v=20261222e"></script>
+  <script src="js/tour-ui.js?v=20261222f"></script>
   <script src="js/cho-xanh-data.js?v=20261222b"></script>
   <script src="js/cho-xanh.js?v=20261222a"></script>
   <script src="js/don-hang.js?v=20261222a"></script>
