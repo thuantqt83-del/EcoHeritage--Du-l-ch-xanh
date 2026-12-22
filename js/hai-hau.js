@@ -70,7 +70,6 @@
       tags: ['homestay', 'truc-thang', 'vung-hai-hau', 'ken-dong', 'nha-tho', 'nong-thon', 'trai-nghiem'],
       tagline: 'Hai ngày một đêm ở Hải Hậu: ở Eco host Trực Thắng, nhà thờ Hưng Nghĩa, làng kèn đồng Phạm Pháo, nhà thờ đổ Hải Lý',
       highlights: ['Ở lại Eco host Trực Thắng một đêm: nhà gạch đỏ, vườn cây, ao cá yên bình', 'Nhà thờ Hưng Nghĩa, kiến trúc cổ kính giữa miền quê Hải Hậu (cách Trực Thắng khoảng 7 km)', 'Vào xưởng làng kèn đồng Phạm Pháo, nghe nghệ nhân kể chuyện, xem chế tác và tự thổi một nốt nhạc', 'Dừng chân ở nhà thờ đổ Hải Lý bên bờ biển'],
-      daChay: 'Video giới thiệu tour (khoảng 1 phút 30 giây) dựng từ cảnh quay thực địa của đội. Tour chưa chạy thử với khách: chỉ tiền ngủ là giá thật theo phiếu 06/12/2026; vé, ăn, đi lại là giá minh họa; tọa độ điểm dừng là ước chừng.',
       video: { src: 'assets/video/tour-2n1d-truc-thang.mp4', poster: 'assets/video/tour-2n1d-truc-thang.webp', dur: 90.7 },
       program: [
         { t: 'Ngày 1', x: 'Đến Eco host Trực Thắng, nhận phòng, thư giãn giữa nhà gạch đỏ, vườn cây và ao cá', loai: 'de-xuat' },

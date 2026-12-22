@@ -18,7 +18,7 @@
   const API = () => ((window.ECO_CONFIG || {}).apiUrl || '').trim();
 
   let planDiffer = true;                                       // ba phương án có giá khác nhau không (tour một điểm ở cơ sở có giá niêm yết thì giống nhau)
-  const state = { tour: Eco.TOURS[0].id, plan: 'xanh-nhat', people: 4, from: 'stop', picked: false };   // picked: đã bấm một tour (chưa bấm thì chưa hiện kết quả)
+  const state = { tour: Eco.TOURS[0].id, plan: 'xanh-nhat', people: 0, from: 'stop', picked: false, eco: false };   // people 0: khách chưa nhập số người; eco: đã bấm «Xem Eco Score»   // picked: đã bấm một tour (chưa bấm thì chưa hiện kết quả)
 
   function store(key, item) {
     try {
@@ -38,9 +38,8 @@
       '<button type="button" class="tc' + (state.picked && t.id === state.tour ? ' on' : '') + '" data-tour="' + t.id + '" aria-pressed="' + (state.picked && t.id === state.tour) + '">' +
         '<span class="tc-days">' + t.days + ' ngày</span><b>' + esc(t.name) + '</b>' +
         '<span class="tc-route">' + t.stops.map((id) => esc((byId[id] || {}).short || id)).join(' → ') + '</span>' +
-        '<span class="tc-gia">từ ' + vnd(Eco.quote(t.id, 'tiet-kiem', 4, 'stop').perPerson) + '/người</span>' +
-        '<span class="tc-eco">Eco Score <b>' + Eco.quote(t.id, state.plan, 1, state.from).eco.score + '</b>/100 · ' + esc(Eco.PLANS[state.plan].label) + '</span>' +
-        '<span class="tc-play">Xem Eco Score, video và báo giá →</span></button>').join('');
+        '<span class="tc-gia">từ ' + vnd(Eco.quote(t.id, 'tiet-kiem', 4, 'stop').perPerson) + '/người (' + Eco.quote(t.id, state.plan, 1, state.from).eco.score + '/100)</span>' +
+        '<span class="tc-play">Xem Eco Score và video →</span></button>').join('');
   }
 
   /* ---------- tour trải nghiệm Hải Hậu (js/hai-hau.js): tiền ngủ ở Eco host Trực Thắng là giá thật, còn lại giá minh họa (real.partial = chỉ một phần là giá thật) ---------- */
@@ -52,9 +51,8 @@
       return '<button type="button" class="tc tc-hh' + (state.picked && t.id === state.tour ? ' on' : '') + '" data-tour="' + t.id + '" aria-pressed="' + (state.picked && t.id === state.tour) + '">' +
         '<span class="tc-days">' + esc(Eco.durOf(t)) + (t.group ? ' · nhóm ' + t.group.min + '–' + t.group.max + ' khách' : '') + '</span><b>' + esc(t.name) + '</b>' +
         '<span class="tc-route">' + t.stops.map((id) => esc((byId[id] || {}).short || id)).join(' → ') + '</span>' +
-        '<span class="tc-gia">' + (q.real ? vnd(q.perPerson) + '/người · ' + (q.tour.real.partial ? 'tiền ngủ là giá thật, còn lại minh họa' : 'giá thật của cơ sở') : 'từ ' + vnd(q.perPerson) + '/người · giá minh họa') + '</span>' +
-        '<span class="tc-eco">Eco Score <b>' + q.eco.score + '</b>/100' + (q.eco.dat ? ' · đạt Eco Score' : '') + '</span>' +
-        '<span class="tc-play">Xem chương trình, Eco Score và báo giá →</span></button>';
+        '<span class="tc-gia">' + (q.real ? '' : 'từ ') + vnd(q.perPerson) + '/người (' + q.eco.score + '/100) · ' + (q.real ? (q.tour.real.partial ? 'tiền ngủ là giá thật, còn lại minh họa' : 'giá thật của cơ sở') : 'giá minh họa') + '</span>' +
+        '<span class="tc-play">Xem Eco Score và chương trình →</span></button>';
     }).join('');
   }
 
@@ -85,8 +83,8 @@
       (d >= 0.005 ? 'thấp hơn ≈ ' + F.kg(d) + ' kg' : d <= -0.005 ? 'cao hơn ≈ ' + F.kg(-d) + ' kg' : 'tương đương') + '</span></li>';
     const pct = (x) => Math.round(100 * x);
     return '<div class="tv-eco" aria-label="Eco Score của tour">' +
-      '<h4>' + esc(q.tour.name) + ' <small>· ' + esc(q.plan.label) + ', ' + q.people + ' người · điểm ước tính</small></h4>' +
-      '<div class="ti-score"><b>' + eco.score + '</b><span>/100 · ' + (q.real ? 'có nguồn số liệu của cơ sở và ước tính' : 'theo thiết kế và ước tính') + '</span><i style="--w:' + eco.score + '%"></i></div>' +
+      '<h4>' + esc(q.tour.name) + ' <small>· ' + esc(q.plan.label) + (state.people ? ', ' + state.people + ' người' : '') + '</small></h4>' +
+      '<div class="ti-score"><b>' + eco.score + '</b><span>/100 · ' + (q.real ? 'có nguồn số liệu của cơ sở và theo thiết kế' : 'theo thiết kế') + '</span><i style="--w:' + eco.score + '%"></i></div>' +
       '<p class="te-sum">' +
       (eco.dat ? '<strong class="dat">Đạt Eco Score</strong>'
         : eco.datGoiY ? '<strong class="dat">' + esc(eco.nhanGoiY) + '</strong> (theo thiết kế)'
@@ -94,46 +92,48 @@
         : '<strong>Chưa đạt Eco Score</strong>') + '</p>' +
       '<div class="te-cols"><ul class="te-list">' + rows + '</ul>' +
       '<div class="te-side">' + controls() +
-      '<ul class="te-co2" aria-label="CO₂ ước tính và so sánh">' +
-        '<li><b>' + F.kg(c.perPerson) + ' kg</b><span>CO₂ ước tính của phương án này, mỗi người (' + F.kg(c.perPerson * q.people) + ' kg cho ' + q.people + ' người, ' + eco.km + ' km)</span></li>' +
+      '<ul class="te-co2" aria-label="CO₂ và so sánh">' +
+        '<li><b>' + F.kg(c.perPerson) + ' kg</b><span>CO₂ của phương án này, mỗi người (' + (state.people ? F.kg(c.perPerson * state.people) + ' kg cho ' + state.people + ' người, ' : '') + eco.km + ' km)</span></li>' +
         diff('Đi ô tô riêng cùng quãng đường', c.car, c.vsCar) + diff('Đi xe khách cùng quãng đường', c.coach, c.vsCoach) +
         '<li><b>' + pct(lang.tiLeThietKe) + '%</b><span>chi phí tour dành cho điểm làng nghề (' + (q.real && !q.tour.real.partial ? 'theo phiếu giá thật của cơ sở' : 'theo thiết kế, giá minh họa') + ')</span></li>' +
         '<li><b>' + pct(lang.tiLeXacNhan) + '%</b><span>chi tại làng nghề có xác nhận' + (lang.soTienXacNhan ? '' : ' · chưa có thư xác nhận nào') + '</span></li>' +
       '</ul></div></div>' +
-      '<p class="te-note">Đây là điểm ước tính của đội thi, không phải chứng nhận; CO₂ là số ước tính theo hệ số DESNZ (Anh) 2026, chưa đo thực tế.</p></div>';
+      '<p class="te-note">Đây là điểm do đội thi tự tính, không phải chứng nhận; CO₂ tính theo hệ số DESNZ (Anh) 2026, chưa đo thực tế.</p></div>';
   }
 
-  function select(tourId, autoplay) {
+  function select(tourId, autoplay, keepVideo) {
     if (Eco.tourById[tourId]) state.tour = tourId;
     const t0 = Eco.tourById[state.tour];
     state.picked = true;
     const res = $('#est-result');
     if (res) res.hidden = false;                                  // kết quả chỉ hiện sau khi bấm một tour
-    if (t0 && t0.group && (state.people < t0.group.min || state.people > t0.group.max)) state.people = t0.group.typical;   // tour có sức chứa riêng: đưa số người về mức phù hợp
     renderTours(); renderHH();
     const t = Eco.tourById[state.tour];
     $('#tv-name').textContent = t.name;
     $('#tv-tag').textContent = t.tagline;
     $('#tv-hl').innerHTML = (t.daChay ? '<li class="tv-da-chay">' + esc(t.daChay) + '</li>' : '') + t.highlights.map((h) => '<li>' + esc(h) + '</li>').join('') +
-      (t.program ? '<li class="tv-prog-h">Chương trình gợi ý <small>(🟢 đã chạy thật · ⚪ đề xuất)</small></li>' + t.program.map((p) => '<li class="tv-prog"><b>' + esc(p.t) + '</b> ' + (p.loai === 'da-chay' ? '🟢 ' : '⚪ ') + esc(p.x) + '</li>').join('') : '');
-    // báo giá tham khảo: 3 phương án cho nhóm 4 người, chi tiết từng khoản của phương án đang chọn
-    const plans = Object.keys(Eco.PLANS).map((id) => Eco.quote(t.id, id, state.people, state.from));
+      (t.program ? '<li class="tv-prog-h">Chương trình gợi ý <small>(🟢 đã chạy thật · ⚪ đề xuất)</small></li>' + t.program.map((p) => '<li class="tv-ct"><b>' + esc(p.t) + '</b> ' + (p.loai === 'da-chay' ? '🟢 ' : '⚪ ') + esc(p.x) + '</li>').join('') : '');
+    // báo giá tham khảo: 3 phương án, chi tiết từng khoản (mỗi người) của phương án đang chọn; khách nhập số người thì mới tính tổng
+    const n = state.people;
+    const plans = Object.keys(Eco.PLANS).map((id) => Eco.quote(t.id, id, n || 1, state.from));
     const q = plans.find((x) => x.plan.id === state.plan) || plans[plans.length - 1];
     planDiffer = new Set(plans.map((x) => x.perPerson)).size > 1;
     const src = (l) => (q.real ? ' <small class="src ' + (l.src === 'that' ? 'that' : 'mh') + '">' + (l.src === 'that' ? 'giá thật' : 'minh họa') + '</small>' : '');
-    const hint = t.group ? '<p class="note">Sức chứa đề xuất: nhóm ' + t.group.min + '–' + t.group.max + ' khách (đội đề xuất, chờ cơ sở xác nhận). Đang xem ' + state.people + ' khách.</p>' : '';
-    $('#tv-gia').innerHTML = '<h4>Báo giá tham khảo <small>(' + state.people + ' người)</small></h4>' +
+    const hint = t.group ? '<p class="note">Sức chứa đề xuất: nhóm ' + t.group.min + '–' + t.group.max + ' khách (đội đề xuất, chờ cơ sở xác nhận). ' + (n ? 'Đang tính cho ' + n + ' khách.' : '') + '</p>' : '';
+    $('#tv-gia').innerHTML = '<h4>Báo giá tham khảo <small>(mỗi người)</small></h4>' +
+      '<label class="tv-people">Số người đi <input type="number" id="tv-people" min="1" max="200" inputmode="numeric" placeholder="Nhập số" value="' + (n || '') + '"></label>' +
       (planDiffer ? '<div class="tv-plans">' : '<div class="tv-plans" hidden>') + plans.map((x) => '<button type="button" data-plan="' + x.plan.id + '" class="' + (x === q ? 'on' : '') + '"><b>' + esc(x.plan.label) +
         '</b><span>' + vnd(x.perPerson) + '/người</span></button>').join('') + '</div>' +
       '<table>' + q.lines.map((l) => '<tr><td>' + esc(l.label) + src(l) + '</td><td>' + vnd(l.amount) + '</td></tr>').join('') +
       (q.discount ? '<tr><td>Giảm giá nhóm từ ' + Eco.ASSUMPTIONS.GROUP_MIN + ' người</td><td>−' + vnd(q.discount) + '</td></tr>' : '') +
-      '<tr class="sum"><td>Tổng ' + state.people + ' người</td><td>' + vnd(q.total) + '</td></tr></table>' + hint +
+      (n ? '<tr class="sum"><td>Tổng ' + n + ' người</td><td>' + vnd(q.total) + '</td></tr></table>'
+        : '</table><p class="tv-ask">Nhập số người đi để tính tổng tiền.</p>') + hint +
       '<p class="note">' + (q.real ? 'Dòng «giá thật» lấy từ ' + esc(q.nguonGia) + '; cơ sở thu đúng giá niêm yết, chưa có thỏa thuận giảm giá nhóm. ' + (q.tour.real.partial ? 'Các dòng còn lại (vé, ăn, di chuyển) là giá minh hoạ.' : 'Dòng di chuyển (nếu có) là giá minh hoạ.') : q.nguonGia ? esc(q.nguonGia) + '.' : 'Giá minh hoạ của bản demo; khi vận hành lấy theo bảng giá của đối tác.') + '</p>';
     const fb = $('#tv-fb');
     if (fb) fb.innerHTML = window.FbLinks ? window.FbLinks.html(t.id) : '';          // nơi ở, ăn uống ở Ninh Bình có báo giá qua Facebook
     const eco = $('#est-eco');
-    if (eco) eco.innerHTML = ecoPanel(q);
-    if (window.TourVideo) window.TourVideo.load(t, Eco.quote(t.id, state.plan, state.people, state.from), autoplay);
+    if (eco) eco.innerHTML = state.eco ? ecoPanel(q) : '';
+    if (window.TourVideo && !keepVideo) window.TourVideo.load(t, Eco.quote(t.id, state.plan, n || 1, state.from), autoplay);
   }
 
   /* ---------- đặt tour ---------- */
@@ -143,7 +143,7 @@
     const open = () => {
       const t = Eco.tourById[state.tour];
       $('#qd-summary').textContent = 'Tour «' + t.name + '» · ' + Eco.durOf(t) + ' · ' + t.stops.map((id) => (byId[id] || {}).short || id).join(' → ');
-      $('#qd-people').value = state.people;
+      $('#qd-people').value = state.people || '';
       $('#qd-form-wrap').hidden = false; $('#qd-done').hidden = true; $('#qd-err').hidden = true;
       dlg.showModal();
       $('#qd-name').focus();
@@ -153,8 +153,9 @@
     $('#qd-close').addEventListener('click', () => dlg.close());
     $('#qd-send').addEventListener('click', async () => {
       const name = $('#qd-name').value.trim(), contact = $('#qd-contact').value.trim();
-      const people = Math.max(1, Math.min(200, Math.round(Number($('#qd-people').value) || 1)));
+      const people = Math.max(0, Math.min(200, Math.round(Number($('#qd-people').value) || 0)));
       if (!name || !contact) { $('#qd-err').textContent = 'Vui lòng nhập họ tên và số liên hệ.'; $('#qd-err').hidden = false; return; }
+      if (!people) { $('#qd-err').textContent = 'Vui lòng nhập số người đi.'; $('#qd-err').hidden = false; return; }
       state.people = people;
       const q = Eco.quote(state.tour, state.plan, people, state.from);
       const rec = {
@@ -234,7 +235,8 @@
   window.EcoUI = { showQuote: show, select };
 
   /* bấm một thẻ tour: hiện kết quả ngay dưới các thẻ (Eco Score, video, báo giá), cuộn tới đó; video và lời bình tự chạy cùng lúc (22/12/2026, sếp dặn) */
-  function choose(tourId) {
+  function choose(tourId, eco) {
+    state.eco = eco;                                             // bảng Eco Score chỉ hiện khi bấm đúng dòng «Xem Eco Score»
     select(tourId, true);
     const r = $('#est-result');
     if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -273,7 +275,13 @@
     if (f) { state.from = f.dataset.from; select(state.tour, false); }
   });
   const cards = $('#tour-cards');
-  if (cards) cards.addEventListener('click', (e) => { const b = e.target.closest('.tc'); if (b) choose(b.dataset.tour); });
+  if (cards) cards.addEventListener('click', (e) => { const b = e.target.closest('.tc'); if (b) choose(b.dataset.tour, !!e.target.closest('.tc-play')); });
   const cardsHH = $('#tour-cards-hh');
-  if (cardsHH) cardsHH.addEventListener('click', (e) => { const b = e.target.closest('.tc'); if (b) choose(b.dataset.tour); });
+  if (cardsHH) cardsHH.addEventListener('click', (e) => { const b = e.target.closest('.tc'); if (b) choose(b.dataset.tour, !!e.target.closest('.tc-play')); });
+  document.addEventListener('change', (e) => {
+    if (e.target.id !== 'tv-people') return;
+    const v = Math.round(Number(e.target.value) || 0);
+    state.people = v > 0 ? Math.min(200, v) : 0;
+    select(state.tour, false, true);                             // chỉ tính lại giá, không nạp lại video
+  });
 })();

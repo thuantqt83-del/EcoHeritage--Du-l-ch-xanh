@@ -470,12 +470,15 @@ main.vao-trai { animation: trTrai .5s cubic-bezier(.22, .8, .3, 1); }
 .tv-da-chay { list-style: none; margin: 0 0 6px -18px; padding: 6px 10px; border-radius: 10px; background: #fff6e6; color: #6b3d09; font-size: 12.5px; }
 .tv-prog-h { list-style: none; margin: 10px 0 2px -18px; font: 800 13px var(--font); color: var(--bh-ink); }
 .tv-prog-h small { font: 600 11px var(--font); color: var(--ink-2); }
-.tv-prog { list-style: none; margin-left: -18px; font-size: 12.5px; line-height: 1.45; }
-.tv-prog b { display: inline-block; min-width: 56px; color: var(--bh-green); }
+.tv-ct { list-style: none; margin-left: -18px; font-size: 12.5px; line-height: 1.45; }
+.tv-ct b { display: inline-block; min-width: 56px; color: var(--bh-green); }
 .tv-gia .src { font: 700 10.5px var(--font); border-radius: 999px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
 .tv-gia .src.that { background: #e1f3d8; color: #25601a; }
 .tv-gia .src.mh { background: #eef0f2; color: #5a6470; }
 .tv-gia .tv-plans[hidden] { display: none; }
+.tv-people { display: flex; align-items: center; gap: 8px; font: 700 13px var(--font); color: var(--bh-ink); }
+.tv-people input { width: 96px; padding: 6px 10px; border: 1.5px solid var(--bh-green); border-radius: 10px; font: 700 14px var(--font); }
+.tv-gia .tv-ask { margin: 0; font: 700 13px var(--font); color: #a2560e; }
 
 /* ---- liên kết Facebook báo giá nơi ở, ăn uống (12/12/2026) ---- */
 .tv-fb:empty { display: none; }
