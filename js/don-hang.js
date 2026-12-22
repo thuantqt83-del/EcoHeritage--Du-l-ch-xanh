@@ -1,6 +1,6 @@
 /* Đơn hàng Chợ xanh sau khi khách bấm «Đặt chỗ»: hai phía cùng thao tác ngay trong app (không qua email).
  *  1) KHÁCH: «Theo dõi đơn của bạn» (cuối trang Chợ xanh): nhập mã đơn + 4 số cuối điện thoại → xem trạng thái, xác nhận đã nhận hàng, hủy, báo vấn đề.
- *  2) NGƯỜI BÁN: trang «Dành cho người bán» (#trang-nguoi-ban): chọn cơ sở + mã truy cập do EcoHeritage cấp → xem đơn của mình,
+ *  2) NGƯỜI BÁN: trang «Dành cho người bán» (#trang-nguoi-ban): chọn cơ sở + mã truy cập do Heritage Go cấp → xem đơn của mình,
  *     bấm Nhận đơn / Từ chối / Đã xong / Khách không đến. Số liên hệ của khách chỉ hiện đầy đủ sau khi nhận đơn.
  *     Mục «Hàng của tôi»: người bán tự thêm, sửa giá, tạm ẩn hàng của cơ sở mình (js/hang-cua-toi.js).
  *     Trang tự tải lại 45 giây một lần khi đang mở; có đơn mới thì báo bằng chuông, tiêu đề tab và (nếu bật) thông báo của trình duyệt.
@@ -41,7 +41,7 @@
   const buocHT = (tt) => ({ 'Mới': 1, 'Quá hạn': 1, 'Đã xác nhận': 2, 'Chờ khách xác nhận': 3, 'Hoàn thành': 4, 'Đã đối soát': 4 }[tt] || 0);
   const LOI_NHAN_KH = {
     'Mới': 'Đã gửi tới cơ sở. Cơ sở sẽ nhận hoặc từ chối trong app, thường trong vài giờ.',
-    'Quá hạn': 'Cơ sở chưa trả lời. Nhóm EcoHeritage đang liên hệ giúp bạn.',
+    'Quá hạn': 'Cơ sở chưa trả lời. Nhóm Heritage Go đang liên hệ giúp bạn.',
     'Đã xác nhận': 'Cơ sở đã nhận đơn và sẽ liên hệ theo số bạn để lại.',
     'Chờ khách xác nhận': 'Cơ sở báo đã giao hàng hoặc phục vụ xong. Bạn bấm xác nhận giúp nhé; nếu chưa đúng thì báo vấn đề.',
     'Hoàn thành': 'Hoàn thành. Cảm ơn bạn! Mời bạn đánh giá ở mục «Đối tác & cam kết».',
@@ -49,7 +49,7 @@
     'Từ chối': 'Cơ sở chưa nhận được đơn này. Bạn có thể chọn cơ sở khác ở Chợ xanh.',
     'Khách hủy': 'Bạn đã hủy đơn này.',
     'Không đến': 'Cơ sở ghi nhận chưa gặp bạn. Nếu chưa đúng, hãy báo vấn đề để nhóm kiểm tra.',
-    'Khiếu nại': 'Đã ghi nhận phản ánh của bạn. Nhóm EcoHeritage sẽ phản hồi trong 3 ngày.'
+    'Khiếu nại': 'Đã ghi nhận phản ánh của bạn. Nhóm Heritage Go sẽ phản hồi trong 3 ngày.'
   };
 
   function nhoDonMay(o) {
@@ -196,7 +196,7 @@
     const t = nb.tong || {};
     $('#nb-kpi').innerHTML = [['Mới, chờ bạn', dem.moi], ['Đã nhận', dem.nhan], ['Chờ khách xác nhận', dem.cho], ['Hoàn thành', t.xong || 0], ['Bạn nhận (đơn hoàn thành)', vnd(t.nhanDuoc)]].map((x) => '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join('');
     const thu = (nb.cau || {}).cheDo !== 'thu-that';
-    $('#nb-phi').innerHTML = (thu ? '<b>Đang thử nghiệm:</b> EcoHeritage chưa thu phí; khách trả trực tiếp cho bạn. ' : '') +
+    $('#nb-phi').innerHTML = (thu ? '<b>Đang thử nghiệm:</b> Heritage Go chưa thu phí; khách trả trực tiếp cho bạn. ' : '') +
       'Phí nền tảng của các đơn hoàn thành: <b>' + vnd(t.phaiNop) + '</b>' + (thu ? ' (phí dự kiến)' : ' (bạn nộp theo bảng đối soát cuối tháng)') + '. Đơn từ chối, hủy, khách không đến không tính phí.';
     $('#nb-tabs').innerHTML = TAB.map(([k, v]) => '<button type="button" class="fchip" data-tab="' + k + '" aria-pressed="' + (nb.tab === k) + '">' + v + ' (' + dem[k] + ')</button>').join('');
     const ds = nb.don.filter((d) => nhomCua(d.trangThai) === nb.tab);
@@ -218,7 +218,7 @@
     document.title = '(' + moi + ') Đơn mới · ' + nb.tieuDe;
     if (!keu) return;
     chuong();
-    try { if (window.Notification && Notification.permission === 'granted') new Notification('EcoHeritage: có ' + moi + ' đơn mới', { body: 'Mở trang «Dành cho người bán» để nhận đơn.' }); } catch (e) { /* bỏ qua */ }
+    try { if (window.Notification && Notification.permission === 'granted') new Notification('Heritage Go: có ' + moi + ' đơn mới', { body: 'Mở trang «Dành cho người bán» để nhận đơn.' }); } catch (e) { /* bỏ qua */ }
   }
 
   async function taiNb(im) {

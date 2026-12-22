@@ -20,7 +20,7 @@
   global.HERITAGE_HH = [
     { id: 'hh-truc-thang', name: TT + ' (Xóm 4, thôn Quyết Thắng, xã Minh Thái)', short: TT, region: 'nam-dinh', themes: ['lang-nghe'],
       lat: 20.27, lng: 106.29, gps: false, cost: 170000,
-      blurb: 'Homestay đối tác của EcoHeritage: khách ở lại một đêm, làm nem nắm, nghe hát chèo và hát văn, đạp xe quanh làng. Đã ký thư xác nhận hợp tác ngày 06/12/2026.',
+      blurb: 'Homestay đối tác của Heritage Go: khách ở lại một đêm, làm nem nắm, nghe hát chèo và hát văn, đạp xe quanh làng. Đã ký thư xác nhận hợp tác ngày 06/12/2026.',
       scene: { sky: 'day', terrain: 'flat', ground: 'paddy', seed: 31, landmarks: [
         { kind: 'house', x: 0.5, s: 1.1, label: 'Nhà chủ cơ sở', text: 'Nơi khách nhận phòng, ăn cơm cùng gia đình và học làm nem nắm.' },
         { kind: 'tree', x: 0.2, s: 0.9, label: 'Sân vườn', text: 'Sân vườn thôn quê, nơi diễn ra buổi nghe hát chèo, hát văn buổi tối.' }] } },

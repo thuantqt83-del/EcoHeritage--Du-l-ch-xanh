@@ -1,4 +1,4 @@
-/* Trang chủ theo bảng thương hiệu EcoHeritage (30/10/2026, bản 2). Dùng biến màu ở :root của style.css. */
+/* Trang chủ theo bảng thương hiệu Heritage Go (30/10/2026, bản 2). Dùng biến màu ở :root của style.css. */
 :root {
   --bh-green: #2f7d3a;
   --bh-leaf: #5a9e44;
@@ -23,8 +23,9 @@
 .bh-brand { display: flex; align-items: center; gap: clamp(10px, 2vw, 26px); max-width: 760px; }
 .bh-logo { width: clamp(110px, 15vw, 230px); height: auto; filter: drop-shadow(0 8px 16px rgba(13, 75, 58, .18)); }
 .bh-word { margin: 0; font: 800 clamp(40px, 5.4vw, 80px)/1 var(--font); letter-spacing: -.025em; }
-.bh-word .eco, .bh-screen .eco, .bh-logo-full .eco { color: var(--bh-leaf); background: linear-gradient(180deg, #6db04e, #3b8a3a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.bh-word .her, .bh-screen .her, .bh-logo-full .her { background: linear-gradient(90deg, #1b7e83, #0b4f5f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* Chữ Heritage Go phối màu theo lôgo: «Heritage» xanh ngọc của sông nước và núi; «Go» xanh lá của chiếc lá, ngả vàng ánh nắng ở chữ «o» như mặt trời trên lôgo */
+.bh-word .go, .bh-screen .go, .bh-logo-full .go { color: var(--bh-leaf); background: linear-gradient(100deg, #2e7d32 0%, #5fae45 48%, #d39a1d 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.bh-word .her, .bh-screen .her, .bh-logo-full .her { background: linear-gradient(90deg, #0b4f5f, #1b7e83 70%, #2a8f87); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .bh-region { margin: 12px 0 0 4px; font: 700 clamp(11px, 1.15vw, 17px) var(--font); letter-spacing: .24em; color: #0f5464; white-space: nowrap; }
 .bh-region i { font-style: normal; color: var(--bh-leaf); margin: 0 .35em; }
 .bh-tag { margin: 16px 0 0 2px; font: italic 500 clamp(16px, 1.75vw, 26px) var(--font); color: #145a66; }

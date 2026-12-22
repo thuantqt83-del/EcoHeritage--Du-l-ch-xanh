@@ -1,6 +1,6 @@
 /* «Hàng của tôi» trong trang «Dành cho người bán»: người bán tự thêm hàng, sửa giá, tạm ẩn / bán lại hàng của cơ sở mình.
  * KHÔNG phải sửa mã app mỗi lần thêm hàng: hàng được ghi vào trang «SanPham» của bảng tính (Code.gs), app đọc danh mục từ đó (js/cho-xanh.js).
- * Hàng mới, hoặc hàng đổi tên, mô tả, ảnh, nhóm phải được nhóm EcoHeritage duyệt (đổi cột «Hiện» thành Có) mới hiện ở Chợ xanh; đổi giá, đơn vị, cách nhận có hiệu lực ngay.
+ * Hàng mới, hoặc hàng đổi tên, mô tả, ảnh, nhóm phải được nhóm Heritage Go duyệt (đổi cột «Hiện» thành Có) mới hiện ở Chợ xanh; đổi giá, đơn vị, cách nhận có hiệu lực ngay.
  * Dùng chung phiên đăng nhập của người bán (window.EcoDon, js/don-hang.js). Máy chủ kiểm tra lại mọi thứ; kiểm tra ở đây chỉ để báo lỗi sớm.
  */
 (function () {
@@ -63,8 +63,8 @@
       const nut = (h.hien === 'Có' ? '<button type="button" class="btn btn-line btn-sm" data-h="an" data-id="' + esc(h.id) + '">Tạm ẩn</button>' : '') +
         (h.hien === 'Tạm ẩn' ? '<button type="button" class="btn btn-primary btn-sm" data-h="hien" data-id="' + esc(h.id) + '">Bán lại</button>' : '') +
         (h.hien !== 'Ẩn' ? '<button type="button" class="btn btn-line btn-sm" data-h="sua" data-id="' + esc(h.id) + '">Sửa</button>' : '');
-      const goiY = h.hien === 'Chờ duyệt' ? 'Nhóm EcoHeritage sẽ xem và duyệt, thường trong 1–2 ngày. Sau khi duyệt hàng tự hiện ở Chợ xanh.'
-        : h.hien === 'Ẩn' ? 'Nhóm đã ẩn hàng này.' + (h.ghiChu ? ' Lí do: ' + h.ghiChu : '') + ' Bạn nhắn nhóm EcoHeritage nếu muốn xem lại.' : '';
+      const goiY = h.hien === 'Chờ duyệt' ? 'Nhóm Heritage Go sẽ xem và duyệt, thường trong 1–2 ngày. Sau khi duyệt hàng tự hiện ở Chợ xanh.'
+        : h.hien === 'Ẩn' ? 'Nhóm đã ẩn hàng này.' + (h.ghiChu ? ' Lí do: ' + h.ghiChu : '') + ' Bạn nhắn nhóm Heritage Go nếu muốn xem lại.' : '';
       return '<article class="dh-card nbh-card"><div class="nbh-hang">' + anh + '<div><header><b>' + esc(h.ten) + '</b><span class="dh-badge ' + t[1] + '">' + esc(t[0]) + '</span></header>' +
         '<p class="dh-meta">' + esc((D().nhom[h.nhom] || {}).ten || '') + ' · ' + (h.giaTheoBang ? 'giá theo bảng giá tour' : '<b>' + vnd(h.gia) + '</b>') + ' / ' + esc(h.dv) + '</p></div></div>' +
         (h.moTa ? '<p class="dh-msg">' + esc(h.moTa) + '</p>' : '') + (goiY ? '<p class="dh-hint">' + esc(goiY) + '</p>' : '') +
@@ -82,7 +82,7 @@
     }
     st.ds = r.sp; st.toiDa = r.toiDa || 60; st.duyet = r.duyet !== false; st.tai = true;
     $('#nbh-gioi-thieu').textContent = 'Bạn tự đăng hàng của cơ sở mình, không cần nhờ nhóm sửa app. ' +
-      (st.duyet ? 'Hàng mới (hoặc đổi tên, mô tả, ảnh) sẽ hiện ở Chợ xanh sau khi nhóm EcoHeritage duyệt; đổi giá, đơn vị, cách nhận có hiệu lực ngay. ' : 'Hàng bạn lưu hiện ngay ở Chợ xanh. ') +
+      (st.duyet ? 'Hàng mới (hoặc đổi tên, mô tả, ảnh) sẽ hiện ở Chợ xanh sau khi nhóm Heritage Go duyệt; đổi giá, đơn vị, cách nhận có hiệu lực ngay. ' : 'Hàng bạn lưu hiện ngay ở Chợ xanh. ') +
       'Ảnh: dán đường link ảnh (https://…). Bạn chỉ thấy và sửa được hàng của cơ sở mình.';
     veDs();
   }
@@ -118,7 +118,7 @@
       return bao(r.loi || 'Chưa lưu được, bạn thử lại sau ít phút.');
     }
     vaoForm(null);
-    bao('', r.choDuyet ? 'Đã gửi «' + r.sp.ten + '». Hàng sẽ hiện ở Chợ xanh sau khi nhóm EcoHeritage duyệt.' : 'Đã lưu «' + r.sp.ten + '».');
+    bao('', r.choDuyet ? 'Đã gửi «' + r.sp.ten + '». Hàng sẽ hiện ở Chợ xanh sau khi nhóm Heritage Go duyệt.' : 'Đã lưu «' + r.sp.ten + '».');
     taiDs();
   }
 

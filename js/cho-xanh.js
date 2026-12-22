@@ -249,8 +249,8 @@
     $('#cx-track').hidden = !lastOrder;
     $('#cx-done-text').innerHTML = API()
       ? 'Đã gửi <b>' + recs.length + ' đơn</b> đến cơ sở bán. Mã đơn: <b>' + esc(base) + '</b> (kèm 4 số cuối điện thoại bạn vừa để lại để tra cứu).<br>Cơ sở nhận hoặc từ chối đơn ngay trong ứng dụng; bạn xem kết quả ở mục «Theo dõi đơn» (bấm nút bên dưới).' +
-        (pay === 'chuyen-khoan' ? ' Nếu chọn chuyển khoản, cơ sở sẽ nhắn số tài khoản sau khi nhận đơn.' : ' Bạn trả tiền khi nhận hàng hoặc khi đến trải nghiệm.') + '<br><small>EcoHeritage không thu tiền thay người bán.</small>'
-      : 'Đã lưu <b>' + recs.length + ' đơn</b> trên máy này (bản demo, chưa nối máy chủ nên chưa gửi tới cơ sở). Mã đơn: <b>' + esc(base) + '</b>.<br><small>EcoHeritage không thu tiền thay người bán.</small>';
+        (pay === 'chuyen-khoan' ? ' Nếu chọn chuyển khoản, cơ sở sẽ nhắn số tài khoản sau khi nhận đơn.' : ' Bạn trả tiền khi nhận hàng hoặc khi đến trải nghiệm.') + '<br><small>Heritage Go không thu tiền thay người bán.</small>'
+      : 'Đã lưu <b>' + recs.length + ' đơn</b> trên máy này (bản demo, chưa nối máy chủ nên chưa gửi tới cơ sở). Mã đơn: <b>' + esc(base) + '</b>.<br><small>Heritage Go không thu tiền thay người bán.</small>';
     ['cx-name', 'cx-contact', 'cx-addr', 'cx-note', 'cx-date'].forEach((id) => { $('#' + id).value = ''; });
     $('#cx-agree').checked = false;
     $('#cx-main').hidden = true; $('#cx-done').hidden = false;

@@ -446,7 +446,7 @@
       () => setChips(['Chi phí từng khoản', 'Vì sao gợi ý tour này?', 'Quà đặc sản Hải Hậu', 'Tour khác']));
   }
   function listHH() {
-    botSay('<p>EcoHeritage có <b>ba tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng</b>:</p><ul>' + (Eco.HH_TOURS || []).map(hhTourLi).join('') + '</ul>' +
+    botSay('<p>Heritage Go có <b>ba tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng</b>:</p><ul>' + (Eco.HH_TOURS || []).map(hhTourLi).join('') + '</ul>' +
       '<p>Hai tour ở Eco host Trực Thắng dùng giá thật theo phiếu ghi giá của cơ sở (06/12/2026) và đã chạy thử với 5 khách (06/12) và 15 khách (08/12). Tour làng nghề dùng giá minh họa vì chưa có phiếu giá của từng làng. Chạm vào tên tour để xem báo giá.</p>',
     () => setChips(['5 người làm nem nắm, nghe hát chèo', 'Đoàn 15 khách ở Trực Thắng', 'Một ngày làng nghề Hải Hậu', 'Quà đặc sản Hải Hậu']));
   }
@@ -572,6 +572,6 @@
     }
   });
 
-  botSay('<p>Xin chào! Mình là <b>Heri</b>, trợ lí ảo của EcoHeritage (bản demo). Cho mình biết <b>số người, số ngày, ngân sách và sở thích</b> — mình chọn tour xanh, tính chi phí từng khoản và giải thích vì sao đề xuất. Mình cũng ghép điểm di sản với làng nghề gần nhau, so sánh phương án tiết kiệm với xanh, và tư vấn ba tour ở Hải Hậu và Eco host Trực Thắng (giá thật).</p>',
+  botSay('<p>Xin chào! Mình là <b>Heri</b>, trợ lí ảo của Heritage Go (bản demo). Cho mình biết <b>số người, số ngày, ngân sách và sở thích</b> — mình chọn tour xanh, tính chi phí từng khoản và giải thích vì sao đề xuất. Mình cũng ghép điểm di sản với làng nghề gần nhau, so sánh phương án tiết kiệm với xanh, và tư vấn ba tour ở Hải Hậu và Eco host Trực Thắng (giá thật).</p>',
     () => setChips(['6 triệu cho 4 người đi 2 ngày thích làng nghề', '5 người làm nem nắm, nghe hát chèo', 'Đoàn 15 khách ở Trực Thắng', 'Quà đặc sản Hải Hậu', 'Làng nghề gần Tràng An', 'Eco Score là gì?']), 200);
 })();

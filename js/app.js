@@ -245,7 +245,7 @@
     fillPanel(site);
     destroyViewer();
     setLoading(true, 'Đang dựng cảnh 360°…');
-    document.title = site.short + ' 360° – EcoHeritage';
+    document.title = site.short + ' 360° – Heritage Go';
     await new Promise((r) => setTimeout(r, 40));
 
     let url;
@@ -276,7 +276,7 @@
     $('#viewer').classList.remove('open');
     document.body.classList.remove('no-scroll');
     setInert(false);
-    document.title = 'EcoHeritage – Di sản xanh, hành trình bền vững | Hà Nam – Nam Định – Ninh Bình';
+    document.title = 'Heritage Go – Di sản xanh, hành trình bền vững | Hà Nam – Nam Định – Ninh Bình';
     if (state.lastFocus && document.contains(state.lastFocus)) state.lastFocus.focus();
   }
 

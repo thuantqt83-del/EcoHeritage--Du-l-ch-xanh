@@ -19,9 +19,19 @@
     if (!cache[k]) cache[k] = window.Scenes ? window.Scenes.thumb(site, w || 960, h || 540).then((c) => c.toDataURL('image/jpeg', 0.85)) : Promise.resolve('');
     return cache[k];
   };
-  window.EcoImgLabel = (site) => (site.img ? (site.imgLabel || 'Ảnh thực tế') : (window.ANH_AI || {})[site.id] ? 'Ảnh minh hoạ do AI tạo' : 'Hình vẽ minh hoạ');
+  window.EcoImgLabel = (site) => (site.img ? (site.imgLabel || 'Ảnh thực tế') : (window.ANH_AI || {})[site.id] ? 'Ảnh minh hoạ' : 'Hình vẽ minh hoạ');
 
   const DUR = { title: 3800, stop: 6000, end: 5200 };
+  const FX = ['kb', 'kb2', 'kb3', 'kb4'];   // bốn kiểu chuyển động cho ảnh điểm dừng (css/trang.css)
+
+  /* ảnh ghép: lấy đều tối đa n điểm dừng của tour, mỗi ảnh một dải chéo trượt vào lần lượt */
+  async function collage(n, cls) {
+    const sts = scenes.filter((x) => x.kind === 'stop');
+    if (!sts.length) return '';
+    const pick = sts.length <= n ? sts : Array.from({ length: n }, (_, k) => sts[Math.round(k * (sts.length - 1) / (n - 1))]);
+    const urls = (await Promise.all(pick.map((x) => window.EcoImg(x.site, 640, 360)))).filter(Boolean);
+    return urls.length ? '<div class="tv-collage ' + (cls || '') + '">' + urls.map((u, k) => '<i style="--k:' + k + '"><img src="' + u + '" alt=""></i>').join('') + '</div>' : '';
+  }
   let scenes = [], total = 0, elapsed = 0, playing = false, last = 0, cur = -1, raf = 0, voice = true, tour = null;
   const LB = () => window.LOI_BINH || { files: {}, text: {} };
   const audio = new Audio();
@@ -87,22 +97,28 @@
     frame.className = 'tv-frame';
     let text = '';
     if (s.kind === 'title') {
-      const first = scenes.find((x) => x.kind === 'stop');
-      const img = first ? await window.EcoImg(first.site, 960, 540) : '';
-      frame.innerHTML = '<img class="tv-bg blur" src="' + img + '" alt="">' +
-        '<div class="tv-title"><img src="assets/thuong-hieu/logo-96.png" alt="" width="64" height="67"><small>EcoHeritage · Hành trình xanh</small>' +
+      // Cảnh mở đầu: ghép ảnh các điểm dừng thành dải chéo, trượt vào lần lượt, kèm ánh nắng quét qua
+      const pics = await collage(4);
+      frame.innerHTML = pics +
+        '<div class="tv-glow"></div><div class="tv-title"><img src="assets/thuong-hieu/logo-96.png" alt="" width="64" height="67"><small>Heritage Go · Hành trình xanh</small>' +
         '<h3>' + esc(tour.name) + '</h3><p>' + window.Eco.durOf(tour) + ' · ' + (scenes.length - 2) + ' điểm dừng</p><p class="tv-tagline">' + esc(tour.tagline) + '</p></div>';
       text = 'Hành trình ' + tour.name + ', ' + window.Eco.durOf(tour) + ', ' + (scenes.length - 2) + ' điểm dừng. ' + tour.tagline;
     } else if (s.kind === 'stop') {
       const img = await window.EcoImg(s.site, 960, 540);
       const leg = s.leg ? '<span class="tv-leg">↳ ' + esc(s.leg.label) + (s.leg.km ? ' · ' + s.leg.km + ' km' : '') + '</span>' : '';
-      frame.innerHTML = '<img class="tv-bg kb' + (i % 2 ? ' kb2' : '') + '" src="' + img + '" alt="' + esc(s.site.name) + '">' +
+      // mỗi điểm một kiểu chuyển động (zoom vào, zoom ra, lướt trái, lướt phải) + ánh nắng quét, bụi sáng bay, góc tối nhẹ
+      const next = scenes[i + 1] && scenes[i + 1].kind === 'stop' ? scenes[i + 1] : null;
+      const nextImg = next ? await window.EcoImg(next.site, 360, 202) : '';
+      const rest = Math.max(0, s.start + s.dur - elapsed);   // còn bao lâu nữa hết cảnh (tua giữa chừng cũng đúng)
+      const nextHtml = next && nextImg && rest > 1500 ? '<figure class="tv-next" style="--t:' + Math.max(0.4, rest / 1000 - 3.4).toFixed(1) + 's"><img src="' + nextImg + '" alt=""><figcaption>Tiếp theo · ' + esc(next.site.short) + '</figcaption></figure>' : '';
+      frame.innerHTML = '<img class="tv-bg ' + FX[i % FX.length] + '" style="animation-duration:' + (s.dur / 1000 + 1).toFixed(1) + 's" src="' + img + '" alt="' + esc(s.site.name) + '">' +
+        '<div class="tv-sweep"></div><div class="tv-dust"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="tv-vig"></div>' + nextHtml +
         '<div class="tv-lower"><span class="tv-day">Ngày ' + s.day + '</span>' + leg + '<h4>' + esc(s.site.name) + '</h4><p>' + esc(s.site.blurb) + '</p></div>' +
         routeStrip(i);
       text = 'Ngày ' + s.day + '. ' + s.site.name + '. ' + s.site.blurb;
     } else {
       const q = s.q, share = q.total ? Math.round(100 * q.localMoney / q.total) : 0;
-      frame.innerHTML = '<div class="tv-end"><h3>Kết thúc hành trình «' + esc(tour.name) + '»</h3>' +
+      frame.innerHTML = '<div class="tv-end">' + (await collage(6, 'tv-collage-end')) + '<h3>Kết thúc hành trình «' + esc(tour.name) + '»</h3>' +
         '<ul><li><b>' + q.km.toLocaleString('vi-VN') + ' km</b><span>quãng đường</span></li>' +
         (q.km > 0 ? '<li><b>≈ ' + q.co2Saved.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg</b><span>CO₂ ước tính thấp hơn đi ô tô riêng, mỗi người</span></li>' : '') +
         '<li><b>≈ ' + share + '%</b><span>tiền về cơ sở địa phương</span></li></ul>' +

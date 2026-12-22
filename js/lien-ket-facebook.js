@@ -1,7 +1,7 @@
 /* Nơi ở, ăn uống và tour tham khảo ở Ninh Bình có báo giá qua Facebook (12/12/2026).
  * Nguồn: danh sách liên kết do đội gửi (tệp https.docx). Mỗi dòng là liên kết chia sẻ bài đăng hoặc video công khai của cơ sở.
  *
- * ĐÂY KHÔNG PHẢI ĐỐI TÁC: các cơ sở này chưa ký thư xác nhận hợp tác với EcoHeritage và không nằm trong Eco Score hay báo giá của tour.
+ * ĐÂY KHÔNG PHẢI ĐỐI TÁC: các cơ sở này chưa ký thư xác nhận hợp tác với Heritage Go và không nằm trong Eco Score hay báo giá của tour.
  * Giá do cơ sở tự đăng, có thể đổi theo mùa và ngày lễ, nên app chỉ dẫn đường tới bài đăng để khách tra cứu, không chép giá vào app.
  *
  * Việc đọc nội dung bài đăng ngày 12/12/2026 chỉ thành công với: King Kong Homestay (video, ven bến thuyền Tam Cốc), Tràng An Ecorest Resort & Spa
@@ -22,7 +22,7 @@
       'an-uong': 'Ăn uống',
       'tour': 'Tour tham khảo'
     },
-    ghiChu: 'Các cơ sở này nằm ngoài mạng lưới đối tác của EcoHeritage (chưa có thư xác nhận hợp tác) và chưa tính vào báo giá hay Eco Score của tour. Giá do cơ sở tự đăng trên Facebook, có thể đổi theo mùa và ngày lễ: bạn xem bài đăng và hỏi trực tiếp cơ sở trước khi đặt.',
+    ghiChu: 'Các cơ sở này nằm ngoài mạng lưới đối tác của Heritage Go (chưa có thư xác nhận hợp tác) và chưa tính vào báo giá hay Eco Score của tour. Giá do cơ sở tự đăng trên Facebook, có thể đổi theo mùa và ngày lễ: bạn xem bài đăng và hỏi trực tiếp cơ sở trước khi đặt.',
     muc: [
       { id: 'king-kong', ten: 'King Kong Homestay', loai: 'luu-tru', url: 'https://www.facebook.com/share/v/1EZtSmmdbj/', dia: 'Ven bến thuyền Tam Cốc',
         tours: ['tam-coc-bich-dong', 'ninh-binh-nui-nuoc-ren', 'ba-vung-xanh'] },

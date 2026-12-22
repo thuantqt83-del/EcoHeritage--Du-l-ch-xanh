@@ -52,7 +52,7 @@
 .brand-card, .brand-font, .brand-colors { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
 .brand-card { display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; }
 .brand-card b { font: 800 22px var(--font); }
-.brand-card .eco { color: var(--green); }
+.brand-card .go { color: var(--green); }
 .brand-card .her { color: var(--navy); }
 .brand-card small, .brand-font small { color: var(--ink-2); font-size: 12px; }
 .app-ic { width: 92px; height: 92px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(135deg, var(--green), var(--green-d)); box-shadow: var(--shadow); }
