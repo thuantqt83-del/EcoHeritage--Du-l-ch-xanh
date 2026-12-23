@@ -24,7 +24,7 @@
 .sk-map-alt { font: 700 13px var(--font); color: var(--bh-green); }
 
 /* ---------- trải nghiệm thực: tour + video hành trình ---------- */
-.tour-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.tour-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
 .tc { text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 16px; padding: 12px 14px; cursor: pointer; display: grid; gap: 4px; font: inherit; color: var(--ink); transition: border-color .2s, box-shadow .2s, transform .2s; }
 .tc:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .tc.on { border-color: var(--bh-leaf); background: #f2f8ee; box-shadow: 0 0 0 3px rgba(90, 158, 68, .18); }

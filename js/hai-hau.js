@@ -79,6 +79,7 @@
         { t: 'Ngày 2 · chiều', x: 'Điểm cuối: nhà thờ đổ Hải Lý bên bờ biển', loai: 'de-xuat' }],
       real: { noGroupDisc: true, partial: true, lines: GIA_NGU, nguon: NGUON_TT } },   // partial: chỉ tiền ngủ là giá thật, giao diện ghi rõ
     { id: 'hh-lang-nghe-hai-hau', name: 'Một ngày làng nghề Hải Hậu', days: 1, nights: 0, dur: '1 ngày', region: 'nam-dinh', themes: ['lang-nghe'],
+      video: { src: 'assets/video/tour-lang-nghe-hai-hau.mp4?v=3', poster: 'assets/video/tour-lang-nghe-hai-hau.webp', dur: 75 },
       stops: ['hh-dong-cuong', 'hh-giap-nam', 'hh-an-dao', 'hh-hai-dong'], noTrain: true, accessKm: 125, group: { min: 2, max: 20, typical: 8 },
       tags: ['hai-hau', 'vung-hai-hau', 'ban-nhan', 'chieu-coi', 'muoi', 'nong-thon', 'trai-nghiem'],
       tagline: 'Bốn làng nghề Hải Hậu trong một ngày: bánh nhãn, xe đay, dệt chiếu cói, ruộng muối',

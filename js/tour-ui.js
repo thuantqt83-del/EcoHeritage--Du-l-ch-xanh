@@ -34,25 +34,25 @@
   function renderTours() {
     const box = $('#tour-cards');
     if (!box) return;
-    box.innerHTML = Eco.TOURS.map((t) =>
+    /* 9 tour = 3 hàng x 3: 7 tour chính, rồi hai tour Hải Hậu ở cuối hàng 3, tour một ngày trước (23/12/2026) */
+    const cuoi = (t) => (t.id === 'tam-coc-bich-dong' ? 1 : 0);   // hàng 3: Tam Cốc và hai tour Hải Hậu
+    const all = Eco.TOURS.slice().sort((a, b) => cuoi(a) - cuoi(b)).concat((Eco.HH_TOURS || []).slice().sort((a, b) => a.days - b.days));
+    box.innerHTML = all.map((t) => (Eco.HH_TOURS || []).includes(t) ? hhCard(t) :
       '<div class="tc' + (state.picked && t.id === state.tour ? ' on' : '') + '" data-tour="' + t.id + '">' +
         '<span class="tc-days">' + t.days + ' ngày</span><b>' + esc(t.name) + '</b>' +
         '<span class="tc-route">' + t.stops.map((id) => esc((byId[id] || {}).short || id)).join(' → ') + '</span>' +
         '<span class="tc-gia">từ ' + vnd(Eco.quote(t.id, 'tiet-kiem', 4, 'stop').perPerson) + '/người (' + Eco.quote(t.id, state.plan, 1, state.from).eco.score + '/100)</span>' +
-        '<span class="tc-acts"><button type="button" data-act="video">▶ Xem video</button><button type="button" data-act="eco">Xem Eco Score</button></span></div>').join('') + hhCards();
+        '<span class="tc-acts"><button type="button" data-act="video">▶ Xem video</button><button type="button" data-act="eco">Xem Eco Score</button></span></div>').join('');
   }
 
   /* ---------- tour trải nghiệm Hải Hậu (js/hai-hau.js): tiền ngủ ở Eco host Trực Thắng là giá thật, còn lại giá minh họa (real.partial = chỉ một phần là giá thật) ---------- */
-  /* 23/12/2026: lưới 2 hàng x 4 = 7 tour + tour Hải Hậu có video; tour một ngày làng nghề ẩn khỏi lưới (dữ liệu vẫn giữ, Heri vẫn tư vấn) */
-  function hhCards() {
-    return (Eco.HH_TOURS || []).filter((t) => t.video).map((t) => {
+  function hhCard(t) {
       const g = t.group || { typical: 4 }, q = Eco.quote(t.id, 'tiet-kiem', g.typical, 'stop');
       return '<div class="tc tc-hh' + (state.picked && t.id === state.tour ? ' on' : '') + '" data-tour="' + t.id + '">' +
         '<span class="tc-days">' + esc(Eco.durOf(t)) + (t.group ? ' · nhóm ' + t.group.min + '–' + t.group.max + ' khách' : '') + '</span><b>' + esc(t.name) + '</b>' +
         '<span class="tc-route">' + t.stops.map((id) => esc((byId[id] || {}).short || id)).join(' → ') + '</span>' +
         '<span class="tc-gia">' + (q.real ? '' : 'từ ') + vnd(q.perPerson) + '/người (' + q.eco.score + '/100) · ' + (q.real ? (q.tour.real.partial ? 'tiền ngủ là giá thật, còn lại minh họa' : 'giá thật của cơ sở') : 'giá minh họa') + '</span>' +
         '<span class="tc-acts"><button type="button" data-act="video">▶ Xem video</button><button type="button" data-act="eco">Xem Eco Score</button></span></div>';
-    }).join('');
   }
 
   /* ---------- Eco Score hợp nhất (N2): điểm, mức tin cậy từng tiêu chí, CO₂ ước tính, so sánh 2 mốc, % chi tại làng nghề ----------
