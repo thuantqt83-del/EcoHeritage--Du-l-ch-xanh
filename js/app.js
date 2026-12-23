@@ -97,16 +97,45 @@
       '</span></a>';
   }
 
+  /* Eco host Trực Thắng: thẻ cùng mẫu với 14 điểm di sản nhưng là video thật, không dựng cảnh 360° (23/12/2026) */
+  const ECO_HOST = { name: 'Eco host Trực Thắng', region: 'nam-dinh', themes: ['thien-nhien'],
+    blurb: 'Homestay đối tác ở Hải Hậu: nhà gạch đỏ, vườn cây, ao cá; khách ở lại một đêm giữa làng quê.',
+    video: 'assets/video/eco-host-truc-thang.mp4', poster: 'assets/video/eco-host-truc-thang.webp' };
+
+  function videoCardHTML(s) {
+    return '<article class="card card-video">' +
+      '<span class="card-media"><video controls playsinline preload="none" poster="' + s.poster + '" src="' + s.video + '" aria-label="Video giới thiệu ' + esc(s.name) + '"></video></span>' +
+      '<span class="card-body">' +
+        '<span class="tags">' + s.themes.map((t) => '<span class="tag" data-theme="' + t + '">' + esc(THEMES[t].label) + '</span>').join('') +
+          '<span class="tag region">' + esc(REGIONS[s.region]) + '</span></span>' +
+        '<h3>' + esc(s.name) + '</h3>' +
+        '<p>' + esc(s.blurb) + '</p>' +
+        '<button type="button" class="card-cta" data-play>Xem video giới thiệu <span aria-hidden="true">▶</span></button>' +
+      '</span></article>';
+  }
+
+  function initVideoCard(grid) {
+    const card = $('.card-video', grid);
+    if (!card) return;
+    const v = $('video', card), duck = (on) => document.dispatchEvent(new CustomEvent('eco:loibinh', { detail: on }));   // nhạc nền nhỏ lại khi video chạy
+    $('[data-play]', card).addEventListener('click', () => { v.play(); });
+    v.addEventListener('play', () => duck(true));
+    v.addEventListener('pause', () => duck(false));
+  }
+  document.addEventListener('eco:page', () => { const v = $('#grid .card-video video'); if (v) v.pause(); });
+
   function renderCards() {
     const list = visibleSites();
-    $('#result-count').textContent = 'Hiển thị ' + list.length + ' / ' + SITES.length + ' điểm';
+    const host = (state.theme === 'all' || ECO_HOST.themes.includes(state.theme)) && (state.region === 'all' || ECO_HOST.region === state.region);
+    $('#result-count').textContent = 'Hiển thị ' + list.length + ' / ' + SITES.length + ' điểm' + (host ? ' · 1 video Eco host' : '');
     const grid = $('#grid');
-    if (!list.length) {
+    if (!list.length && !host) {
       grid.innerHTML = '<p class="empty">Chưa có điểm nào khớp bộ lọc. <button class="btn btn-ghost btn-sm" type="button" id="reset-filter">Xem tất cả</button></p>';
       $('#reset-filter').addEventListener('click', () => { state.theme = 'all'; state.region = 'all'; renderFilters(); renderCards(); });
       return;
     }
-    grid.innerHTML = list.map(cardHTML).join('');
+    grid.innerHTML = list.map(cardHTML).join('') + (host ? videoCardHTML(ECO_HOST) : '');
+    initVideoCard(grid);
     list.forEach((s) => {
       queueThumb(s).then((url) => {
         const holder = $('[data-thumb="' + s.id + '"]', grid);

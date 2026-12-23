@@ -1,7 +1,7 @@
 /* Hai tour trải nghiệm ở Hải Hậu và Eco host Trực Thắng (nạp 12/12/2026, trước tours.js).
  *
  * 22/12/2026 (sếp dặn): GIỮ tour một ngày làng nghề Hải Hậu; BỎ hai tour «Nem nắm và hát chèo» (nhóm 5 khách, đoàn 15 khách; bản cũ nằm ở commit 275fdaf trên GitHub);
- * THÊM tour 2 ngày 1 đêm «48 giờ sống chậm và chạm di sản» có video thật (assets/video/tour-2n1d-truc-thang.mp4, 90,7 giây, đội dựng từ cảnh quay thực địa):
+ * THÊM tour 2 ngày 1 đêm «48 giờ sống chậm và chạm di sản» có video thật (từ 23/12/2026: assets/video/tour-thuc-te-truc-thang.mp4, 184,3 giây, video «Tour thực tế» của đội):
  * Eco host Trực Thắng → nhà thờ Hưng Nghĩa → làng kèn đồng Phạm Pháo → nhà thờ đổ Hải Lý. Chữ trong tour lấy theo lời đọc của chính video.
  * Giá chỉ có TIỀN NGỦ là giá thật (phiếu 06/12/2026); vé, ăn, đi lại là giá minh họa. Tọa độ ba điểm mới ước chừng cho quãng Trực Thắng – Hưng Nghĩa khoảng 7 km như video nói.
  *
@@ -70,7 +70,7 @@
       tags: ['homestay', 'truc-thang', 'vung-hai-hau', 'ken-dong', 'nha-tho', 'nong-thon', 'trai-nghiem'],
       tagline: 'Hai ngày một đêm ở Hải Hậu: ở Eco host Trực Thắng, nhà thờ Hưng Nghĩa, làng kèn đồng Phạm Pháo, nhà thờ đổ Hải Lý',
       highlights: ['Ở lại Eco host Trực Thắng một đêm: nhà gạch đỏ, vườn cây, ao cá yên bình', 'Nhà thờ Hưng Nghĩa, kiến trúc cổ kính giữa miền quê Hải Hậu (cách Trực Thắng khoảng 7 km)', 'Vào xưởng làng kèn đồng Phạm Pháo, nghe nghệ nhân kể chuyện, xem chế tác và tự thổi một nốt nhạc', 'Dừng chân ở nhà thờ đổ Hải Lý bên bờ biển'],
-      video: { src: 'assets/video/tour-2n1d-truc-thang.mp4', poster: 'assets/video/tour-2n1d-truc-thang.webp', dur: 90.7 },
+      video: { src: 'assets/video/tour-thuc-te-truc-thang.mp4', poster: 'assets/video/tour-thuc-te-truc-thang.webp', dur: 184.3 },
       program: [
         { t: 'Ngày 1', x: 'Đến Eco host Trực Thắng, nhận phòng, thư giãn giữa nhà gạch đỏ, vườn cây và ao cá', loai: 'de-xuat' },
         { t: 'Ngày 1', x: 'Đi khoảng 7 km tới nhà thờ Hưng Nghĩa, ngắm kiến trúc cổ kính giữa miền quê Hải Hậu', loai: 'de-xuat' },

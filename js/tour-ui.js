@@ -39,14 +39,13 @@
         '<span class="tc-days">' + t.days + ' ngày</span><b>' + esc(t.name) + '</b>' +
         '<span class="tc-route">' + t.stops.map((id) => esc((byId[id] || {}).short || id)).join(' → ') + '</span>' +
         '<span class="tc-gia">từ ' + vnd(Eco.quote(t.id, 'tiet-kiem', 4, 'stop').perPerson) + '/người (' + Eco.quote(t.id, state.plan, 1, state.from).eco.score + '/100)</span>' +
-        '<span class="tc-acts"><button type="button" data-act="video">▶ Xem video</button><button type="button" data-act="eco">Xem Eco Score</button></span></div>').join('');
+        '<span class="tc-acts"><button type="button" data-act="video">▶ Xem video</button><button type="button" data-act="eco">Xem Eco Score</button></span></div>').join('') + hhCards();
   }
 
   /* ---------- tour trải nghiệm Hải Hậu (js/hai-hau.js): tiền ngủ ở Eco host Trực Thắng là giá thật, còn lại giá minh họa (real.partial = chỉ một phần là giá thật) ---------- */
-  function renderHH() {
-    const box = $('#tour-cards-hh');
-    if (!box) return;
-    box.innerHTML = (Eco.HH_TOURS || []).map((t) => {
+  /* 23/12/2026: lưới 2 hàng x 4 = 7 tour + tour Hải Hậu có video; tour một ngày làng nghề ẩn khỏi lưới (dữ liệu vẫn giữ, Heri vẫn tư vấn) */
+  function hhCards() {
+    return (Eco.HH_TOURS || []).filter((t) => t.video).map((t) => {
       const g = t.group || { typical: 4 }, q = Eco.quote(t.id, 'tiet-kiem', g.typical, 'stop');
       return '<div class="tc tc-hh' + (state.picked && t.id === state.tour ? ' on' : '') + '" data-tour="' + t.id + '">' +
         '<span class="tc-days">' + esc(Eco.durOf(t)) + (t.group ? ' · nhóm ' + t.group.min + '–' + t.group.max + ' khách' : '') + '</span><b>' + esc(t.name) + '</b>' +
@@ -107,7 +106,7 @@
     state.picked = true;
     const res = $('#est-result');
     if (res) res.hidden = false;                                  // kết quả chỉ hiện sau khi bấm một tour
-    renderTours(); renderHH();
+    renderTours();
     const t = Eco.tourById[state.tour];
     $('#tv-name').textContent = t.name;
     $('#tv-tag').textContent = t.tagline;
@@ -298,7 +297,7 @@
     if (b) flip(b.dataset.to || 'list');
   });
 
-  renderTours(); renderHH(); initBooking(); initSchool(); initPartners();
+  renderTours(); initBooking(); initSchool(); initPartners();
   document.addEventListener('click', (e) => {
     const b = e.target.closest('#eco-score-tour [data-plan]');
     if (b) { state.plan = b.dataset.plan; select(state.tour, false); return; }
@@ -307,8 +306,6 @@
   });
   const cards = $('#tour-cards');
   if (cards) cards.addEventListener('click', (e) => { const b = e.target.closest('.tc'), a = e.target.closest('[data-act]'); if (b) choose(b.dataset.tour, a && a.dataset.act); });
-  const cardsHH = $('#tour-cards-hh');
-  if (cardsHH) cardsHH.addEventListener('click', (e) => { const b = e.target.closest('.tc'), a = e.target.closest('[data-act]'); if (b) choose(b.dataset.tour, a && a.dataset.act); });
   const showTotal = () => {
     if (!state.people) { const a = $('#tv-ask'); if (a) a.hidden = false; const i = $('#tv-people'); if (i) i.focus(); return; }
     state.tong = true;
