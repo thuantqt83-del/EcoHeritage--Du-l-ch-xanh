@@ -40,7 +40,7 @@
 
   /* ---------- Làng nghề và homestay (mục 2 và 3 của trang Eco Score tour) ----------
    * Danh sách tour không còn ở đây: 7 tour chỉ liệt kê một lần, ở mục 1 (tour-ui.js). */
-  const LN_DA_CO_VIDEO = ['xe-day', 'det-chieu', 'duc-nhom', 'lam-muoi', 'say-cau', 'ken-dong'];   // đã có thẻ video ngay phía trên (lang-nghe.js)
+  const LN_DA_CO_VIDEO = ['banh-nhan', 'ken-dong', 'duc-nhom', 'det-chieu', 'lam-muoi', 'xe-day', 'say-cau', 'dan-luoi'];   // đã có thẻ video ngay phía trên (lang-nghe.js)
   function renderLivelihood() {
     const list = $('#sk-crafts');
     if (!list) return;
