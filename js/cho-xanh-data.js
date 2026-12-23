@@ -49,7 +49,7 @@
       /* ----- THẬT nhưng chờ đối chiếu lại (đọc chưa chắc) nên mới ghi «Đã liên hệ» ----- */
       { id: 'yen-sao-mung', ten: 'Yến sào Nguyễn Mùng', dia: 'xã Hải Thịnh', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
         hoSo: { thongTin: true, xacNhan: false, anh: true, bangGia: false } },
-      { id: 'hai-san-huu-thinh', ten: 'Công ty TNHH Hải sản Hữu Thịnh', dia: 'xã Hải Thịnh', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
+      { id: 'hai-san-huu-thinh', ten: 'Công ty TNHH Hải sản Hải Thịnh', dia: 'xã Hải Thịnh', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
         hoSo: { thongTin: true, xacNhan: false, anh: true, bangGia: false } },
       { id: 'nem-nam-hong-gam', ten: 'Nem nắm Hồng Gấm', dia: 'xã Hải Hậu', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
         hoSo: { thongTin: true, xacNhan: false, anh: true, bangGia: false } },
@@ -82,8 +82,8 @@
         mo_ta: 'Kẹo lạc của cơ sở Minh Phương, giòn và thơm mùi lạc rang. Cơ sở báo giá 90.000–120.000 đ/kg tùy loại (phiếu giá 06/12/2026); giá chốt khi cơ sở xác nhận đơn.', anh: 'assets/cho-xanh/keo-lac.webp', bieu_tuong: '🥜' },
       { id: 'sau-quay', ten: 'Sấu quẩy', nhom: 'dac-san', ban: 'minh-phuong', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 35000, gia_toi: 50000, tu: true, dv: 'gói 0,5 kg', giao: GIAO_HANG,
         mo_ta: 'Sấu quẩy của cơ sở Minh Phương. Cơ sở báo giá 35.000–50.000 đ cho gói 0,5–1 kg (phiếu giá 06/12/2026); giá chốt khi cơ sở xác nhận đơn.', anh: 'assets/cho-xanh/sau-quay.webp', bieu_tuong: '🍑' },
-      { id: 'banh-que', ten: 'Bánh quế', nhom: 'dac-san', ban: 'minh-phuong', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 20000, dv: 'gói 300 g', giao: GIAO_HANG,
-        mo_ta: 'Bánh quế của cơ sở Minh Phương (phiếu giá 06/12/2026).', bieu_tuong: '🍪' },
+      { id: 'keo-doi', ten: 'Kẹo dồi', nhom: 'dac-san', ban: 'minh-phuong', gia: 20000, dv: 'gói 300 g', giao: GIAO_HANG,
+        mo_ta: 'Kẹo dồi của cơ sở Minh Phương. Giá đang là giá mẫu, chờ cơ sở báo.', anh: 'assets/cho-xanh/keo-doi.webp', bieu_tuong: '🍬' },
       { id: 'cha-mo', ten: 'Chả mỡ', nhom: 'dac-san', ban: 'am-thuc-nb', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 60000, dv: 'gói 500 g', giao: ['tan-noi', 'tai-co-so'],
         mo_ta: 'Chả mỡ của cơ sở Ẩm thực Ninh Bình (xã Giao Thủy). Hàng tươi nên chỉ giao gần hoặc tự đến lấy.', anh: 'assets/cho-xanh/cha-mo.webp', bieu_tuong: '🥓', mua: 'Giá đổi theo mùa (cơ sở báo)' },
       { id: 'nem-nam', ten: 'Nem nắm', nhom: 'dac-san', ban: 'am-thuc-nb', nguon_gia: 'phieu-gia', ngay_gia: '2026-12-06', gia: 50000, dv: 'nắm', giao: ['tan-noi', 'tai-co-so'],
@@ -101,6 +101,8 @@
         mo_ta: 'Yến sào của cơ sở Yến sào Nguyễn Mùng (xã Hải Thịnh), loại thô còn lông. Cơ sở báo giá 1.400.000–2.200.000 đ cho 100 g tùy loại (phiếu giá 06/12/2026); giá chốt khi cơ sở xác nhận đơn.', anh: 'assets/cho-xanh/yen-sao.webp', anh_that: true, bieu_tuong: '🪺' },
       { id: 'nem-nam-hong-gam', ten: 'Hộp nem nắm Hồng Gấm', nhom: 'dac-san', ban: 'nem-nam-hong-gam', nguon_gia: 'phieu-thong-tin', ngay_gia: '2026-12-06', gia: 60000, dv: 'hộp', giao: ['tan-noi', 'tai-co-so'], anh_sau: true,
         mo_ta: 'Nem nắm của cơ sở Nem nắm Hồng Gấm (xóm 9, Hải Hậu). Giá theo phiếu thông tin của cơ sở, chưa có phiếu ghi giá riêng; sẽ đối chiếu khi có. Hàng tươi nên chỉ giao gần hoặc tự đến lấy.', bieu_tuong: '🍃' },
+      { id: 'nuoc-mam-tan-phu', ten: 'Nước mắm Tân Phú', nhom: 'dac-san', ban: 'hai-san-huu-thinh', nguon_gia: 'phieu-thong-tin', gia: 150000, dv: 'lít', giao: GIAO_HANG,
+        mo_ta: 'Nước mắm truyền thống Tân Phú, sản xuất tại thôn 6, xã Hải Thịnh.', anh: 'assets/cho-xanh/nuoc-mam-tan-phu.webp', anh_that: true },
       { id: 'muoi-hai-dong', ten: 'Muối Hải Đông', nhom: 'dac-san', ban: 'hh-muoi', gia: 20000, dv: 'túi 1 kg', giao: GIAO_HANG,
         mo_ta: 'Muối phơi trên ruộng muối Hải Đông, hạt sạch, dùng nấu ăn và muối dưa.', anh: 'assets/bia-video/lam-muoi.webp', anh_that: true, mua: 'Hàng nhiều nhất vào mùa nắng' },
       { id: 'cau-kho', ten: 'Cau khô Hải Đường', nhom: 'dac-san', ban: 'hh-cau', gia: 90000, dv: 'túi 500 g', giao: GIAO_HANG,
@@ -112,7 +114,7 @@
       { id: 'com-chay', ten: 'Cơm cháy Ninh Bình', nhom: 'dac-san', ban: 'nb-an', gia: 90000, dv: 'hộp 500 g', giao: GIAO_HANG,
         mo_ta: 'Cơm cháy giòn, ăn kèm ruốc hoặc chà bông, đặc sản làm quà của Ninh Bình.', anh: 'assets/cho-xanh/com-chay.webp', bieu_tuong: '🍘' },
       { id: 'mam-tep', ten: 'Mắm tép Gia Viễn', nhom: 'dac-san', ban: 'gia-vien', gia: 60000, dv: 'lọ 400 g', giao: GIAO_HANG,
-        mo_ta: 'Mắm tép Gia Viễn, ăn với thịt luộc hoặc bún chả.', bieu_tuong: '🫙' },
+        mo_ta: 'Mắm tép Gia Viễn, ăn với thịt luộc hoặc bún chả.', anh: 'assets/cho-xanh/mam-tep.webp', bieu_tuong: '🫙' },
 
       /* ----- Thủ công làng nghề ----- */
       { id: 'chieu-coi', ten: 'Chiếu cói An Đạo', nhom: 'thu-cong', ban: 'hh-chieu', gia: 180000, dv: 'chiếc', giao: ['tan-noi', 'tai-co-so', 'chuyen-phat'],
