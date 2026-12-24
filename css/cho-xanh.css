@@ -61,3 +61,9 @@
 .cx-gia-tt { background: #fff1d6; color: #7a4a06; }
 .cx-gia-mau { background: #eef0f2; color: #5a6470; }
 .cx-video { font: 700 11px var(--font); color: var(--bh-green, #2f7d32); text-decoration: underline; }
+
+/* chọn loại và số lượng ngay trên thẻ hàng */
+.cx-chon { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; width: 100%; }
+.cx-loai { flex: 1 1 100%; font: 600 13px var(--font); padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink-2); }
+.cx-chon .cx-step { margin-right: auto; }
+.cx-foot b .cx-goi { display: inline-block; margin-right: 14px; white-space: nowrap; }

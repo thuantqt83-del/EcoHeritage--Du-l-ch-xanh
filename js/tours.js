@@ -44,9 +44,9 @@
   Eco.ASSUMPTIONS = { FEE, COMMISSION, GROUP_MIN, GROUP_DISC, LOCAL_SHARE, DETOUR, TRAIN_FIXED, BIKE_DAY, FACTOR, PRICE_KM, DESNZ, OCC, SHORT_KM, LONG_KM };
 
   Eco.PLANS = {
-    'tiet-kiem': { id: 'tiet-kiem', label: 'Tiết kiệm', short: 'minibus', mid: 'minibus', long: 'minibus', longNoTrain: 'minibus', meal: 120000, night: 150000, desc: 'Đi xe ghép, ăn ở giản dị' },
-    'can-bang': { id: 'can-bang', label: 'Cân bằng', short: 'ecart', mid: 'ecart', long: 'train', longNoTrain: 'bus', meal: 180000, night: 250000, desc: 'Tàu hỏa hoặc xe buýt, xe điện chặng ngắn' },
-    'xanh-nhat': { id: 'xanh-nhat', label: 'Xanh nhất', short: 'bike', mid: 'ecart', long: 'train', longNoTrain: 'bus', meal: 200000, night: 300000, desc: 'Tàu hỏa, xe đạp và xe điện, homestay xanh' }
+    'tiet-kiem': { id: 'tiet-kiem', label: 'Tiết kiệm', short: 'minibus', mid: 'minibus', long: 'minibus', longNoTrain: 'minibus', meal: 150000, night: 250000, desc: 'Đi xe ghép, ăn ở giản dị' },
+    'can-bang': { id: 'can-bang', label: 'Cân bằng', short: 'ecart', mid: 'ecart', long: 'train', longNoTrain: 'bus', meal: 200000, night: 350000, desc: 'Tàu hỏa hoặc xe buýt, xe điện chặng ngắn' },
+    'xanh-nhat': { id: 'xanh-nhat', label: 'Xanh nhất', short: 'bike', mid: 'ecart', long: 'train', longNoTrain: 'bus', meal: 250000, night: 400000, desc: 'Tàu hỏa, xe đạp và xe điện, homestay xanh' }
   };
 
   Eco.TOURS = [
@@ -61,7 +61,8 @@
       highlights: ['Đền Trần và chùa Phổ Minh', 'Xem đổ khuôn đồng, vẽ thử sơn mài ở Ý Yên', 'Phủ Dầy — nơi thờ Mẫu'] },
     { id: 'ninh-binh-nui-nuoc-ren', name: 'Núi – Nước – Ren', days: 2, region: 'ninh-binh', themes: ['thien-nhien', 'lang-nghe', 'tam-linh'], stops: ['hoa-lu', 'trang-an', 'van-lam'],
       tagline: 'Cố đô Hoa Lư, thuyền chèo Tràng An và làng thêu ren Văn Lâm',
-      highlights: ['Cố đô Hoa Lư', 'Thuyền chèo tay luồn hang ở Tràng An', 'Thêu thử một mẫu ren ở Văn Lâm'] },
+      highlights: ['Cố đô Hoa Lư', 'Thuyền chèo tay luồn hang ở Tràng An', 'Thêu thử một mẫu ren ở Văn Lâm'],
+      noiNghi: { ten: 'Tràng An Ecorest Resort & Spa', dia: 'Khê Hạ, Ninh Xuân, Hoa Lư', km: 'Cách điểm gần nhất 1,6 km, xa nhất 5,4 km (Cố đô Hoa Lư)', fb: 'https://www.facebook.com/share/p/1EUjtDXMhQ/', ghi: 'Gần trọng tâm ba điểm dừng. Không phải đối tác của dự án; giá xem trên bài đăng.' } },
     { id: 'bien-chim-muoi', name: 'Biển – Chim – Muối', days: 2, region: 'nam-dinh', themes: ['thien-nhien', 'lang-nghe'], stops: ['xuan-thuy', 'bach-long', 'phat-diem'], noTrain: true, accessKm: 150,
       tagline: 'Rừng ngập mặn Xuân Thủy, làng muối Bạch Long và nhà thờ đá Phát Diệm',
       highlights: ['Ngắm chim di cư ở Xuân Thủy (hợp mùa thu – đông)', 'Làng muối Bạch Long (đúng mùa nắng mới có cảnh thu muối)', 'Nhà thờ đá Phát Diệm'] },

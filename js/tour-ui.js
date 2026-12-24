@@ -111,6 +111,8 @@
     $('#tv-name').textContent = t.name;
     $('#tv-tag').textContent = t.tagline;
     $('#tv-hl').innerHTML = (t.daChay ? '<li class="tv-da-chay">' + esc(t.daChay) + '</li>' : '') + t.highlights.map((h) => '<li>' + esc(h) + '</li>').join('') +
+      (t.noiNghi ? '<li class="tv-nn"><b>Nơi nghỉ gợi ý:</b> ' + esc(t.noiNghi.ten + ', ' + t.noiNghi.dia) + '. ' + esc(t.noiNghi.km) + '. ' + esc(t.noiNghi.ghi) +
+        ' <a href="' + esc(t.noiNghi.fb) + '" target="_blank" rel="noopener noreferrer nofollow">Xem bài Facebook</a></li>' : '') +
       (t.program ? '<li class="tv-prog-h">Chương trình gợi ý <small>(🟢 đã chạy thật · ⚪ đề xuất)</small></li>' + t.program.map((p) => '<li class="tv-ct"><b>' + esc(p.t) + '</b> ' + (p.loai === 'da-chay' ? '🟢 ' : '⚪ ') + esc(p.x) + '</li>').join('') : '');
     // báo giá tham khảo: 3 phương án, chi tiết từng khoản (mỗi người) của phương án đang chọn; khách nhập số người thì mới tính tổng
     const n = state.people;

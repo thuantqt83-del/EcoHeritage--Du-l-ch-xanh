@@ -560,3 +560,9 @@ main.vao-trai { transform-origin: 100% 45vh; animation: latTrai .85s cubic-bezie
 .card-video .card-media { animation: none; }
 .grid .card-video button.card-cta { border: 0; cursor: pointer; font-family: var(--font); }
 .tour-cards .tc { align-content: start; }
+
+/* ---------- hiệu ứng tự hiện (js/tu-hien.js) ---------- */
+.th-cho { opacity: 0; }
+.th-in { animation: tu-hien .7s cubic-bezier(.2, .7, .25, 1) backwards; }
+@keyframes tu-hien { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@media print { .th-cho { opacity: 1; } .th-in { animation: none; } }

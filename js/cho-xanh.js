@@ -84,7 +84,7 @@
   function apDungDanhMuc(srv) {
     hopNhat(srv);
     lapChiMuc();
-    state.cart = state.cart.filter((i) => spBy[i.id]);
+    state.cart = state.cart.filter(conBan);
     persist();
     if ($('#cx-list')) { renderList(); if ($('#cx-dialog') && $('#cx-dialog').open) renderCart(); }
     document.dispatchEvent(new CustomEvent('eco:catalog'));
@@ -118,12 +118,15 @@
 
   /* nhãn nguồn giá: «Giá thật» chỉ khi có phiếu ghi giá của cơ sở; hàng mẫu ghi rõ «Giá mẫu» */
   function nguonGia(p) {
-    const ng = p.ngay_gia ? ' ' + p.ngay_gia.split('-').reverse().join('/') : '';
-    if (p.nguon_gia === 'phieu-gia') return '<span class="cx-gia cx-gia-that" title="Giá do cơ sở báo trên phiếu ghi giá thật' + esc(ng) + '">Giá thật · phiếu' + esc(ng) + '</span>';
-    if (p.nguon_gia === 'phieu-thong-tin') return '<span class="cx-gia cx-gia-tt" title="Cơ sở báo trong phiếu thông tin, chờ phiếu ghi giá riêng">Giá cơ sở báo · chờ phiếu giá</span>';
-    return '<span class="cx-gia cx-gia-mau" title="Giá minh hoạ của bản demo">Giá mẫu</span>';
+    if (p.nguon_gia === 'phieu-gia') return '<span class="cx-gia cx-gia-that">Giá thật</span>';
+    if (p.nguon_gia === 'phieu-thong-tin') return '';
+    return '<span class="cx-gia cx-gia-mau" title="Giá minh hoạ">Giá mẫu</span>';
   }
   const videoLink = (p) => (p.video && anhOk(p.video) ? '<a class="cx-video" href="' + esc(p.video) + '" target="_blank" rel="noopener noreferrer">Xem video</a>' : '');
+
+  // giá ghi theo gói: «35.000 đ/500 g»; hàng chia loại ghi giá của từng gói; hàng có khoảng mà không chia loại ghi «từ a – b đ»
+  const giaThe = (p) => (p.loai ? p.loai.map((l) => '<span class="cx-goi">' + vnd(l.gia) + '<small>/' + esc(l.ten) + '</small></span>').join('')
+    : (p.tu && p.gia_toi ? 'từ ' + Number(p.gia).toLocaleString('vi-VN') + ' – ' + vnd(p.gia_toi) : vnd(p.gia)) + '<small>/' + esc(p.dv) + '</small>');
 
   function renderList() {
     const q = state.q.trim().toLowerCase();
@@ -146,19 +149,25 @@
         '<p class="cx-ban">' + esc(b.ten) + ' · ' + esc(b.dia) + ', ' + esc(regions()[b.vung] || '') + '</p>' +
         (p.mua ? '<p class="cx-mua">' + esc(p.mua) + '</p>' : '') +
         '<p class="cx-nguon">' + nguonGia(p) + videoLink(p) + '</p>' +
-        '<div class="cx-foot"><b>' + (p.tu ? 'từ ' : '') + vnd(p.gia) + '<small>/' + esc(p.dv) + (p.tu && p.gia_toi ? ' · đến ' + vnd(p.gia_toi) : '') + '</small></b>' +
-        '<button type="button" class="btn btn-primary btn-sm" data-add="' + p.id + '">' + (exp ? 'Đặt chỗ' : 'Thêm vào giỏ') + '</button></div></div></article>';
+        '<div class="cx-foot"><b>' + giaThe(p) + '</b>' +
+        '<div class="cx-chon">' + (p.loai ? '<select class="cx-loai" aria-label="Chọn loại ' + esc(p.ten) + '">' + p.loai.map((l) => '<option value="' + esc(l.ten) + '">' + vnd(l.gia) + '/' + esc(l.ten) + '</option>').join('') + '</select>' : '') +
+        '<span class="cx-step"><button type="button" data-sl="-1" aria-label="Bớt số lượng">−</button><b class="cx-sl">1</b><button type="button" data-sl="1" aria-label="Thêm số lượng">+</button></span>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-add="' + p.id + '">' + (exp ? 'Đặt chỗ' : 'Thêm vào giỏ') + '</button></div></div></div></article>';
     }).join('') || '<p class="cx-empty">Chưa có sản phẩm phù hợp. Bạn thử bỏ bớt bộ lọc.</p>';
   }
 
   /* ---------- giỏ hàng ---------- */
   const cartCount = () => state.cart.reduce((s, i) => s + i.qty, 0);
-  const cartTotal = () => state.cart.reduce((s, i) => s + i.qty * spBy[i.id].gia, 0);
+  const loaiCua = (i) => { const p = spBy[i.id]; return p && p.loai ? p.loai.find((l) => l.ten === i.loai) : null; };
+  const conBan = (i) => !!spBy[i.id] && (!spBy[i.id].loai || !!loaiCua(i));
+  const giaCua = (i) => (loaiCua(i) || spBy[i.id]).gia;
+  const tenCua = (i) => spBy[i.id].ten + (loaiCua(i) ? ' (' + i.loai + ')' : '');
+  const cartTotal = () => state.cart.reduce((s, i) => s + i.qty * giaCua(i), 0);
   function persist() { save(KEY_CART, state.cart); renderBar(); }
 
-  function add(id, d) {
-    const it = state.cart.find((i) => i.id === id);
-    if (it) it.qty = Math.max(0, Math.min(99, it.qty + d)); else if (d > 0) state.cart.push({ id, qty: 1 });
+  function add(id, d, loai) {
+    const it = state.cart.find((i) => i.id === id && (i.loai || '') === (loai || ''));
+    if (it) it.qty = Math.max(0, Math.min(99, it.qty + d)); else if (d > 0) state.cart.push(Object.assign({ id, qty: Math.min(99, d) }, loai ? { loai } : {}));
     state.cart = state.cart.filter((i) => i.qty > 0);
     persist();
   }
@@ -172,11 +181,11 @@
   /* ---------- hộp thoại giỏ hàng và đặt mua ---------- */
   const groups = () => {   // gom theo người bán: mỗi người bán một đơn
     const m = new Map();
-    state.cart.forEach((i) => { const p = spBy[i.id]; (m.get(p.ban) || m.set(p.ban, []).get(p.ban)).push({ p, qty: i.qty }); });
+    state.cart.forEach((i) => { const p = spBy[i.id]; (m.get(p.ban) || m.set(p.ban, []).get(p.ban)).push({ p, qty: i.qty, loai: i.loai || '', gia: giaCua(i), ten: tenCua(i) }); });
     return Array.from(m.entries()).map(([ban, items]) => {
       let opts = items.map((x) => x.p.giao).reduce((a, g) => a.filter((k) => g.includes(k)));
       if (!opts.length) opts = ['tai-co-so'];   // giỏ trộn nhiều kiểu: hẹn nhận tại cơ sở
-      return { ban: banBy[ban], items, opts, total: items.reduce((s, x) => s + x.qty * x.p.gia, 0) };
+      return { ban: banBy[ban], items, opts, total: items.reduce((s, x) => s + x.qty * x.gia, 0) };
     });
   };
 
@@ -184,11 +193,11 @@
     const gs = groups();
     $('#cx-items').innerHTML = gs.map((g) =>
       '<div class="cx-grp" data-ban="' + g.ban.id + '"><h4>' + esc(g.ban.ten) + '<small>' + esc(g.ban.dia) + '</small></h4>' +
-      g.items.map((x) => '<div class="cx-line"><span>' + esc(x.p.ten) + '<small>' + vnd(x.p.gia) + '/' + esc(x.p.dv) + '</small></span>' +
-        '<span class="cx-step"><button type="button" data-d="-1" data-id="' + x.p.id + '" aria-label="Bớt một">−</button><b>' + x.qty + '</b>' +
-        '<button type="button" data-d="1" data-id="' + x.p.id + '" aria-label="Thêm một">+</button></span><b class="cx-sub">' + vnd(x.qty * x.p.gia) + '</b></div>').join('') +
+      g.items.map((x) => '<div class="cx-line"><span>' + esc(x.ten) + '<small>' + vnd(x.gia) + '/' + esc(x.loai || x.p.dv) + '</small></span>' +
+        '<span class="cx-step"><button type="button" data-d="-1" data-id="' + x.p.id + '" data-loai="' + esc(x.loai) + '" aria-label="Bớt một">−</button><b>' + x.qty + '</b>' +
+        '<button type="button" data-d="1" data-id="' + x.p.id + '" data-loai="' + esc(x.loai) + '" aria-label="Thêm một">+</button></span><b class="cx-sub">' + vnd(x.qty * x.gia) + '</b></div>').join('') +
       '<label class="field">Cách nhận<select data-giao="' + g.ban.id + '">' + g.opts.map((k) => '<option value="' + k + '">' + esc(D.giao[k]) + '</option>').join('') + '</select></label></div>').join('');
-    $('#cx-total').textContent = 'Tạm tính: ' + vnd(cartTotal()) + ' (chưa gồm phí giao nếu có)' + (state.cart.some((i) => spBy[i.id] && spBy[i.id].tu) ? '. Có hàng báo giá theo khoảng: tạm tính theo mức thấp nhất, giá chốt khi cơ sở xác nhận đơn.' : '');
+    $('#cx-total').textContent = 'Tạm tính: ' + vnd(cartTotal()) + ' (chưa gồm phí giao nếu có)' + (state.cart.some((i) => spBy[i.id] && spBy[i.id].tu && !spBy[i.id].loai) ? '. Có hàng báo giá theo khoảng: tạm tính theo mức thấp nhất, giá chốt khi cơ sở xác nhận đơn.' : '');
     const cartEmpty = !gs.length;
     $('#cx-empty').hidden = !cartEmpty;
     $('#cx-form').hidden = cartEmpty;
@@ -225,7 +234,7 @@
       const giao = ($('#cx-items [data-giao="' + g.ban.id + '"]') || {}).value || g.opts[0];
       return {
         id: base + '-' + (n + 1), at: new Date().toISOString(), banId: g.ban.id, ban: g.ban.ten + ' · ' + g.ban.dia,
-        items: g.items.map((x) => x.p.ten + ' ×' + x.qty + ' ' + x.p.dv).join('; '), soLuong: g.items.reduce((s, x) => s + x.qty, 0), tienHang: g.total,
+        items: g.items.map((x) => x.ten + ' ×' + x.qty + ' ' + x.p.dv).join('; '), soLuong: g.items.reduce((s, x) => s + x.qty, 0), tienHang: g.total,
         giao: D.giao[giao], thanhToan: D.thanhToan[pay], name, contact, address: giao === 'tan-noi' || giao === 'chuyen-phat' ? addr : '',
         date: $('#cx-date-wrap').hidden ? '' : $('#cx-date').value || '', note: $('#cx-note').value.trim(), dongY: true
       };
@@ -265,18 +274,21 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!$('#cx-list')) return;
     taiDanhMuc();   // danh mục lưu lần trước dùng ngay; bản mới từ máy chủ thay vào khi tải xong
-    state.cart = state.cart.filter((i) => spBy[i.id]);
+    state.cart = state.cart.filter(conBan);
     renderFilters(); renderList(); renderBar();
     $('#cx-nhom').addEventListener('click', (e) => { const b = e.target.closest('[data-nhom]'); if (b) { state.nhom = b.dataset.nhom; renderFilters(); renderList(); } });
     $('#cx-vung').addEventListener('click', (e) => { const b = e.target.closest('[data-vung]'); if (b) { state.vung = b.dataset.vung; renderFilters(); renderList(); } });
     $('#cx-q').addEventListener('input', (e) => { state.q = e.target.value; renderList(); });
     $('#cx-list').addEventListener('click', (e) => {
+      const sl = e.target.closest('[data-sl]');
+      if (sl) { const o = sl.parentNode.querySelector('.cx-sl'); o.textContent = Math.max(1, Math.min(99, Number(o.textContent) + Number(sl.dataset.sl))); return; }
       const b = e.target.closest('[data-add]'); if (!b) return;
-      add(b.dataset.add, 1);
+      const the = b.closest('.cx-card'), chon = the.querySelector('.cx-loai');
+      add(b.dataset.add, Number(the.querySelector('.cx-sl').textContent), chon ? chon.value : ''); the.querySelector('.cx-sl').textContent = '1';
       b.textContent = '✓ Đã thêm'; setTimeout(() => { b.textContent = spBy[b.dataset.add].nhom === 'trai-nghiem' ? 'Đặt chỗ' : 'Thêm vào giỏ'; }, 1200);
     });
     $('#cx-open').addEventListener('click', openCart);
-    $('#cx-items').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) { add(b.dataset.id, Number(b.dataset.d)); renderCart(); } });
+    $('#cx-items').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) { add(b.dataset.id, Number(b.dataset.d), b.dataset.loai); renderCart(); } });
     $('#cx-items').addEventListener('change', (e) => { if (e.target.matches('[data-giao]')) syncFields(); });
     $('#cx-close').addEventListener('click', () => $('#cx-dialog').close());
     $('#cx-close2').addEventListener('click', () => $('#cx-dialog').close());
