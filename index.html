@@ -24,10 +24,10 @@
   <!-- phông chữ và Leaflet 1.9.4 (BSD-2) chép vào máy: chạy không cần mạng -->
   <link rel="stylesheet" href="thu-vien/phong-chu/phong-chu.css">
   <link rel="stylesheet" href="thu-vien/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=20261224a">
-  <link rel="stylesheet" href="css/lang-nghe.css?v=20261219a">
-  <link rel="stylesheet" href="css/home.css?v=20261222a">
-  <link rel="stylesheet" href="css/trang.css?v=20261224a">
+  <link rel="stylesheet" href="css/style.css?v=20261224b">
+  <link rel="stylesheet" href="css/lang-nghe.css?v=20261224b">
+  <link rel="stylesheet" href="css/home.css?v=20261224b">
+  <link rel="stylesheet" href="css/trang.css?v=20261224b">
   <link rel="stylesheet" href="css/cho-xanh.css?v=20261212c">
   <link rel="stylesheet" href="css/cam-ket.css?v=20261205i">
   <link rel="stylesheet" href="css/don-hang.css?v=20261211a">
@@ -39,7 +39,7 @@
     <div class="container nav">
       <a class="brand" href="#top" aria-label="Heritage Go — về đầu trang">
         <img class="brand-logo" src="assets/thuong-hieu/logo-96.png" alt="" width="40" height="42">
-        <span><b><span class="her">Heritage</span> <span class="go">Go</span></b><small>HÀ NAM • NAM ĐỊNH • NINH BÌNH</small></span>
+        <span><b><span class="her">Her<span class="la-i">ı</span>tage</span> <span class="go">Go</span></b><small>HÀ NAM • NAM ĐỊNH • NINH BÌNH</small></span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a href="#top">Trang chủ</a>
@@ -63,7 +63,7 @@
         <div class="bh-brand">
           <img class="bh-logo" src="assets/thuong-hieu/logo.png" alt="Logo Heritage Go" width="258" height="272">
           <div>
-            <h1 class="bh-word"><span class="her">Heritage</span> <span class="go">Go</span></h1>
+            <h1 class="bh-word" aria-label="Heritage Go"><span class="her">Her<span class="la-i">ı</span>tage</span> <span class="go">Go</span></h1>
             <p class="bh-region">HÀ NAM <i>•</i> NAM ĐỊNH <i>•</i> NINH BÌNH</p>
             <p class="bh-tag">Di sản xanh – Hành trình bền vững</p>
           </div>
@@ -96,7 +96,7 @@
           <div class="bh-phone" aria-label="Màn hình mở đầu ứng dụng Heritage Go">
             <div class="bh-screen">
               <img src="assets/thuong-hieu/logo-96.png" alt="" width="64" height="67">
-              <b><span class="her">Heritage</span> <span class="go">Go</span></b>
+              <b><span class="her">Her<span class="la-i">ı</span>tage</span> <span class="go">Go</span></b>
               <small>HÀ NAM • NAM ĐỊNH • NINH BÌNH</small>
               <span class="bh-screen-foot"><em>Di sản xanh</em><em>Hành trình bền vững</em><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18c0-7 4-12 13-13 0 8-4 13-11 13l-3 3M9 15c2-3 4-5 7-7"/></svg></span>
             </div>
@@ -110,7 +110,7 @@
       <div class="container">
         <h2 class="bh-title" id="nd-title">Nhận diện thương hiệu</h2>
         <div class="bh-brand-items">
-          <figure class="bh-logo-full"><img src="assets/thuong-hieu/logo.png" alt="Logo Heritage Go" width="129" height="136"><figcaption><b><span class="her">Heritage</span> <span class="go">Go</span></b><small>HÀ NAM • NAM ĐỊNH • NINH BÌNH</small></figcaption></figure>
+          <figure class="bh-logo-full"><img src="assets/thuong-hieu/logo.png" alt="Logo Heritage Go" width="129" height="136"><figcaption><b><span class="her">Her<span class="la-i">ı</span>tage</span> <span class="go">Go</span></b><small>HÀ NAM • NAM ĐỊNH • NINH BÌNH</small></figcaption></figure>
           <figure><img src="assets/thuong-hieu/icon-ung-dung.webp" alt="Biểu tượng ứng dụng Heritage Go nền xanh" width="132" height="130"><figcaption>Icon ứng dụng</figcaption></figure>
           <figure><img src="assets/thuong-hieu/icon-don-sac.webp" alt="Biểu tượng Heritage Go phiên bản đơn sắc" width="132" height="130"><figcaption>Phiên bản đơn sắc</figcaption></figure>
         </div>
@@ -550,20 +550,12 @@
       </div>
     </section>
 
-    <aside class="qr-trang" id="qr-trang" aria-label="Mã QR và lượt xem">
-      <img src="assets/qr/trang-web.png" alt="Mã QR mở trang này của Heritage Go" width="132" height="132">
-      <div>
-        <b id="qr-trang-ten">Quét để mở Heritage Go</b>
-        <p>Dùng máy ảnh điện thoại quét mã có lôgo dự án.</p>
-        <p class="qr-luot" id="trang-views" hidden aria-live="polite" title="Đếm ẩn danh: không ghi tên, số điện thoại hay địa chỉ IP."></p>
-      </div>
-    </aside>
   </main>
 
 
   <footer class="site-footer">
     <div class="ft-in">
-      <strong>Heritage Go — Di sản xanh, hành trình bền vững</strong>
+      <strong aria-label="Heritage Go — Di sản xanh, hành trình bền vững">Her<span class="la-i">ı</span>tage Go — Di sản xanh, hành trình bền vững</strong>
       <p class="ft-views" id="ft-views" hidden aria-live="polite" title="Đếm ẩn danh: mã ngẫu nhiên lưu trên máy bạn, không ghi tên, số điện thoại hay địa chỉ IP."></p>
     </div>
   </footer>

@@ -33,11 +33,12 @@
 .ln-channel { display: flex; align-items: center; gap: 12px; background: var(--navy); color: #fff; border-radius: 16px; padding: 10px 16px 10px 10px; text-decoration: none; }
 .ln-channel img { background: #fff; border-radius: 8px; }
 .ln-channel small { display: block; color: #b9dde1; font-size: 12px; }
-.ln-dialog { width: min(980px, calc(100% - 24px)); max-height: calc(100vh - 24px); grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); overflow: hidden; }
+.ln-dialog { width: min(1500px, calc(100% - 24px)); max-width: none; max-height: calc(100vh - 24px); grid-template-columns: minmax(0, 3fr) minmax(250px, 1fr); overflow: hidden; }   /* khung video rộng, khung chữ hẹp (24/12/2026) */
 .ln-dialog[open] { display: grid; }
 .ln-d-video { background: #000; display: grid; align-items: center; }
 .ln-d-video iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; display: block; }
-.ln-d-body { padding: 20px 22px; overflow: auto; max-height: calc(100vh - 24px); font-size: 14px; }
+.ln-d-body { padding: 18px 16px; overflow: auto; max-height: calc(100vh - 24px); font-size: 13px; }
+#ln-d-place { display: block; padding-right: 44px; }   /* chừa chỗ cho nút đóng */
 .ln-d-body h3 { margin: 4px 0 6px; font: 800 22px var(--font); color: var(--navy); }
 .ln-d-body h4 { margin: 14px 0 4px; font: 800 12px var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--green-d); }
 .ln-d-body p, .ln-d-body ol, .ln-d-body ul { margin: 0; color: var(--ink-2); }

@@ -288,17 +288,6 @@ main.vao-trai { transform-origin: 100% 45vh; animation: latTrai .85s cubic-bezie
 @keyframes latPhai { from { transform: perspective(1800px) rotateY(-88deg); opacity: .25; } 35% { opacity: 1; } to { transform: perspective(1800px) rotateY(0); } }
 @keyframes latTrai { from { transform: perspective(1800px) rotateY(88deg); opacity: .25; } 35% { opacity: 1; } to { transform: perspective(1800px) rotateY(0); } }
 
-/* khối mã QR + lượt xem cuối mỗi trang */
-.qr-trang { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin: 28px auto; padding: 18px 22px; width: min(560px, calc(100% - 28px)); background: #fff; border-radius: 20px; box-shadow: 0 10px 28px rgba(13, 75, 58, .14); }
-.qr-trang[hidden] { display: none; }
-.qr-trang img { border-radius: 10px; }
-.qr-trang div { flex: 1 1 220px; min-width: 0; }
-.qr-trang b { font: 800 16px var(--font); color: var(--bh-ink); }
-.qr-trang p { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); }
-.qr-trang .qr-luot { font-size: 14px; color: var(--bh-ink); }
-.qr-trang .qr-luot[hidden] { display: none; }
-body:has(.qr-trang:not([hidden])) .ft-views { display: none; }   /* số lượt xem đã hiện ở khối trên, không lặp ở chân trang */
-@media print { .qr-trang { display: none; } }
 
 /* giá trên thẻ tour + báo giá tham khảo cạnh video */
 .tc-gia { font: 800 13px var(--font); color: #a2560e; }
