@@ -133,9 +133,13 @@
         (!q || (p.ten + ' ' + p.mo_ta + ' ' + b.ten + ' ' + b.dia).toLowerCase().includes(q));
     });
     $('#cx-count').textContent = list.length + ' sản phẩm';
-    $('#cx-list').innerHTML = list.map((p) => {
+    const laMau = (p) => (banBy[p.ban].trangThai || 'mau') === 'mau';   // hàng cơ sở thật lên trước, hàng minh hoạ xuống cuối
+    list.sort((a, b) => Number(laMau(a)) - Number(laMau(b)));
+    const dauMau = list.findIndex(laMau);
+    $('#cx-list').innerHTML = list.map((p, i) => {
       const b = banBy[p.ban], nh = D.nhom[p.nhom], exp = p.nhom === 'trai-nghiem';
-      return '<article class="cx-card">' + media(p) +
+      return (i === dauMau ? '<h3 class="cx-vach">Hàng minh họa của cơ sở đang mời tham gia (dữ liệu mẫu)</h3>' : '') +
+        '<article class="cx-card">' + media(p) +
         '<div class="cx-body"><span class="cx-cat" style="--c:' + nh.mau + '">' + esc(nh.ten) + '</span>' +
         '<h3>' + esc(p.ten) + '</h3>' +
         '<p class="cx-desc">' + esc(p.mo_ta) + '</p>' +

@@ -43,12 +43,15 @@
     $('#ck-tt').innerHTML = [['all', 'Tất cả']].concat(Object.entries(TT).map(([k, v]) => [k, v.ten]))
       .map(([k, l]) => '<button type="button" class="chip' + (st.tt === k ? ' on' : '') + '" data-tt="' + k + '" aria-pressed="' + (st.tt === k) + '">' + esc(l) + '</button>').join('');
     const list = all.filter((p) => st.tt === 'all' || p.tt === st.tt);
-    box.innerHTML = list.map((p) =>
+    const card = (p) =>
       '<article class="ck-card ' + TT[p.tt].cls + '"><span class="ck-badge ' + TT[p.tt].cls + '">' + esc(TT[p.tt].ten) + '</span>' +
       '<h4>' + esc(p.b.ten) + '</h4><p class="ck-loc">' + esc(p.b.dia) + ' · ' + esc(REGIONS[p.b.vung] || '') + '</p>' +
       '<p class="ck-what">' + esc(p.nhom.join(', ') || 'Chưa có sản phẩm') + ' · ' + p.sp.length + ' sản phẩm trong Chợ xanh</p>' +
       '<ul class="ck-doc">' + HO_SO.map(([k, l]) => '<li class="' + (p.hs[k] ? 'y' : 'n') + '">' + (p.hs[k] ? '✓ ' : '○ ') + esc(l) + '</li>').join('') + '</ul>' +
-      '<small>' + p.soHoSo + '/4 hồ sơ' + (p.b.ngayXacNhan ? ' · xác nhận ngày ' + esc(p.b.ngayXacNhan) : '') + '</small></article>').join('') ||
+      '<small>' + p.soHoSo + '/4 hồ sơ' + (p.b.ngayXacNhan ? ' · xác nhận ngày ' + esc(p.b.ngayXacNhan) : '') + '</small></article>';
+    const that = list.filter((p) => p.tt !== 'mau'), mau = list.filter((p) => p.tt === 'mau');
+    box.innerHTML = that.map(card).join('') +
+      (mau.length ? '<details class="ck-moi"' + (st.tt === 'mau' ? ' open' : '') + '><summary>Đang mời tham gia (' + mau.length + ' cơ sở, dữ liệu mẫu, chưa liên hệ)</summary><div class="ck-grid">' + mau.map(card).join('') + '</div></details>' : '') ||
       '<p class="cx-empty">Chưa có cơ sở nào ở trạng thái này.</p>';
   }
 

@@ -6,6 +6,7 @@
 .cx-search input:focus { outline: 3px solid rgba(31, 143, 155, .3); border-color: var(--teal); }
 .cx-count { font: 700 12px var(--font); color: var(--ink-2); }
 .cx-note { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: #fff7e0; border: 1px solid rgba(251, 182, 58, .6); font-size: 13px; color: #6b4a07; }
+.cx-vach { grid-column: 1 / -1; margin: 14px 0 0; font: 700 16px var(--font); color: var(--ink-2); }
 .cx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
 .cx-card { display: flex; flex-direction: column; background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(4, 79, 93, .08); }
 .cx-media { position: relative; aspect-ratio: 16 / 9; background: var(--mist); }

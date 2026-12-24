@@ -31,6 +31,8 @@
 .ck-kpi div { background: #fff; border-radius: 14px; padding: 10px 14px; border: 1px solid var(--line); }
 .ck-kpi small { display: block; font: 600 12px var(--font); color: var(--ink-2); }
 .ck-kpi b { font: 800 24px var(--font); color: var(--navy); }
+.ck-moi { grid-column: 1 / -1; }
+.ck-moi summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
 .ck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
 .ck-card { position: relative; display: grid; gap: 5px; align-content: start; padding: 14px; background: #fff; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(4, 79, 93, .07); }
 .ck-card h4 { margin: 4px 0 0; font: 800 15px/1.3 var(--font); color: var(--navy); }

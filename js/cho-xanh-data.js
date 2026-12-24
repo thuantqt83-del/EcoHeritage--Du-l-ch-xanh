@@ -46,13 +46,15 @@
         hoSo: { thongTin: true, xacNhan: true, anh: true, bangGia: true } },
       { id: 'tan-binh-chung', ten: 'Cơ sở bà Loan (bánh chưng, bánh gai)', dia: 'xã Hải Hậu', vung: 'nam-dinh', zalo: '', trangThai: 'da-xac-nhan', ngayXacNhan: '2026-12-06',
         hoSo: { thongTin: true, xacNhan: true, anh: true, bangGia: true } },
-      /* ----- THẬT nhưng chờ đối chiếu lại (đọc chưa chắc) nên mới ghi «Đã liên hệ» ----- */
-      { id: 'yen-sao-mung', ten: 'Yến sào Nguyễn Mùng', dia: 'xã Hải Thịnh', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
-        hoSo: { thongTin: true, xacNhan: false, anh: true, bangGia: false } },
-      { id: 'hai-san-huu-thinh', ten: 'Công ty TNHH Hải sản Hải Thịnh', dia: 'xã Hải Thịnh', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
-        hoSo: { thongTin: true, xacNhan: false, anh: true, bangGia: false } },
-      { id: 'nem-nam-hong-gam', ten: 'Nem nắm Xuân Gấm', dia: 'xã Hải Hậu', vung: 'nam-dinh', zalo: '', trangThai: 'da-lien-he',
-        hoSo: { thongTin: true, xacNhan: false, anh: true, bangGia: false } },
+      /* ----- THẬT: thư ký 06/12/2026, đã đối chiếu lại bản quét ngày 24/12/2026 ----- */
+      { id: 'yen-sao-mung', ten: 'Yến sào Nguyễn Mùng', dia: 'xã Hải Thịnh', vung: 'nam-dinh', zalo: '', trangThai: 'da-xac-nhan', ngayXacNhan: '2026-12-06',
+        hoSo: { thongTin: true, xacNhan: true, anh: true, bangGia: true } },
+      { id: 'hai-san-huu-thinh', ten: 'Công ty TNHH Hải sản Hải Thịnh', dia: 'xã Hải Thịnh', vung: 'nam-dinh', zalo: '', trangThai: 'da-xac-nhan', ngayXacNhan: '2026-12-06',
+        hoSo: { thongTin: true, xacNhan: true, anh: true, bangGia: false } },
+      { id: 'nem-nam-hong-gam', ten: 'Nem nắm Xuân Gấm', dia: 'xã Hải Hậu', vung: 'nam-dinh', zalo: '', trangThai: 'da-xac-nhan', ngayXacNhan: '2026-12-06',
+        hoSo: { thongTin: true, xacNhan: true, anh: true, bangGia: false } },
+      { id: 'truong-an', ten: 'Công ty TNHH Thương mại và Dịch vụ Du lịch Trường An', dia: 'Nam Định', vung: 'nam-dinh', zalo: '', trangThai: 'da-xac-nhan', ngayXacNhan: '2026-12-06',
+        hoSo: { thongTin: false, xacNhan: true, anh: false, bangGia: false } },
       /* ----- MẪU ----- */
       { id: 'hh-banh-nhan', ten: 'Hộ làm bánh nhãn, kẹo lạc (mẫu)', dia: 'Đông Cường, Hải Hậu', vung: 'nam-dinh', zalo: '' },
       { id: 'hh-muoi', ten: 'Hộ làm muối (mẫu)', dia: 'Hải Đông, Hải Quang', vung: 'nam-dinh', zalo: '' },
