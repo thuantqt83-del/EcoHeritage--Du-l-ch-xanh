@@ -3,7 +3,7 @@
  *   · bè trầm gảy ở phách 1 và 5; · bè đệm rải hợp âm khẽ ở phách lẻ; · giai điệu nảy, câu hỏi – câu đáp, có nốt luyến;
  *   · giai điệu không vượt nốt Mi cao (659 Hz) để khỏi «leng keng»; lọc mềm, tiếng vang ngắn, bộ nén + giới hạn chống rè.
  * Tự mở khi vào trang; trình duyệt chặn âm thanh tự phát thì nhạc bắt đầu ngay lần chạm / bấm / cuộn / gõ phím đầu tiên.
- * Nút 🎵 góc phải dưới để tắt / bật (nhớ lựa chọn trên máy). Khi video hành trình đọc lời bình, nhạc tự nhỏ lại.
+ * Nút 🎵 góc phải dưới để tắt / bật (nhớ lựa chọn trên máy). Đang xem video thì nhạc tắt hẳn, dừng hoặc hết video thì bật lại.
  */
 (function () {
   'use strict';
@@ -108,17 +108,17 @@
     g.cancelScheduledValues(t); g.setValueAtTime(Math.max(0.0001, g.value), t); g.linearRampToValueAtTime(Math.max(0.0001, v), t + (sec || 1.5));
   }
 
-  let duck = false;
-  const LOUD = 0.32, SOFT = 0.08;               // nhỏ, nhẹ (sếp chốt 31/10/2026)
+  const giu = new Set();                        // video đang chạy: nhạc tắt hẳn
+  const LOUD = 0.32;                            // nhỏ, nhẹ (sếp chốt 31/10/2026)
   function start() {
-    if (playing || off()) return;
+    if (playing || off() || giu.size) return;
     if (!ctx) build();
     ctx.resume().then(() => {
-      if (ctx.state !== 'running' || playing) return;
-      playing = true; clearInterval(timer); timer = setInterval(schedule, BEAT * 1000); level(duck ? SOFT : LOUD, 2); ui();
+      if (ctx.state !== 'running' || playing || giu.size) return;
+      playing = true; clearInterval(timer); timer = setInterval(schedule, BEAT * 1000); level(LOUD, 2); ui();
     }).catch(() => {});
   }
-  function stop() { playing = false; clearInterval(timer); level(0.0001, 1); ui(); }
+  function stop(sec) { playing = false; clearInterval(timer); level(0.0001, sec || 1); ui(); }
 
   function ui() {
     const b = document.getElementById('nhac-btn');
@@ -148,6 +148,10 @@
     clearInterval(timer);
     if (!document.hidden) timer = setInterval(schedule, BEAT * 1000);
   });
-  // video hành trình đọc lời bình → nhạc nhỏ lại
-  document.addEventListener('eco:loibinh', (e) => { duck = !!e.detail; if (playing) level(duck ? SOFT : LOUD, 0.8); });
+  // video (tour, giới thiệu, làng nghề) chạy → tắt nhạc; dừng hẳn mọi video → bật lại (nếu khách không tự tắt nhạc)
+  document.addEventListener('eco:video', (e) => {
+    const d = e.detail || {};
+    if (d.on) { giu.add(d.id); if (playing) stop(0.25); }
+    else if (giu.delete(d.id) && !giu.size) start();
+  });
 })();

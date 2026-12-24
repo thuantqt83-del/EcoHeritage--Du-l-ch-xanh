@@ -81,6 +81,9 @@
 .bh-fi svg { width: 30px; height: 30px; }
 .bh-f b { display: block; font: 700 14.5px/1.3 var(--font); }
 .bh-f small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: #d9eed6; }
+.bh-lienhe a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.bh-lienhe a:hover { text-decoration: underline; }
+.bh-lienhe > span:last-child { min-width: 0; }
 .bh-phones { width: 100%; height: auto; align-self: end; display: block;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%), linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0, #000 9%), linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%); mask-composite: intersect; }
@@ -198,3 +201,4 @@
   .ql-dialog, .ft-admin { display: none !important; }
   .bh-photo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.bh-fgrid .bh-lienhe { grid-column: 1 / -1; }   /* đủ rộng để địa chỉ thư không bị ngắt dòng */

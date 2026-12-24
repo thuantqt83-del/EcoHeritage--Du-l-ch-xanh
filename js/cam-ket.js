@@ -116,7 +116,7 @@
       if (!sent) { err.textContent = 'Chưa gửi được, bạn thử lại sau ít phút.'; err.hidden = false; return; }
       document.dispatchEvent(new CustomEvent('eco:review'));
       ok.hidden = false;
-      ok.textContent = 'Cảm ơn bạn. Đã ' + (API() ? 'gửi đánh giá đến đội thi.' : 'ghi nhận đánh giá (bản demo, lưu trên máy này).');
+      ok.textContent = 'Cảm ơn bạn. Đã ' + (API() ? 'gửi đánh giá đến đội thi.' : 'ghi nhận đánh giá (lưu trên máy này).');
       f.reset();
     });
   }

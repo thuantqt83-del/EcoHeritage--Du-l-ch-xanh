@@ -84,11 +84,10 @@
       tags: ['hai-hau', 'vung-hai-hau', 'ban-nhan', 'chieu-coi', 'muoi', 'nong-thon', 'trai-nghiem'],
       tagline: 'Bốn làng nghề Hải Hậu trong một ngày: bánh nhãn, xe đay, dệt chiếu cói, ruộng muối',
       highlights: ['Xem làm bánh nhãn ở Đông Cường, mua quà tại cơ sở bán bánh nhãn, kẹo lạc', 'Xem xe đay ở Giáp Nam, dệt chiếu cói ở An Đạo', 'Ra ruộng muối Hải Đông (đẹp nhất vào mùa nắng)', 'Video do học sinh quay ở từng làng có trong mục Làng nghề'],
-      daChay: 'Các làng đội đã đến quay video thực địa. Chưa có phiếu giá của từng làng nên giá tour này là giá minh họa; tọa độ điểm dừng là ước chừng.',
       program: [
         { t: 'Sáng', x: 'Đông Cường: xem làm bánh nhãn, kẹo lạc', loai: 'de-xuat' },
         { t: 'Gần trưa', x: 'Giáp Nam: xem xe đay; An Đạo: xem dệt chiếu cói', loai: 'de-xuat' },
         { t: 'Chiều', x: 'Hải Đông: thăm ruộng muối, xem thu muối nếu gặp nắng', loai: 'de-xuat' }],
-      nguonGia: 'Chưa có phiếu giá của các làng nghề: toàn bộ giá là giá minh họa' }
+      nguonGia: 'Giá tham khảo; khi vận hành lấy theo bảng giá của từng cơ sở' }
   ];
 })(window);

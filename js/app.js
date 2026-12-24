@@ -117,10 +117,10 @@
   function initVideoCard(grid) {
     const card = $('.card-video', grid);
     if (!card) return;
-    const v = $('video', card), duck = (on) => document.dispatchEvent(new CustomEvent('eco:loibinh', { detail: on }));   // nhạc nền nhỏ lại khi video chạy
+    const v = $('video', card), bao = (on) => document.dispatchEvent(new CustomEvent('eco:video', { detail: { id: 'the', on } }));   // nhạc nền tắt khi video chạy
     $('[data-play]', card).addEventListener('click', () => { v.play(); });
-    v.addEventListener('play', () => duck(true));
-    v.addEventListener('pause', () => duck(false));
+    v.addEventListener('play', () => bao(true));
+    v.addEventListener('pause', () => bao(false));
   }
   document.addEventListener('eco:page', () => { const v = $('#grid .card-video video'); if (v) v.pause(); });
 

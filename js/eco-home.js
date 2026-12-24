@@ -171,7 +171,7 @@
     const total = list.reduce((s, b) => s + (Number(b.total) || 0), 0);
     const local = list.reduce((s, b) => s + (Number(b.localMoney) || 0), 0);
     const co2 = list.reduce((s, b) => s + (Number(b.co2Saved) || 0), 0);
-    $('#ql-mode').textContent = API() ? 'Nguồn: bảng tính Google của người quản lí (máy chủ Apps Script).' : 'Bản demo: số liệu của trình duyệt trên máy này.';
+    $('#ql-mode').textContent = API() ? 'Nguồn: bảng tính Google của người quản lí (máy chủ Apps Script).' : 'Nguồn: số liệu của trình duyệt trên máy này.';
     $('#ql-kpi').innerHTML = [
       ['Lượt đặt tour', list.length.toLocaleString('vi-VN')],
       ['Tổng số khách', people.toLocaleString('vi-VN')],

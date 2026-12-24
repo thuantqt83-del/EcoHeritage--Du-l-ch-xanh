@@ -23,7 +23,7 @@
   const laSo = (s) => /^\+?[0-9]{8,14}$/.test(soTel(s)) && /^[+0-9 .-]+$/.test(String(s || ''));
 
   async function goi(body) {
-    if (!API()) return { ok: false, demo: true, loi: 'Bản demo chưa nối máy chủ nên chưa dùng được mục này. Khi vận hành, đơn đi qua Google Apps Script.' };
+    if (!API()) return { ok: false, demo: true, loi: 'Chưa nối máy chủ nên chưa dùng được mục này. Khi vận hành, đơn đi qua Google Apps Script.' };
     try {
       const res = await fetch(API(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
       return await res.json();

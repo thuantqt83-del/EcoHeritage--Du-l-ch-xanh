@@ -115,6 +115,7 @@ window.HAI_HAU_THEM = [
     } else grid.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
   }
 
+  const baoNhac = (on) => document.dispatchEvent(new CustomEvent('eco:video', { detail: { id: 'lang-nghe', on } }));
   let cur = 0;
   function open(i) {
     const list = shown();
@@ -139,6 +140,7 @@ window.HAI_HAU_THEM = [
     $('#ln-d-src').innerHTML = ['Video thực địa — học sinh quay, kênh Hải Hậu 360'].concat(n.nguon).map((s) => `<li>${esc(s)}</li>`).join('');
     $('#ln-d-yt').href = yt(n.video.id);
     if (!dlg.open) { dlg.showModal(); document.body.classList.add('no-scroll'); }
+    baoNhac(true);
   }
   function close() {
     const dlg = $('#ln-dialog');
@@ -154,6 +156,7 @@ window.HAI_HAU_THEM = [
     const dlg = $('#ln-dialog');
     if (!dlg) return;
     $('#ln-close').addEventListener('click', close);
+    dlg.addEventListener('close', () => { $('#ln-frame').innerHTML = ''; document.body.classList.remove('no-scroll'); baoNhac(false); });   // cả khi đóng bằng phím Esc
     // nút tam giác nằm trong khung video (dựng lại mỗi lần mở) → bắt sự kiện ở khung
     $('#ln-frame').addEventListener('click', (e) => {
       if (e.target.closest('#ln-prev')) open(cur - 1);

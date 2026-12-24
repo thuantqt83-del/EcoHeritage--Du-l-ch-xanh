@@ -1,6 +1,6 @@
 /* Tách trang theo thanh menu (không có nút chuyển trang). Trang chủ: đầu trang, Giá trị cốt lõi, Nhận diện thương hiệu, Tính năng nổi bật.
  * Mỗi <section> mang data-page="<mã trang>"; địa chỉ #trang-<mã> mở thẳng trang đó.
- * Chuyển trang trượt ngang: trang sau vào từ bên phải, trang trước vào từ bên trái; trên điện thoại vuốt trái / phải để sang trang.
+ * Chuyển trang không hiệu ứng; trên điện thoại vuốt trái / phải để sang trang.
  * Báo sự kiện 'eco:page' cho các phần khác (bản đồ homestay nạp khi mở trang; video tự dừng; Dữ liệu quản lí tự khoá khi rời trang).
  */
 (function () {
@@ -19,7 +19,6 @@
     id = CU[id] || id;
     if (!IDS.includes(id)) return;
     const vao = id !== cur;                                      // mới vào trang (không phải bấm lại mục đang xem)
-    const dir = cur && id !== cur ? (IDS.indexOf(id) > IDS.indexOf(cur) ? 'phai' : 'trai') : '';
     cur = id;
     $$('main [data-page]').forEach((s) => { s.hidden = s.dataset.page !== id; });
     $$('.nav-links a, .brand').forEach((a) => {
@@ -30,12 +29,6 @@
     $$('main [data-page="' + id + '"] .reveal').forEach((el) => el.classList.add('in'));
     const dang = $('.nav-links a.on');                         // điện thoại: menu cuộn ngang tới mục đang xem
     if (dang && dang.parentElement.scrollWidth > dang.parentElement.clientWidth) dang.parentElement.scrollTo({ left: dang.offsetLeft - 16, behavior: 'smooth' });
-    const main = $('main');
-    if (main && dir) {
-      main.classList.remove('vao-phai', 'vao-trai');
-      void main.offsetWidth;                                  // chạy lại hiệu ứng
-      main.classList.add('vao-' + dir);
-    }
     history.replaceState(null, '', '#trang-' + id);
     // Eco Score tour có ba mục, mỗi lúc chỉ hiện một: có đích thì mở mục chứa đích (rồi cuộn tới thanh mục), mới vào thì về «Chọn tour»
     if (window.EcoTabs && id === 'eco-score-tour') { if (target) target = window.EcoTabs.reveal(target) || target; else if (vao) window.EcoTabs.reset(); }
@@ -63,7 +56,6 @@
       const dauTrang = !!el.dataset.page && (el === $('main [data-page="' + p + '"]') || el.classList.contains('sau-dai-anh'));
       go(p, dauTrang ? null : el);
     });
-    $('main').addEventListener('animationend', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('vao-phai', 'vao-trai'); });
 
     // vuốt ngang trên màn hình cảm ứng: trái → trang sau, phải → trang trước
     let x0 = 0, y0 = 0, t0 = 0, ok = false;

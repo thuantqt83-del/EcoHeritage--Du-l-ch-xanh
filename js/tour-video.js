@@ -51,8 +51,8 @@
   audio.preload = 'auto';
   /* trình duyệt chặn tự phát tiếng (chưa bấm gì trên trang): dừng ở nút ▶ để khách bấm một lần là có tiếng */
   const blocked = (e) => { if (e && e.name === 'NotAllowedError') pause(); };
-  const duck = (on) => document.dispatchEvent(new CustomEvent('eco:loibinh', { detail: !!on }));   // nhạc nền nhỏ lại khi có lời bình hoặc video
-  audio.addEventListener('ended', () => duck(false));
+  let bao = false;   // đã báo cho nhạc nền là video đang chạy hay chưa
+  const baoNhac = (on) => { if (on === bao) return; bao = on; document.dispatchEvent(new CustomEvent('eco:video', { detail: { id: 'tour', on } })); };
 
   function build(t, q) {
     tour = t;
@@ -166,7 +166,6 @@
   function hush() {
     audio.pause();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    duck(false);
   }
   function textOf(s) {
     if (s.kind === 'title') return 'Hành trình ' + tour.name + ', ' + window.Eco.durOf(tour) + ', ' + (scenes.length - 2) + ' điểm dừng. ' + tour.tagline;
@@ -188,7 +187,7 @@
       const go = () => {
         if (vt !== voiceTok) return;                     // đã tua hoặc đổi cảnh trong lúc chờ nạp tiếng
         if (offset > 0.3 && offset < f.dur - 0.3) { try { audio.currentTime = offset; } catch (e) { /* chưa tua được */ } }
-        audio.play().then(() => duck(true)).catch(blocked);
+        audio.play().catch(blocked);
       };
       if (offset > 0.3) audio.addEventListener('loadedmetadata', go, { once: true }); else go();
       return;
@@ -207,7 +206,7 @@
     const s = scenes[i];
     if (!voice || !s || (tour && tour.video)) return;
     if (voicedScene === i) {
-      if (voiceKey === s.key) { if (audio.src && !audio.ended && audio.paused) audio.play().then(() => duck(true)).catch(blocked); return; }   // tệp tiếng: đọc tiếp đúng chỗ (đã đọc xong thì thôi)
+      if (voiceKey === s.key) { if (audio.src && !audio.ended && audio.paused) audio.play().catch(blocked); return; }   // tệp tiếng: đọc tiếp đúng chỗ (đã đọc xong thì thôi)
       startVoice(i, 0);                                           // giọng trình duyệt không tiếp được: đọc lại từ đầu câu
       return;
     }
@@ -262,7 +261,7 @@
         '<ul><li><b>' + q.km.toLocaleString('vi-VN') + ' km</b><span>quãng đường</span></li>' +
         (q.km > 0 ? '<li><b>≈ ' + q.co2Saved.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' kg</b><span>CO₂ ước tính thấp hơn đi ô tô riêng, mỗi người</span></li>' : '') +
         '<li><b>≈ ' + share + '%</b><span>tiền về cơ sở địa phương</span></li></ul>' +
-        '<p class="tv-note">' + (q.real ? 'Giá thật lấy từ phiếu ghi giá của cơ sở, các dòng còn lại là giá minh hoạ; CO₂ theo hệ số DESNZ (Anh) 2026.' : 'Số ước tính theo phương án Xanh nhất, hệ số DESNZ (Anh) 2026; quãng đường và giá là số minh hoạ của bản demo.') + '</p>' +
+        '<p class="tv-note">' + (q.real ? 'Giá thật lấy từ phiếu ghi giá của cơ sở, các dòng còn lại là giá tham khảo; CO₂ theo hệ số DESNZ (Anh) 2026.' : (window.Eco.HH_TOURS || []).includes(tour) ? 'Số ước tính theo phương án Xanh nhất, hệ số DESNZ (Anh) 2026.' : 'Số ước tính theo phương án Xanh nhất, hệ số DESNZ (Anh) 2026; quãng đường và giá là số tham khảo.') + '</p>' +
         '<button class="btn btn-primary" type="button" data-book>Đặt tour này</button></div>' + routeStrip(scenes.length);
     }
     if (tok !== showTok) return;   // trong lúc chờ ảnh đã chuyển sang cảnh khác (tua nhanh): bỏ khung này
@@ -290,7 +289,7 @@
         if (stg && !stg.querySelector('.tv-vid-err')) stg.insertAdjacentHTML('beforeend', '<p class="tv-vid-err">Chưa phát được video này (mạng chậm hoặc trình duyệt không hỗ trợ). Bạn tải lại trang rồi thử lại nhé.</p>');
         pause();
       });
-      if (playing) vid.play().then(() => duck(true)).catch(blocked);
+      if (playing) vid.play().catch(blocked);
     } else vid = null;
   }
 
@@ -302,7 +301,7 @@
     if (s0 && s0.kind === 'video' && vid && !vid.paused && !vid.ended) elapsed = s0.start + vid.currentTime * 1000;   // đồng hồ theo video (đang nạp thì đứng)
     else elapsed += now - last;
     last = now;
-    if (elapsed >= total) { elapsed = total; playing = false; if (vid) vid.pause(); duck(false); ui(); return; }
+    if (elapsed >= total) { elapsed = total; playing = false; if (vid) vid.pause(); ui(); return; }
     const i = sceneAt(elapsed);
     if (i !== cur) show(i);
     voiceDue();
@@ -311,6 +310,7 @@
   }
 
   function ui() {
+    baoNhac(playing);
     const f = $('#tv-fill'), tm = $('#tv-time'), b = $('#tv-play'), big = $('#tv-big');
     if (f) f.style.width = (total ? 100 * elapsed / total : 0).toFixed(2) + '%';
     if (tm) tm.textContent = Math.floor(elapsed / 1000) + ' / ' + Math.round(total / 1000) + ' giây';
@@ -326,7 +326,7 @@
     playing = true; last = performance.now();
     if (cur < 0) show(sceneAt(elapsed));
     const i = sceneAt(elapsed);
-    if (scenes[i].kind === 'video') { if (vid) vid.play().then(() => duck(true)).catch(blocked); }
+    if (scenes[i].kind === 'video') { if (vid) vid.play().catch(blocked); }
     else resumeVoice(i);
     clearTimeout(raf); raf = setTimeout(() => tick(performance.now()), 60);
     cancelAnimationFrame(camRaf); camRaf = requestAnimationFrame(camLoop);
@@ -338,7 +338,6 @@
     audio.pause();
     if (vid) vid.pause();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    duck(false);
     applyCam();
     ui();
   }
@@ -369,7 +368,7 @@
     if (s.kind === 'video' && cur === i && vid) vid.currentTime = (elapsed - s.start) / 1000;
     else { if (vid) vid.pause(); show(i); }
     last = performance.now();
-    if (playing) { if (s.kind === 'video') { if (vid) vid.play().then(() => duck(true)).catch(blocked); } else voiceDue(); }
+    if (playing) { if (s.kind === 'video') { if (vid) vid.play().catch(blocked); } else voiceDue(); }
     applyCam(); ui();
   }
 

@@ -481,11 +481,13 @@ dialog::backdrop { background: rgba(4, 40, 50, .62); backdrop-filter: blur(3px);
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   /* trừ khung video hành trình (.tv-stage): chuyển động là nội dung của video, khách tắt được bằng nút ✨ trên thanh video (22/12/2026) */
-  *:not(.tv-stage):not(.tv-stage *):not(main.vao-phai):not(main.vao-trai):not(.th-in), *:not(.tv-stage):not(.tv-stage *)::before, *:not(.tv-stage):not(.tv-stage *)::after { animation: none !important; transition: none !important; }
+  *:not(.tv-stage):not(.tv-stage *):not(.th-in), *:not(.tv-stage):not(.tv-stage *)::before, *:not(.tv-stage):not(.tv-stage *)::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
 
 /* chữ «Heritage» theo mẫu sếp đưa (24/12/2026): xanh đậm một màu, chấm chữ i là hai chiếc lá */
 .la-i { position: relative; display: inline-block; }
-.la-i::after { content: ""; position: absolute; left: 50%; bottom: .82em; width: .5em; height: .375em; margin-left: -.24em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath fill='%232e7d32' d='M20 29C20 17 13 8 1 8c0 12 8 19 19 21z'/%3E%3Cpath fill='%235fae45' d='M20 29C19 14 27 2 39 1c1 14-7 25-19 28z'/%3E%3C/svg%3E") center / contain no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.la-i::after { content: ""; position: absolute; left: 50%; bottom: .77em; width: .497em; height: .419em; margin-left: -.124em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 122'%3E%3Cpath fill='%232f7a38' d='M1 58C20 56 44 64 52 78C60 92 58 108 53 116C48 122 36 121 24 112C10 101 3 82 1 58Z'/%3E%3Cpath fill='%2315603f' d='M66 101C56 80 62 50 84 32C100 20 122 14 142 0C145 22 143 46 130 66C114 90 90 101 66 101Z'/%3E%3Cpath fill='%23eef8e8' d='M67 97C71 76 87 57 113 45C94 61 81 77 74 95Q70 100 67 97Z'/%3E%3Cpath fill='%23eef8e8' d='M45 107C39 106 33 100 32 93C39 93 46 99 45 107Z'/%3E%3C/svg%3E") center / contain no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .brand b .her, .wordmark .her, .bh-word .her, .bh-screen .her, .bh-logo-full .her { background: none; color: #0b5560; -webkit-text-fill-color: #0b5560; }
+.site-footer .la-i::after { filter: brightness(1.7); }   /* nền chân trang sẫm: lá sáng lên cho dễ thấy */
+.site-footer .ft-in > strong { white-space: nowrap; font-size: min(15px, 3.15vw); }   /* tên và khẩu hiệu luôn một dòng */

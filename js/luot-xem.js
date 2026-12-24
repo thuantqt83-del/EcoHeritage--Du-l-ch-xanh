@@ -34,7 +34,7 @@
     if (!el) return;
     el.hidden = false;
     el.innerHTML = demo
-      ? '<span class="ft-eye" aria-hidden="true">👁</span> Bản demo: app đã mở <b>' + so(c.tong) + '</b> lần trên máy này'
+      ? '<span class="ft-eye" aria-hidden="true">👁</span> App đã mở <b>' + so(c.tong) + '</b> lần trên máy này'
       : '<span class="ft-eye" aria-hidden="true">👁</span> <b>' + so(c.tong) + '</b> lượt xem · <b>' + so(c.nguoi) + '</b> người xem' + (c.homNay ? ' · hôm nay <b>' + so(c.homNay) + '</b>' : '') + ' <small class="ft-note">· đếm ẩn danh, không ghi thông tin cá nhân</small>';
     });
   }
