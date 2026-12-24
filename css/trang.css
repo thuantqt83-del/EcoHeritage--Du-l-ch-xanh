@@ -282,11 +282,23 @@ body.paged main { min-height: calc(100vh - 150px); }
 
 /* trượt trang ngang */
 html, body { overflow-x: clip; }
-main.vao-phai { animation: trPhai .5s cubic-bezier(.22, .8, .3, 1); }
-main.vao-trai { animation: trTrai .5s cubic-bezier(.22, .8, .3, 1); }
-@keyframes trPhai { from { transform: translateX(42vw); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes trTrai { from { transform: translateX(-42vw); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { main.vao-phai, main.vao-trai { animation: none; } }
+/* lật trang như lật sách (24/12/2026): trang sau lật vào từ mép phải, trang trước từ mép trái */
+main.vao-phai { transform-origin: 0 45vh; animation: latPhai .85s cubic-bezier(.25, .7, .25, 1); box-shadow: -18px 0 40px rgba(6, 40, 30, .25); }
+main.vao-trai { transform-origin: 100% 45vh; animation: latTrai .85s cubic-bezier(.25, .7, .25, 1); box-shadow: 18px 0 40px rgba(6, 40, 30, .25); }
+@keyframes latPhai { from { transform: perspective(1800px) rotateY(-88deg); opacity: .25; } 35% { opacity: 1; } to { transform: perspective(1800px) rotateY(0); } }
+@keyframes latTrai { from { transform: perspective(1800px) rotateY(88deg); opacity: .25; } 35% { opacity: 1; } to { transform: perspective(1800px) rotateY(0); } }
+
+/* khối mã QR + lượt xem cuối mỗi trang */
+.qr-trang { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin: 28px auto; padding: 18px 22px; width: min(560px, calc(100% - 28px)); background: #fff; border-radius: 20px; box-shadow: 0 10px 28px rgba(13, 75, 58, .14); }
+.qr-trang[hidden] { display: none; }
+.qr-trang img { border-radius: 10px; }
+.qr-trang div { flex: 1 1 220px; min-width: 0; }
+.qr-trang b { font: 800 16px var(--font); color: var(--bh-ink); }
+.qr-trang p { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); }
+.qr-trang .qr-luot { font-size: 14px; color: var(--bh-ink); }
+.qr-trang .qr-luot[hidden] { display: none; }
+body:has(.qr-trang:not([hidden])) .ft-views { display: none; }   /* số lượt xem đã hiện ở khối trên, không lặp ở chân trang */
+@media print { .qr-trang { display: none; } }
 
 /* giá trên thẻ tour + báo giá tham khảo cạnh video */
 .tc-gia { font: 800 13px var(--font); color: #a2560e; }

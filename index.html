@@ -24,10 +24,10 @@
   <!-- phông chữ và Leaflet 1.9.4 (BSD-2) chép vào máy: chạy không cần mạng -->
   <link rel="stylesheet" href="thu-vien/phong-chu/phong-chu.css">
   <link rel="stylesheet" href="thu-vien/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=20261222b">
+  <link rel="stylesheet" href="css/style.css?v=20261224a">
   <link rel="stylesheet" href="css/lang-nghe.css?v=20261219a">
   <link rel="stylesheet" href="css/home.css?v=20261222a">
-  <link rel="stylesheet" href="css/trang.css?v=20261223d">
+  <link rel="stylesheet" href="css/trang.css?v=20261224a">
   <link rel="stylesheet" href="css/cho-xanh.css?v=20261212c">
   <link rel="stylesheet" href="css/cam-ket.css?v=20261205i">
   <link rel="stylesheet" href="css/don-hang.css?v=20261211a">
@@ -550,6 +550,14 @@
       </div>
     </section>
 
+    <aside class="qr-trang" id="qr-trang" aria-label="Mã QR và lượt xem">
+      <img src="assets/qr/trang-web.png" alt="Mã QR mở trang này của Heritage Go" width="132" height="132">
+      <div>
+        <b id="qr-trang-ten">Quét để mở Heritage Go</b>
+        <p>Dùng máy ảnh điện thoại quét mã có lôgo dự án.</p>
+        <p class="qr-luot" id="trang-views" hidden aria-live="polite" title="Đếm ẩn danh: không ghi tên, số điện thoại hay địa chỉ IP."></p>
+      </div>
+    </aside>
   </main>
 
 
@@ -684,7 +692,7 @@
   <script src="js/cho-xanh.js?v=20261222a"></script>
   <script src="js/don-hang.js?v=20261222a"></script>
   <script src="js/hang-cua-toi.js?v=20261222a"></script>
-  <script src="js/luot-xem.js?v=20261211b"></script>
+  <script src="js/luot-xem.js?v=20261224a"></script>
   <script src="js/cam-ket.js?v=20261212b"></script>
   <script src="js/heri-tu-van.js?v=20261212b"></script>
   <script src="js/assistant.js?v=20261222b"></script>
@@ -692,10 +700,10 @@
   <script src="js/eco-home.js?v=20261223"></script>
   <script src="js/ban-do-so.js?v=20261031e"></script>
   <script src="js/dai-anh-trang.js?v=20261205d"></script>
-  <script src="js/eco-pages.js?v=20261222a"></script>
+  <script src="js/eco-pages.js?v=20261224a"></script>
   <script src="js/loi-binh.js?v=20261222a"></script>
-  <script src="js/nhac-nen.js?v=20261031f"></script>
-  <script src="js/ma-qr.js?v=20261222a"></script>
+  <script src="js/nhac-nen.js?v=20261224a"></script>
+  <script src="js/ma-qr.js?v=20261224a"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

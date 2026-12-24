@@ -86,6 +86,9 @@
       if (i >= 0 && i < IDS.length) go(IDS[i]);
     }, { passive: true });
 
+    // gõ địa chỉ #trang-<mã> khi app đang mở cũng chuyển đúng trang
+    window.addEventListener('hashchange', () => { const h = location.hash.match(/^#trang-([a-z-]+)$/); if (h) go(h[1]); });
+
     const m = location.hash.match(/^#trang-([a-z-]+)$/);
     const first = m && (CU[m[1]] || m[1]);
     go(first && IDS.includes(first) ? first : 'trang-chu');

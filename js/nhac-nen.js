@@ -9,7 +9,7 @@
   'use strict';
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
-  const KEY = 'eco_nhac_tat';
+  const KEY = 'eco_nhac_tat2';   // khoá mới 24/12/2026: máy từng bị tắt nhầm nghe lại được
   let ctx = null, bus = null, out = null, playing = false, timer = 0, step = 0, motif = [];
   const off = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const save = (v) => { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) { /* bỏ qua */ } };
@@ -131,7 +131,8 @@
 
   // bật ngay khi mở trang; nếu trình duyệt chặn thì bật ở lần chạm / bấm / cuộn / gõ phím đầu tiên
   const EV = ['pointerdown', 'click', 'keydown', 'touchstart', 'wheel', 'scroll'];
-  function first() { start(); if (playing) EV.forEach((ev) => window.removeEventListener(ev, first, true)); }
+  // bỏ qua lần chạm vào chính nút nhạc: nếu không, chạm xuống đã bật rồi cú bấm lại tắt và nhớ luôn là «tắt»
+  function first(e) { if (e && e.target && e.target.closest && e.target.closest('#nhac-btn')) return; start(); if (playing) EV.forEach((ev) => window.removeEventListener(ev, first, true)); }
   document.addEventListener('DOMContentLoaded', () => {
     const b = document.createElement('button');
     b.id = 'nhac-btn'; b.type = 'button'; b.className = 'nhac-btn';

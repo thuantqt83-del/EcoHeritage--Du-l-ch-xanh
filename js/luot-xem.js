@@ -29,12 +29,14 @@
   }
 
   function veSo(c, demo) {
-    const el = document.getElementById('ft-views');
+    ['ft-views', 'trang-views'].forEach((id) => {
+    const el = document.getElementById(id);
     if (!el) return;
     el.hidden = false;
     el.innerHTML = demo
       ? '<span class="ft-eye" aria-hidden="true">👁</span> Bản demo: app đã mở <b>' + so(c.tong) + '</b> lần trên máy này'
       : '<span class="ft-eye" aria-hidden="true">👁</span> <b>' + so(c.tong) + '</b> lượt xem · <b>' + so(c.nguoi) + '</b> người xem' + (c.homNay ? ' · hôm nay <b>' + so(c.homNay) + '</b>' : '') + ' <small class="ft-note">· đếm ẩn danh, không ghi thông tin cá nhân</small>';
+    });
   }
 
   async function goi(body) {
@@ -56,10 +58,13 @@
       veSo({ tong: n }, true);
       return;
     }
+    let cu = null; try { cu = JSON.parse(get(localStorage, 'eco_luot_cuoi') || 'null'); } catch (e) { cu = null; }
+    if (cu) veSo(cu, false);                        // máy chủ trả lời chậm: hiện ngay số của lần trước
     const dem = !tat && !laMayLamViec() && get(sessionStorage, KEY_PHIEN) !== '1';
     const j = await goi(dem ? { action: 'xem', kh: maMay() } : { action: 'dem' });
     if (!j || !j.ok || typeof j.tong !== 'number') return;   // máy chủ cũ chưa có chức năng này: không hiện gì
     if (dem) set(sessionStorage, KEY_PHIEN, '1');
+    set(localStorage, 'eco_luot_cuoi', JSON.stringify({ tong: j.tong, nguoi: j.nguoi, homNay: j.homNay }));
     veSo(j, false);
   }
 
