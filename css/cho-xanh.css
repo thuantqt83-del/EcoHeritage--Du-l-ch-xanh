@@ -26,9 +26,9 @@
 .cx-foot b { font: 800 16px var(--font); color: #a2560e; }
 .cx-foot b small { font: 600 12px var(--font); color: var(--ink-2); }
 .cx-empty { grid-column: 1 / -1; padding: 24px; text-align: center; color: var(--ink-2); }
-.cx-bar { position: sticky; bottom: 14px; z-index: 20; margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-radius: 16px; background: var(--navy); color: #fff; box-shadow: var(--shadow-lg); }
+.cx-bar { position: fixed; right: 14px; bottom: 72px; z-index: 65; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 28px); padding: 5px 5px 5px 14px; border-radius: 999px; background: var(--navy); color: #fff; box-shadow: var(--shadow-lg); }
 .cx-bar[hidden] { display: none; }
-.cx-bar span { font: 700 14px var(--font); }
+.cx-bar span { font: 700 13px var(--font); white-space: nowrap; }
 #cx-dialog { width: min(640px, calc(100% - 24px)); max-height: calc(100vh - 24px); overflow: auto; }
 #cx-dialog [hidden] { display: none !important; }
 .cx-grp { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: var(--mist); }

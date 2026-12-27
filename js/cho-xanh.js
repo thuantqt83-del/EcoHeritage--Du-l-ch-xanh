@@ -175,7 +175,7 @@
   function renderBar() {
     const bar = $('#cx-bar'), n = cartCount();
     bar.hidden = !n;
-    $('#cx-bar-text').textContent = n ? 'Giỏ hàng: ' + n + ' mục · ' + vnd(cartTotal()) : '';
+    $('#cx-bar-text').textContent = n ? '🛒 ' + n + ' mục · ' + vnd(cartTotal()) : '';
   }
 
   /* ---------- hộp thoại giỏ hàng và đặt mua ---------- */
