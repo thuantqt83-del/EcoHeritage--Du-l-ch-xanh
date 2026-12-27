@@ -9,7 +9,7 @@
  * ký ngày 06/12/2026 và 08/12/2026. Giá Eco host Trực Thắng đọc từ Phiếu ghi giá thật ngày 06/12/2026 (người báo giá: chủ cơ sở):
  *   ăn sáng 80.000; ăn trưa 250.000; ăn tối 250.000; xe đạp 50.000; làm nem nắm 70.000; nghe hát chèo, hát văn 100.000;
  *   ngủ phòng đôi 2 người 400.000 đ/người/đêm; tổng trọn gói 1.200.000 đ/người/ngày (cộng đủ khớp).
- * Hai buổi thử thật: 06/12/2026 18h–21h, 5 khách; 08/12/2026 8h–9h, 15 khách (cả hai đặt qua ứng dụng, cơ sở thu giá thử nghiệm giảm).
+ * Hai buổi thử thật: 06/12/2026 18h–21h, 5 khách; 06/12/2026, 15 khách (cả hai đặt qua ứng dụng, cơ sở thu giá thử nghiệm giảm).
  *
  * CHƯA ĐO: tọa độ (lat, lng) của các điểm dưới đây là ƯỚC CHỪNG quanh tâm huyện Hải Hậu cũ (Wikipedia: 20,123 B; 106,272 Đ), có gps:false.
  * Đội phải đo bằng GPS khi đến nơi; Heri ghi «ước chừng» ở mọi quãng đường tính từ các điểm này. Không dùng làm số đo chính thức.
